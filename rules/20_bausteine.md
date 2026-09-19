@@ -99,7 +99,12 @@ Inhaltsfrage, nicht auf »welche Box nehme ich«.
 - **Bilder:** Der Pfad steht immer im Kapitel (`image("graphics/x.svg")`), nie
   im Baustein-Aufruf. Die **Höhe stellt der Container**: in einer Tabellenzeile
   passt das Bild in die Zeile, in `fig` füllt es einen Block. `height` gehört
-  nur an eine Stelle, die bewusst aus der Reihe fallen soll.
+  nur an eine Stelle, die bewusst aus der Reihe fallen soll. Keine Rastergrafiken
+  (PNG/JPG) für Plots — Vektorgrafiken bevorzugt.
+- **Diagramme & Graphen:**
+  - *Funktionsverläufe & Geometrie:* Nativ mit `@preview/cetz` und `@preview/cetz-plot` direkt in `fig(…)` oder `picture[…]`.
+  - *Flussbilder & Kreisprozesse:* Nativ mit `@preview/fletcher`.
+  - *Exakte Kennfelder (Stoffdaten, Simulation):* Externes Python-Skript → SVG nach `graphics/`.
 - **Beschriftung in Zeichnungen:** `diagram-label[…]` — nie ein lokales
   `#text(size: …)`. Für eine ganze `cetz`-Zeichnung einmal als deren
   `font`-Option setzen. Für echte Diagramme und Plots ist `cetz` zuständig und

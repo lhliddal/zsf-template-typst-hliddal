@@ -48,5 +48,9 @@ check-pages: build
 	  echo "check-pages: ok ($$PAGES / $(MAX_PAGES) Seiten)"; \
 	fi
 
+## fmt — Quelltext formatieren
+fmt:
+	@if command -v typstyle >/dev/null; then typstyle -i main.typ chapters/*.typ; echo "fmt: ok"; else echo "typstyle nicht installiert"; fi
+
 clean:
 	@rm -f $(PDF_BASENAME).pdf

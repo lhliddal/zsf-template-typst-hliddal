@@ -13,6 +13,7 @@ make catalog    # Baustein-Katalog — nach jeder Änderung an der API
 make check      # der ganze Harness — vor jedem Commit
 make fork NAME=zsf-fach-fs2026
 make sync-rules # rules/*.md → AGENTS.md
+make fmt        # Quelltext mit typstyle formatieren
 ```
 
 `make check` meldet einen gegenüber `src/` veralteten Katalog.

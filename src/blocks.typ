@@ -273,10 +273,10 @@
   block(width: 100%, inset: (x: c.pad.x, y: c.pad.y-tight), body)
 }
 
-/// Dezente Anmerkung unter einer Formel.
+/// Dezente Anmerkung unter einer Formel oder einem Baustein.
 #let note(body) = context {
   let c = conf()
-  block(above: c.space.xs, below: 0pt, text(size: c.font-size.note, fill: ink-muted, body))
+  block(above: c.space.s, below: c.space.xs, text(size: c.font-size.note, fill: ink-muted, body))
 }
 
 /// Zentrierte Formel mit rechtsbündiger Notiz und dynamischer Kollisionsvermeidung:
@@ -286,7 +286,7 @@
 #let formula-line(math-body, note-body) = layout(size => context {
   let c = conf()
   let is-eq = type(math-body) == content and math-body.func() == math.equation
-  let m = if is-eq { math-body } else { math.equation(block: false, math-body) }
+  let m = if is-eq { math.equation(block: true, math-body.body) } else { math.equation(block: true, math-body) }
   let n = text(size: c.font-size.note, fill: ink-muted, note-body)
 
   let w-math = measure(m).width
@@ -294,7 +294,17 @@
   let gap = c.pad.x-tight
   let avail = size.width
 
-  if w-math + gap + w-note <= avail {
+  // lint: erlaubt — Rundungstoleranz für Breitenvergleich
+  if c.check-overflow and w-math > avail + 0.5pt {
+    panic(
+      "formula-line: Formel ragt über die Spaltenbreite hinaus ("
+        + repr(w-math) + " > " + repr(avail)
+        + "). Bitte mit \\ umbrechen oder als mehrzeiligen Block setzen:\n"
+        + repr(m.body),
+    )
+  }
+
+  let content = if w-math + gap + w-note <= avail {
     if (w-note * 2 + w-math + gap * 2) <= avail {
       grid(
         columns: (w-note, 1fr, w-note),
@@ -315,6 +325,7 @@
       #_align(right, n)
     ])
   }
+  block(width: 100%, content)
 })
 
 /// Satz, der an die FOLGENDE Box gehört.

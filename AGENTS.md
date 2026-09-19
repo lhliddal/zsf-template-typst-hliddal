@@ -1,6 +1,6 @@
 # ZSF Template (Typst) — AGENTS.md
 
-> ERZEUGT — rules-hash:f29215157f8ca01e
+> ERZEUGT — rules-hash:5b7392f1cdc9b480
 >
 > Quelle: `rules/*.md`. Nicht direkt bearbeiten.
 > Ändern: `rules/*.md` editieren → `make sync-rules`. Drift: `make check-rules`.
@@ -28,6 +28,7 @@ make fork NAME=zsf-fach-fs2026
 - `40_tabellen.md` — chapters — Tabellen
 - `50_formeln.md` — chapters — Mathematischer Satz
 - `60_workflow.md` — project — Bauen, prüfen, forken, Dateien platzieren
+- `65_finder_workspace.md` — project — Lokale Finder-Arbeitsansicht
 - `70_github.md` — project — Namenskonventionen, PDF-Identity, Commit-Attribution
 - `80_didaktik.md` — chapters — Inhaltliches Prinzip — was drinsteht und wie erklärt wird
 
@@ -405,7 +406,12 @@ Inhaltsfrage, nicht auf »welche Box nehme ich«.
 - **Bilder:** Der Pfad steht immer im Kapitel (`image("graphics/x.svg")`), nie
   im Baustein-Aufruf. Die **Höhe stellt der Container**: in einer Tabellenzeile
   passt das Bild in die Zeile, in `fig` füllt es einen Block. `height` gehört
-  nur an eine Stelle, die bewusst aus der Reihe fallen soll.
+  nur an eine Stelle, die bewusst aus der Reihe fallen soll. Keine Rastergrafiken
+  (PNG/JPG) für Plots — Vektorgrafiken bevorzugt.
+- **Diagramme & Graphen:**
+  - *Funktionsverläufe & Geometrie:* Nativ mit `@preview/cetz` und `@preview/cetz-plot` direkt in `fig(…)` oder `picture[…]`.
+  - *Flussbilder & Kreisprozesse:* Nativ mit `@preview/fletcher`.
+  - *Exakte Kennfelder (Stoffdaten, Simulation):* Externes Python-Skript → SVG nach `graphics/`.
 - **Beschriftung in Zeichnungen:** `diagram-label[…]` — nie ein lokales
   `#text(size: …)`. Für eine ganze `cetz`-Zeichnung einmal als deren
   `font`-Option setzen. Für echte Diagramme und Plots ist `cetz` zuständig und
@@ -677,6 +683,7 @@ make catalog    # Baustein-Katalog — nach jeder Änderung an der API
 make check      # der ganze Harness — vor jedem Commit
 make fork NAME=zsf-fach-fs2026
 make sync-rules # rules/*.md → AGENTS.md
+make fmt        # Quelltext mit typstyle formatieren
 ```
 
 `make check` meldet einen gegenüber `src/` veralteten Katalog.
@@ -729,6 +736,18 @@ Shell, CI und fremde Systeme.
 
 Commit-Autor ist ausschliesslich die menschliche Git-Identität. Niemals
 `Co-Authored-By`, Modellnamen oder Tool-Signaturen in Commit-Nachrichten.
+
+### `65_finder_workspace.md`
+
+## Finder-Arbeitsansicht
+
+Der Sammelordner `LatexZSFSem2` blendet Systemebene, Harness, Build-Artefakte,
+Templates und Archive im macOS Finder bewusst aus. Das ist nur eine lokale
+Darstellungsschicht: versteckte Regeln und Adapter bleiben funktional und
+verbindlich. Dateien nie verschieben, umbenennen oder löschen, nur um die
+Finder-Ansicht zu verändern. Nach strukturellen Änderungen
+`node ../.workspace/finder-visibility.mjs hide` und danach
+`node ../.workspace/finder-visibility.mjs check` ausführen.
 
 ### `70_github.md`
 
