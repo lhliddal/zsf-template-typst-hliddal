@@ -140,6 +140,7 @@
     // Register, damit »Balken enger an den Text« und »Boxen enger« zwei
     // Entscheidungen bleiben.
     bar: (
+      consecutive: 1pt,
       pad-x: 4pt * struct * unit,
       pad-y: 1.8pt * struct * unit,
       above-chapter: 10pt * struct * unit,

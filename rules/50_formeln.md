@@ -27,6 +27,17 @@ Lange Gleichungen in schmalen Spalten über mehrere Zeilen aufteilen, höchstens
 eine Gleichung pro Zeile. Grössere Matrizen nie nebeneinander, sondern
 untereinander. Überbreite Gleichungen bricht `check-overflow: true` im Build laut ab.
 
+## Umbrüche in Inline-Formeln & Sinn-Einheiten
+
+Inline-Formeln brechen in schmalen Spalten leicht an Operatoren (`=`, `->`, `+`)
+unschön um. Das Package setzt standardmässig `show math.equation.where(block: false): box`,
+damit Formeln als zusammenhängende Einheiten erhalten bleiben und vor der Formel
+umgebrochen wird, falls sie nicht mehr auf die Zeile passt.
+
+Zusammenhängende Aussagen aus Formel und Bedingung (z. B. `$x(t) -> 0$ für $t -> oo$`)
+bei Bedarf mit `~` koppeln oder in `#box[...]` fassen, damit sie nicht über den
+Zeilenrand zerrissen werden, wenn sie gemeinsam auf eine Zeile passen.
+
 ## Farbe in Formeln
 
 **Positional, innerhalb einer Herleitung:** `markA` Quelle/gegeben, `markB`

@@ -12,7 +12,7 @@
 #import "config.typ": conf
 #import "knobs.typ": pick, reject-unknown
 #import "palette.typ": tone-of, neutral-tone, warn-tone, ink-muted
-#import "structure.typ": chapter-tone, active-tone, tone-stack, full-edges
+#import "structure.typ": chapter-tone, active-tone, tone-stack, full-edges, title-box-above
 
 #let _align = align // vor der Verschattung durch den Parameter sichern
 
@@ -94,117 +94,121 @@
   font: "normal",
   tag: none,
   breakable: auto,
-) = context {
-  reject-unknown("dieser Box", args.named(), _knobs)
-  let c = conf()
-  let is-breakable = if breakable == auto { c.at("breakable", default: false) } else if type(breakable) == bool { breakable } else {
-    panic("Regler »breakable«: erwartet true, false oder auto — nicht " + repr(breakable))
-  }
-  let t = resolve-tone(tone)
+) = {
   let (title, body) = _title-body(args)
+  // Bereits vor dem Layout erkennbar: Diese Box beginnt mit einem Balken.
+  [#metadata(title != none and weight == "loud")<zsf-box-title>]
+  context {
+    reject-unknown("dieser Box", args.named(), _knobs)
+    let c = conf()
+    let is-breakable = if breakable == auto { c.at("breakable", default: false) } else if type(breakable) == bool { breakable } else {
+      panic("Regler »breakable«: erwartet true, false oder auto — nicht " + repr(breakable))
+    }
+    let t = resolve-tone(tone)
 
-  let px = _pad-x(c, pad)
-  let py = _pad-y(c, pad)
-  // Prüft den Wert und liefert ihn zugleich aus.
-  let quiet = pick("weight", weight, ("loud": false, "quiet": true, "caption": false))
-  let body-size = pick("font", font, ("normal": c.font-size.body, "dense": c.font-size.dense))
-  if align not in (left, center, right) {
-    panic("Regler »align«: erwartet left, center oder right — nicht " + repr(align))
-  }
+    let px = _pad-x(c, pad)
+    let py = _pad-y(c, pad)
+    // Prüft den Wert und liefert ihn zugleich aus.
+    let quiet = pick("weight", weight, ("loud": false, "quiet": true, "caption": false))
+    let body-size = pick("font", font, ("normal": c.font-size.body, "dense": c.font-size.dense))
+    if align not in (left, center, right) {
+      panic("Regler »align«: erwartet left, center oder right — nicht " + repr(align))
+    }
 
-  // Fläche: der Baustein wählt die Rolle, der Ton die Farbe.
-  // `auto` heisst: eine Box mit Titel trägt die (sehr blasse) laute Fläche,
-  // eine ohne Titel bleibt weiss. Kräftig ist am Ende nur die Titelzeile.
-  let back = if surface == auto {
-    if quiet or title == none { t.quiet } else { t.loud }
-  } else {
-    pick("surface", surface, ("plain": white, "quiet": t.quiet, "emphasis": t.emphasis))
-  }
+    // Fläche: der Baustein wählt die Rolle, der Ton die Farbe.
+    // `auto` heisst: eine Box mit Titel trägt die (sehr blasse) laute Fläche,
+    // eine ohne Titel bleibt weiss. Kräftig ist am Ende nur die Titelzeile.
+    let back = if surface == auto {
+      if quiet or title == none { t.quiet } else { t.loud }
+    } else {
+      pick("surface", surface, ("plain": white, "quiet": t.quiet, "emphasis": t.emphasis))
+    }
 
-  let titled = title != none
-  let head = if titled {
-    let label = {
-      set text(size: c.font-size.title, weight: "bold")
-      title
-      if tag != none {
-        h(1fr)
-        text(size: c.font-size.tag, weight: "regular", style: "italic", tag)
+    let titled = title != none
+    let head = if titled {
+      let label = {
+        set text(size: c.font-size.title, weight: "bold")
+        title
+        if tag != none {
+          h(1fr)
+          text(size: c.font-size.tag, weight: "regular", style: "italic", tag)
+        }
+      }
+      if weight == "loud" {
+        // Die Titelfläche setzt eine eigene Textfarbe und besitzt damit die Tinte.
+        // Auch wenn der Rumpf randlos ist (pad: "none", z. B. bei Tabellen),
+        // behält die Kopfzeile ihren waagrechten Innenabstand.
+        let title-px = if pad == "none" { c.pad.x } else { px }
+        block(
+          width: 100%,
+          above: 0pt,
+          below: 0pt,
+          fill: t.title-back,
+          inset: (x: title-px, y: c.pad.y-tight),
+          full-edges(text(fill: t.title-text, label)),
+        )
+      } else if quiet {
+        // Leise Fassung: der Titel ist die erste Inhaltszeile, in der Tonfarbe.
+        block(
+          width: 100%,
+          above: 0pt,
+          below: c.space.s,
+          full-edges(text(fill: t.accent, label)),
+        )
       }
     }
-    if weight == "loud" {
-      // Die Titelfläche setzt eine eigene Textfarbe und besitzt damit die Tinte.
-      // Auch wenn der Rumpf randlos ist (pad: "none", z. B. bei Tabellen),
-      // behält die Kopfzeile ihren waagrechten Innenabstand.
-      let title-px = if pad == "none" { c.pad.x } else { px }
-      block(
-        width: 100%,
-        above: 0pt,
-        below: 0pt,
-        fill: t.title-back,
-        inset: (x: title-px, y: c.pad.y-tight),
-        full-edges(text(fill: t.title-text, label)),
-      )
-    } else if quiet {
-      // Leise Fassung: der Titel ist die erste Inhaltszeile, in der Tonfarbe.
-      block(
-        width: 100%,
-        above: 0pt,
-        below: c.space.s,
-        full-edges(text(fill: t.accent, label)),
-      )
+
+    let inner = block(
+      width: 100%,
+      above: 0pt,
+      below: 0pt,
+      fill: back,
+      inset: (x: px, y: py),
+      {
+        // Der Bausteininhalt steht auf `body`, nicht auf der Dokumentgrösse.
+        // Sonst zöge `prose-scale` den Boxinhalt mit — der Regler heisst aber
+        // »nur der verbindende Fliesstext«, und die Tabelle tat es schon richtig.
+        set text(size: body-size)
+        set par(justify: false) if align == center
+        // Klammer um den Inhalt: Was in dieser Box steht, kennt ihren Ton.
+        tone-stack.update(s => s + (t,))
+        if quiet { head }
+        _align(align, body)
+        tone-stack.update(s => s.slice(0, -1))
+      },
+    )
+
+    let shell = block(
+      breakable: is-breakable,
+      width: 100%,
+      above: title-box-above(c.space.s),
+      below: c.space.s,
+      clip: true,
+      radius: if quiet { 0pt } else { c.radius },
+      // Leise Fassung: keine Umrandung, nur die Akzentkante links.
+      stroke: if quiet { (left: c.pad.bar + t.accent) } else { _frame(t, c, frame) },
+      fill: if quiet { back } else { none },
+      {
+        if not quiet { head }
+        inner
+      },
+    )
+
+    // Dritte Fassung: der Titel als leichte Zeile ÜBER der Box.
+    if weight == "caption" and titled {
+      block(above: c.space.s, below: 0pt, {
+        // Eine Beschriftung, keine Überschrift: schlicht, in der Grundfarbe.
+        set text(size: c.font-size.body)
+        title
+        if tag != none {
+          h(1fr)
+          text(size: c.font-size.tag, style: "italic", tag)
+        }
+      })
+      block(above: c.space.xs, shell)
+    } else {
+      shell
     }
-  }
-
-  let inner = block(
-    width: 100%,
-    above: 0pt,
-    below: 0pt,
-    fill: back,
-    inset: (x: px, y: py),
-    {
-      // Der Bausteininhalt steht auf `body`, nicht auf der Dokumentgrösse.
-      // Sonst zöge `prose-scale` den Boxinhalt mit — der Regler heisst aber
-      // »nur der verbindende Fliesstext«, und die Tabelle tat es schon richtig.
-      set text(size: body-size)
-      set par(justify: false) if align == center
-      // Klammer um den Inhalt: Was in dieser Box steht, kennt ihren Ton.
-      tone-stack.update(s => s + (t,))
-      if quiet { head }
-      _align(align, body)
-      tone-stack.update(s => s.slice(0, -1))
-    },
-  )
-
-  let shell = block(
-    breakable: is-breakable,
-    width: 100%,
-    above: c.space.s,
-    below: c.space.s,
-    clip: true,
-    radius: if quiet { 0pt } else { c.radius },
-    // Leise Fassung: keine Umrandung, nur die Akzentkante links.
-    stroke: if quiet { (left: c.pad.bar + t.accent) } else { _frame(t, c, frame) },
-    fill: if quiet { back } else { none },
-    {
-      if not quiet { head }
-      inner
-    },
-  )
-
-  // Dritte Fassung: der Titel als leichte Zeile ÜBER der Box.
-  if weight == "caption" and titled {
-    block(above: c.space.s, below: 0pt, {
-      // Eine Beschriftung, keine Überschrift: schlicht, in der Grundfarbe.
-      set text(size: c.font-size.body)
-      title
-      if tag != none {
-        h(1fr)
-        text(size: c.font-size.tag, style: "italic", tag)
-      }
-    })
-    block(above: c.space.xs, shell)
-  } else {
-    shell
   }
 }
 
@@ -274,9 +278,20 @@
 }
 
 /// Dezente Anmerkung unter einer Formel oder einem Baustein.
-#let note(body) = context {
+/// - Einzelblock `#note[...]`: normaler Fließtext.
+/// - Mehrere Blöcke `#note[A][B][...]`: atomare Einheiten (`box`), die auf derselben
+///   Zeile fliessen, solange Platz ist, und als Ganzes umbrechen, wenn der Platz ausgeht.
+#let note(..args) = context {
   let c = conf()
-  block(above: c.space.s, below: c.space.xs, text(size: c.font-size.note, fill: ink-muted, body))
+  let bodies = args.pos()
+  let content = if bodies.len() > 1 {
+    bodies.map(b => box(b)).join(" ")
+  } else if bodies.len() == 1 {
+    bodies.at(0)
+  } else {
+    none
+  }
+  block(above: c.space.s, below: c.space.xs, text(size: c.font-size.note, fill: ink-muted, content))
 }
 
 /// Zentrierte Formel mit rechtsbündiger Notiz und dynamischer Kollisionsvermeidung:
@@ -396,17 +411,16 @@
   }
 }
 
-#let facts(..args) = context {
-  let c = conf()
+#let facts(..args) = {
   let named = args.named()
   // Ohne Titel entsteht keine Box — dann gibt es keinen Träger für die
   // Box-Regler, und sie fielen vorher lautlos unter den Tisch. `tone` wirkt
   // trotzdem, weil die Liste ihr Aufzählungszeichen selbst färbt.
   let (title, body) = _title-body(args)
   reject-unknown("dieser Liste", named, if title == none { ("tone",) } else { _knobs })
-  let t = resolve-tone(named.at("tone", default: auto))
-
-  let content = {
+  let content = context {
+    let c = conf()
+    let t = resolve-tone(named.at("tone", default: auto))
     set enum(indent: 0pt, body-indent: c.pad.x-tight, spacing: c.space.s)
     set list(
       indent: 0pt,

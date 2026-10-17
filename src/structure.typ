@@ -66,6 +66,108 @@
 }
 
 // ── Balken ───────────────────────────────────────────────────
+#let _flow-items(body) = if type(body) != content {
+  ()
+} else if body.func() == [].func() {
+  body.children.map(_flow-items).flatten()
+} else if body.has("child") and body.has("styles") {
+  _flow-items(body.child)
+} else { (body,) }
+
+#let _reconstruct-flow(body, runs, counter) = {
+  if type(body) != content { return (body, counter) }
+  if body.func() == [].func() {
+    let new-children = ()
+    let c = counter
+    for child in body.children {
+      let (res, next-c) = _reconstruct-flow(child, runs, c)
+      new-children.push(res)
+      c = next-c
+    }
+    (new-children.join(), c)
+  } else if body.has("child") and body.has("styles") {
+    let (res, next-c) = _reconstruct-flow(body.child, runs, counter)
+    (body.func()(res, body.styles), next-c)
+  } else {
+    let c = counter
+    let key = str(c)
+    let res = if key in runs {
+      [#metadata(runs.at(key))<zsf-heading-run>#body]
+    } else {
+      body
+    }
+    (res, c + 1)
+  }
+}
+
+#let _flow-space(it) = repr(it.func()) in ("space", "parbreak", "metadata")
+  or (it.func() == text and it.text.trim() == "")
+
+// Nur echte Nachbarn im Inhaltsfluss bilden eine Titelfolge. Kapitel aus
+// `include` liegen in verschachtelten Sequenzen; deren Reihenfolge bleibt
+// erhalten. Eine Box mit Titelbalken kann eine Folge abschliessen;
+// ihr Rumpf, anderer Inhalt und explizite Umbrüche beenden die Folge.
+#let prepare-headings(body) = {
+  let items = _flow-items(body)
+  let visible = ()
+  let box-title = false
+  for (i, it) in items.enumerate() {
+    if it.func() == metadata and it.has("label") and it.label == <zsf-box-title> {
+      box-title = it.value
+    } else if not _flow-space(it) {
+      visible.push((index: i, heading: it.func() == heading, box: box-title))
+      box-title = false
+    }
+  }
+  let runs = (:)
+  for (n, pair) in visible.enumerate() {
+    if pair.heading or pair.box {
+      runs.insert(str(pair.index), (
+        box: pair.box,
+        before: (n == 0 and pair.heading) or (n > 0 and visible.at(n - 1).heading),
+        after: pair.heading and n + 1 < visible.len()
+          and (visible.at(n + 1).heading or visible.at(n + 1).box),
+      ))
+    }
+  }
+  let (prepared, _) = _reconstruct-flow(body, runs, 0)
+  (
+    body: prepared,
+    starts-with-heading: visible.len() > 0 and visible.first().heading,
+  )
+}
+
+// Nur die oberste, direkt auf einen Titel folgende Box erhält den Abstand.
+// Verschachtelte Boxen haben ihre eigene Boxmarke, aber keine Flussmarke.
+#let title-box-above(normal) = {
+  let boxes = query(selector(<zsf-box-title>).before(here()))
+  if boxes.len() > 0 {
+    let runs = query(selector(<zsf-heading-run>).after(boxes.last().location()).before(here()))
+    if runs.len() > 0 and runs.last().value.box and runs.last().value.before {
+      return conf().bar.consecutive
+    }
+  }
+  normal
+}
+
+#let _bar-spacing(it, above, below) = {
+  let c = conf()
+  let markers = query(selector(<zsf-heading-run>).before(it.location()))
+  if markers.len() > 0 {
+    let marker = markers.last()
+    let following = query(selector(heading).after(marker.location()))
+    // Dynamisch erzeugte Überschriften dürfen keine fremde Marke erben.
+    if not marker.value.box and following.len() > 0 and following.first().location() == it.location() {
+      let run = marker.value
+      return (
+        above: if run.before { c.bar.consecutive } else { above },
+        below: if run.after { c.bar.consecutive } else { below },
+      )
+    }
+  }
+  (above: above, below: below)
+}
+
 // Ein Balken klebt an seinem Inhalt (`sticky`). Damit entfällt die gesamte
 // Reserve- und Penalty-Mechanik des Vorgängers: Es gibt keinen Zustand
 // "Balken wartet auf den ersten Block" und keinen Schwellwert, ab dem eine
@@ -97,8 +199,7 @@
   let c = conf()
   let accent = if it.numbering == none { c.palette.first() } else { current-accent() }
   block(
-    above: c.bar.above-chapter,
-    below: c.bar.below,
+    .._bar-spacing(it, c.bar.above-chapter, c.bar.below),
     _bar(
       fill: accent,
       color: white,
@@ -116,8 +217,7 @@
   let c = conf()
   let t = chapter-tone()
   block(
-    above: c.bar.above-section,
-    below: c.bar.below,
+    .._bar-spacing(it, c.bar.above-section, c.bar.below),
     _bar(
       fill: t.bar,
       color: t.bar-text,
@@ -133,8 +233,7 @@
   let c = conf()
   let t = chapter-tone()
   block(
-    above: c.bar.above-subsection,
-    below: c.bar.below-subsection,
+    .._bar-spacing(it, c.bar.above-subsection, c.bar.below-subsection),
     _bar(
       fill: t.bar-light,
       color: t.bar-light-text,
@@ -190,11 +289,11 @@
 // ── Dokumentkopf ─────────────────────────────────────────────
 // Steht IM Spaltenfluss und ist deshalb eine Spalte breit — nicht über die
 // ganze Seite. Er ist der erste Block der ersten Spalte, kein Seitenkopf.
-#let doc-header(title, author) = context {
+#let doc-header(title, author, followed-by-heading: false) = context {
   let c = conf()
   block(
     above: 0pt,
-    below: c.space.m,
+    below: if followed-by-heading { c.bar.consecutive } else { c.space.m },
     sticky: true,
     width: 100%,
     fill: c.palette.first(),

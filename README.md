@@ -25,6 +25,12 @@ geprüft wird. Sein Inventar liest die API beim Bauen aus dem Quelltext.
 Ein Fork enthält `main.typ`, `chapters/`, `graphics/` und ein Makefile — sonst
 nichts. Der Katalog bleibt hier.
 
+Die ZSF beginnt immer mit Titel und Autorenzeile. `index-position` in `main.typ`
+wählt das optionale Stichwortverzeichnis: `"front"` vorne, `"back"` hinten
+(vor dem Schlusswort) oder `"off"` aus. Das Schlusswort steht am Dokumentende. Referenz
+und Fork-Vorlage verwenden dafür `template/chapters/99_closing.typ` mit den
+Links zur ZSF-Seite und zum Typst-Template.
+
 ```bash
 cd ../zsf-analysis2-fs2026
 make watch                         # schreiben, PDF aktualisiert sich
@@ -44,6 +50,12 @@ und ohne Carlito und NewCM Sans Math stimmt das Satzbild nicht. Ein Fork ist
 folglich nicht eigenständig — er braucht dieses Repository am Platz.
 
 ## Ein Kapitel sieht so aus
+
+Die [Hliddal-Stilmittel](template/docs/style-guide.md) sind die zentrale Auswahlhilfe
+für neue ZSF und Kapitelüberarbeitungen: Farbverfolgung, Grössenfarben, beschriftete
+geschweifte Klammern und weitere Mittel mit Zweck und Beispielen. Die Übersicht
+kommt als `docs/style-guide.md` in jedem neuen Fork mit. Das Kapitel
+„Hliddal-Stilmittel“ in der Referenz zeigt ihr Zusammenspiel im Satz.
 
 ```typ
 #import "@local/zsf:0.1.0": *

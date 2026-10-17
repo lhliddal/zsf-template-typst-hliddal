@@ -73,6 +73,7 @@ check: build test errors lint knobs coverage warnings identity fork-check check-
 ## test — Zusicherungen über die reinen Funktionen
 test: install
 	@typst compile tests/unit.typ tests/out-unit.pdf $(TYPST_ARGS) && rm -f tests/out-unit.pdf && echo "test: ok"
+	@python3 tests/heading-spacing.py
 
 ## errors — falsche Eingaben müssen laut und verständlich scheitern
 errors: install

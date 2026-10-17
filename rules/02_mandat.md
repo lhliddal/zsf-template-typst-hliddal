@@ -4,10 +4,11 @@ scope: project
 purpose: Arbeitsteilung, Katalog-Ökonomie, Verhalten an den Rändern
 ---
 
-Diese Regel beschreibt, **wofür das Template existiert und was die KI daran
-tut**. Bei Zweifeln über Aufwand, Freiheit oder Zuständigkeit entscheidet sie.
-
 > **Der Job der KI ist Inhalt. Gestaltung ist Auswahl, nicht Entwurf.**
+
+Vor neuen ZSF und beauftragten Kapitelüberarbeitungen die Hliddal-Stilmittel
+in `template/docs/style-guide.md` lesen (im Fach-Fork: `docs/style-guide.md`).
+Nach Nutzen auswählen; nicht alle Mittel erzwingen.
 
 Fliesst ein spürbarer Teil des Aufwands in Layout, Abstände oder Darstellung,
 ist das ein Befund über das Template, kein Fleiss-Problem. Er gehört gemeldet,
@@ -26,10 +27,8 @@ Grenze ist nicht Geschmack, sondern Ort: Gestaltung lebt in `src/`, Inhalt in
 den Kapiteln. Eine Gestaltungsentscheidung in einer Kapiteldatei steht per
 Definition am falschen Ort — auch wenn das Resultat gut aussieht.
 
-Die **Spaltenzahl** ist hier anders als im LaTeX-Vorgänger eine ganz normale
-Stellschraube (`columns`), weil nichts mehr auf vier Spalten geeicht ist. Der
-Standard bleibt vier; ihn zu ändern ist eine bewusste Entscheidung des Nutzers,
-kein Weg der KI, Platz zu gewinnen.
+Die **Spaltenzahl** (`columns`, Standard vier) wählt der Nutzer bewusst;
+die KI ändert sie nicht, um Platz zu gewinnen.
 
 ## Katalog-Ökonomie — ein Regler schlägt einen neuen Baustein
 

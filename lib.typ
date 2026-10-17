@@ -121,6 +121,8 @@
     spacing: c.par-space,
   )
   show math.equation: set text(font: c.math-font)
+  // Inline-Formeln als unteilbare Boxen behandeln (verhindert willkürliche Umbrüche an Operatoren mitten in Gleichungen)
+  show math.equation.where(block: false): box
   show math.equation.where(block: true): it => if c.check-overflow {
     layout(size => context {
       let m = measure(it)
@@ -151,6 +153,7 @@
 
   // ── Kopf und Inhalt ────────────────────────────────────────
   // Der Dokumentkopf steht im Spaltenfluss: eine Spalte breit, kein Seitenkopf.
-  _s.doc-header(c.title, c.author)
-  if c.bind-units { _r.bind-units(body) } else { body }
+  let structured = _s.prepare-headings(body)
+  _s.doc-header(c.title, c.author, followed-by-heading: structured.starts-with-heading)
+  if c.bind-units { _r.bind-units(structured.body) } else { structured.body }
 }

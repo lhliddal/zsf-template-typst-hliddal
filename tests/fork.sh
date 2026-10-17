@@ -36,7 +36,7 @@ fi
 DIR="$WORK/zsf-forkcheck"
 
 # Was ein Fork mitbekommt — und was er auf keinen Fall mitbekommt.
-for f in main.typ Makefile chapters/01_beispiel.typ; do
+for f in main.typ Makefile chapters/01_beispiel.typ docs/style-guide.md; do
   [ -f "$DIR/$f" ] || {
     echo "  $f fehlt im frischen Fork"
     fail=1

@@ -6,6 +6,20 @@ purpose: Überschriften, Marker, Verweise, Farbe, Register
 
 ## Gliederung sind normale Überschriften
 
+Direkt aufeinanderfolgende Titelbalken haben 1 pt Abstand, unabhängig von
+Grundschrift und Dichte. Leerraum und unsichtbare Metadaten unterbrechen die
+Titelfolge nicht; auch der Dokumentkopf gehört dazu, wenn ein Titel folgt.
+Eine direkt folgende Inhaltsbox mit Titelbalken erhält ebenfalls 1 pt Abstand.
+Fliesstext, Boxen ohne Titelbalken und explizite Umbrüche unterbrechen die Folge;
+hier gelten die normalen Strukturabstände. Die Erkennung
+liegt zentral im Package; keine lokalen Abstandskorrekturen in Kapiteln.
+
+**Dokumentanfang — business-fact:** Jede ZSF beginnt mit dem Dokumenttitel und der Autorenzeile. Das Stichwortverzeichnis ist optional und abschaltbar; seine Position vorne oder hinten wird pro ZSF nach Wunsch gewählt.
+Zwischen Dokumenttitel samt Autorenzeile
+und dem ersten Kapiteltitel steht in keiner Fach-ZSF eine zusätzliche Status-,
+Hinweis- oder Untertitelzeile wie „Arbeitsfassung“. Arbeitsstände gehören in
+die externe Arbeitsdokumentation.
+
 ```typ
 = Kapitel <ch:name>          // Balken in der Kapitelfarbe, auto-nummeriert
 == Abschnitt <sec:name>      // getönter Balken
@@ -76,6 +90,11 @@ wenn der Sprung in der Prüfung Suchzeit spart. `sec-ref(<label>)` ist die
 kompakte Zielnummer für lokale Übersichten. `script-ref(42)` verweist auf die
 Skript-Seite. Ein Verweis ins Leere bricht den Build.
 
+**Persönliche Präferenz — business-fact:** F-07 (`xref`) ist Loris' Favorit und
+voraussichtlich die am häufigsten verwendete Verweisform. Für präzise Sprünge
+zu Abschnitten und Unterkapiteln innerhalb desselben Kapitels oder
+kapitelübergreifend bevorzugen; weiterhin nach Suchnutzen einsetzen.
+
 **Neuro-Didaktische Doppelkodierung (Farbe vor Zahl):** Unter Prüfungsstress
 sinkt die sequentielle Lesekapazität. Das periphere Sehen erfasst Farben und
 Formen in Millisekunden vor Ziffern:
@@ -110,8 +129,9 @@ bei genau einer Fundstelle zusätzlich auf die Druckseite.
 #kw(term: "Zähler")[Zählers]            // anders angezeigt: die Lemmaform
 ```
 
-Ausgegeben wird das Register mit `make-index()` unter einem `front`-Kapitel am
-Dokumentende.
+Ausgegeben wird das optionale Register mit `make-index()` unter einem `front`-Kapitel.
+`index-position` in `main.typ` wählt `"front"` (nach Titel und Autorenzeile),
+`"back"` (nach den Fachkapiteln, vor dem Schlusswort) oder `"off"` (aus).
 
 Ein `idx-see` trägt die Nummer seines Ziels mit — der Sprung bleibt einer.
 Umlaute brauchen keinen Sortkey: Sortiert wird nach DIN 5007-1 (ä wie a,

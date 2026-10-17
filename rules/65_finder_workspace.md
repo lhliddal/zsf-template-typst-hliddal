@@ -7,7 +7,8 @@ purpose: Lokale Finder-Arbeitsansicht
 ## Finder-Arbeitsansicht
 
 Der Sammelordner `LatexZSFSem2` blendet Systemebene, Harness, Build-Artefakte,
-Templates und Archive im macOS Finder bewusst aus. Das ist nur eine lokale
+und Archive im macOS Finder bewusst aus. Template-Arbeitsordner bleiben sichtbar.
+Das ist nur eine lokale
 Darstellungsschicht: versteckte Regeln und Adapter bleiben funktional und
 verbindlich. Dateien nie verschieben, umbenennen oder löschen, nur um die
 Finder-Ansicht zu verändern. Nach strukturellen Änderungen

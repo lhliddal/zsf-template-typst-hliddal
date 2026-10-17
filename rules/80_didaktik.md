@@ -12,6 +12,16 @@ Nicht Vollständigkeit, nicht Allgemeinheit, nicht lückenlose Strenge.
 
 ## Kernregeln
 
+- **Kein Vorlesungsbegleitkommentar / kein Tutorial:** Keine philosophischen
+  Erklärungen (»Warum transformieren wir?«, »Was gehört zum System?«) und keine
+  mündlichen Metaphern aus Vorlesung oder PVK übernehmen. Wer die ZSF nutzt,
+  kennt die Grundlagen und sucht das operative Werkzeug: Ansatz, Formel,
+  Schrittfolge, Tabelle, Stolperfalle.
+- **Der Fluch der Vollständigkeit:** Der Drang, jede Aussage mit allen
+  theoretischen Randbedingungen aus den Lecture Notes »wasserdicht« zu machen,
+  ist eine Falle. Er erzeugt Bleiwüsten und kostet Übersicht. **Nicht
+  korrekter machen — sondern nützlicher und intuitiver.** Mut zur tragfähigen
+  Vereinfachung auf Kursniveau schlägt akademische Vollständigkeit.
 - **Ungenauigkeiten auf Kursniveau sind ok**, solange sie tragfähig bleiben.
 - **Standard ist die einfachste Kursniveau-Form.** Eine Präzisierung
   hinzuzufügen ist im Zweifel ein Fehler: Zusatzstoff und akademische Strenge

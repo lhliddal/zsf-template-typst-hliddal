@@ -81,7 +81,10 @@ Inhaltsfrage, nicht auf »welche Box nehme ich«.
   Trenner einer Warn-Box ist rot, die Glieder einer `steps(tone: "warn")` sind
   es auch. Es gibt dafür nichts zu setzen — `tone` an der Box genügt, und ein
   Baustein darin braucht ihn nicht ein zweites Mal.
-- **Anmerkungen:** `note[…]` als dezente Zeile unter einer Formel.
+- **Anmerkungen:** `note[…]` als dezente Zeile unter einer Formel. Mehrere Blöcke
+  `note[A][B][…]` werden automatisch als atomare Informationseinheiten (`box`) behandelt:
+  Sie fliessen auf derselben Zeile, solange Platz ist, und brechen als Ganzes um,
+  bevor der Platz ausgeht (keine unschönen Binnentrennungen).
 - **Kollisionsfreie Formel-Notiz:** `formula-line($…$, […])` zentriert die Formel
   und setzt die Notiz rechtsbündig daneben. Bei Platzmangel weicht die Formel leicht aus
   oder bricht zweizeilig um, ohne jemals überdeckt zu werden.

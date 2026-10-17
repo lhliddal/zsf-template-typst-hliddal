@@ -1,6 +1,6 @@
 # ZSF Template (Typst) — AGENTS.md
 
-> ERZEUGT — rules-hash:5b7392f1cdc9b480
+> ERZEUGT — rules-hash:d40ad0648f57a1e7
 >
 > Quelle: `rules/*.md`. Nicht direkt bearbeiten.
 > Ändern: `rules/*.md` editieren → `make sync-rules`. Drift: `make check-rules`.
@@ -20,6 +20,7 @@ make fork NAME=zsf-fach-fs2026
 ## Regel-Index
 
 - `00_meta.md` — project — Zweck, Sprache, kritische Regeln
+- `01_personal_harness.md` — project — Persönliche Entscheidungen, Push-Autorisierung, Adaptervertrag und langlebige Regeln
 - `02_mandat.md` — project — Arbeitsteilung, Katalog-Ökonomie, Verhalten an den Rändern
 - `10_architektur.md` — project — Verzeichnisse, Package/Fork-Trennung, wo was hingehört
 - `15_stellschrauben.md` — project — Was pro ZSF einmalig entschieden wird
@@ -72,12 +73,21 @@ Seiten und ein allfälliges Schlusswort getrennt aus.
   Roh-Syntax oder Codeblock. Gilt nicht für `.typ`-Dateien und Patches.
 - Erledigt ist eine Aufgabe erst nach erfolgreichem `make build` (`60_workflow`).
 
+### `01_personal_harness.md`
+
+# Persönliches KI-Harness
+
+Bei echten Entscheidungen: **Problem**, **Drastik** (1–10), Buchstaben-**Optionen**, **Trade-offs**, **Empfehlung**. `1B` wählt B; `1A/B` kombiniert A und B; `1N` lässt den Punkt weg; `1E(eigene Vorgabe)` ersetzt die Optionen. Nicht für bereits klar beauftragte Arbeit verwenden.
+
+Nie eigenständig `git push` oder `git commit && git push`: nur bei ausdrücklichem Push-Auftrag in derselben Nachricht. `rules/*.md` erzeugt `AGENTS.md` und `CLAUDE.md`; nach Änderungen `make sync-rules` und `make check-rules`. Persönliche Grenzen sind `business-fact`, Ergebnischecks `verifier`, temporäre Modell-Kompensationen brauchen `reviewAfter`.
+
 ### `02_mandat.md`
 
-Diese Regel beschreibt, **wofür das Template existiert und was die KI daran
-tut**. Bei Zweifeln über Aufwand, Freiheit oder Zuständigkeit entscheidet sie.
-
 > **Der Job der KI ist Inhalt. Gestaltung ist Auswahl, nicht Entwurf.**
+
+Vor neuen ZSF und beauftragten Kapitelüberarbeitungen die Hliddal-Stilmittel
+in `template/docs/style-guide.md` lesen (im Fach-Fork: `docs/style-guide.md`).
+Nach Nutzen auswählen; nicht alle Mittel erzwingen.
 
 Fliesst ein spürbarer Teil des Aufwands in Layout, Abstände oder Darstellung,
 ist das ein Befund über das Template, kein Fleiss-Problem. Er gehört gemeldet,
@@ -96,10 +106,8 @@ Grenze ist nicht Geschmack, sondern Ort: Gestaltung lebt in `src/`, Inhalt in
 den Kapiteln. Eine Gestaltungsentscheidung in einer Kapiteldatei steht per
 Definition am falschen Ort — auch wenn das Resultat gut aussieht.
 
-Die **Spaltenzahl** ist hier anders als im LaTeX-Vorgänger eine ganz normale
-Stellschraube (`columns`), weil nichts mehr auf vier Spalten geeicht ist. Der
-Standard bleibt vier; ihn zu ändern ist eine bewusste Entscheidung des Nutzers,
-kein Weg der KI, Platz zu gewinnen.
+Die **Spaltenzahl** (`columns`, Standard vier) wählt der Nutzer bewusst;
+die KI ändert sie nicht, um Platz zu gewinnen.
 
 ## Katalog-Ökonomie — ein Regler schlägt einen neuen Baustein
 
@@ -388,7 +396,10 @@ Inhaltsfrage, nicht auf »welche Box nehme ich«.
   Trenner einer Warn-Box ist rot, die Glieder einer `steps(tone: "warn")` sind
   es auch. Es gibt dafür nichts zu setzen — `tone` an der Box genügt, und ein
   Baustein darin braucht ihn nicht ein zweites Mal.
-- **Anmerkungen:** `note[…]` als dezente Zeile unter einer Formel.
+- **Anmerkungen:** `note[…]` als dezente Zeile unter einer Formel. Mehrere Blöcke
+  `note[A][B][…]` werden automatisch als atomare Informationseinheiten (`box`) behandelt:
+  Sie fliessen auf derselben Zeile, solange Platz ist, und brechen als Ganzes um,
+  bevor der Platz ausgeht (keine unschönen Binnentrennungen).
 - **Kollisionsfreie Formel-Notiz:** `formula-line($…$, […])` zentriert die Formel
   und setzt die Notiz rechtsbündig daneben. Bei Platzmangel weicht die Formel leicht aus
   oder bricht zweizeilig um, ohne jemals überdeckt zu werden.
@@ -440,6 +451,20 @@ Inhaltsfrage, nicht auf »welche Box nehme ich«.
 ### `30_struktur.md`
 
 ## Gliederung sind normale Überschriften
+
+Direkt aufeinanderfolgende Titelbalken haben 1 pt Abstand, unabhängig von
+Grundschrift und Dichte. Leerraum und unsichtbare Metadaten unterbrechen die
+Titelfolge nicht; auch der Dokumentkopf gehört dazu, wenn ein Titel folgt.
+Eine direkt folgende Inhaltsbox mit Titelbalken erhält ebenfalls 1 pt Abstand.
+Fliesstext, Boxen ohne Titelbalken und explizite Umbrüche unterbrechen die Folge;
+hier gelten die normalen Strukturabstände. Die Erkennung
+liegt zentral im Package; keine lokalen Abstandskorrekturen in Kapiteln.
+
+**Dokumentanfang — business-fact:** Jede ZSF beginnt mit dem Dokumenttitel und der Autorenzeile. Das Stichwortverzeichnis ist optional und abschaltbar; seine Position vorne oder hinten wird pro ZSF nach Wunsch gewählt.
+Zwischen Dokumenttitel samt Autorenzeile
+und dem ersten Kapiteltitel steht in keiner Fach-ZSF eine zusätzliche Status-,
+Hinweis- oder Untertitelzeile wie „Arbeitsfassung“. Arbeitsstände gehören in
+die externe Arbeitsdokumentation.
 
 ```typ
 = Kapitel <ch:name>          // Balken in der Kapitelfarbe, auto-nummeriert
@@ -511,6 +536,11 @@ wenn der Sprung in der Prüfung Suchzeit spart. `sec-ref(<label>)` ist die
 kompakte Zielnummer für lokale Übersichten. `script-ref(42)` verweist auf die
 Skript-Seite. Ein Verweis ins Leere bricht den Build.
 
+**Persönliche Präferenz — business-fact:** F-07 (`xref`) ist Loris' Favorit und
+voraussichtlich die am häufigsten verwendete Verweisform. Für präzise Sprünge
+zu Abschnitten und Unterkapiteln innerhalb desselben Kapitels oder
+kapitelübergreifend bevorzugen; weiterhin nach Suchnutzen einsetzen.
+
 **Neuro-Didaktische Doppelkodierung (Farbe vor Zahl):** Unter Prüfungsstress
 sinkt die sequentielle Lesekapazität. Das periphere Sehen erfasst Farben und
 Formen in Millisekunden vor Ziffern:
@@ -545,8 +575,9 @@ bei genau einer Fundstelle zusätzlich auf die Druckseite.
 #kw(term: "Zähler")[Zählers]            // anders angezeigt: die Lemmaform
 ```
 
-Ausgegeben wird das Register mit `make-index()` unter einem `front`-Kapitel am
-Dokumentende.
+Ausgegeben wird das optionale Register mit `make-index()` unter einem `front`-Kapitel.
+`index-position` in `main.typ` wählt `"front"` (nach Titel und Autorenzeile),
+`"back"` (nach den Fachkapiteln, vor dem Schlusswort) oder `"off"` (aus).
 
 Ein `idx-see` trägt die Nummer seines Ziels mit — der Sprung bleibt einer.
 Umlaute brauchen keinen Sortkey: Sortiert wird nach DIN 5007-1 (ä wie a,
@@ -655,6 +686,17 @@ Lange Gleichungen in schmalen Spalten über mehrere Zeilen aufteilen, höchstens
 eine Gleichung pro Zeile. Grössere Matrizen nie nebeneinander, sondern
 untereinander. Überbreite Gleichungen bricht `check-overflow: true` im Build laut ab.
 
+## Umbrüche in Inline-Formeln & Sinn-Einheiten
+
+Inline-Formeln brechen in schmalen Spalten leicht an Operatoren (`=`, `->`, `+`)
+unschön um. Das Package setzt standardmässig `show math.equation.where(block: false): box`,
+damit Formeln als zusammenhängende Einheiten erhalten bleiben und vor der Formel
+umgebrochen wird, falls sie nicht mehr auf die Zeile passt.
+
+Zusammenhängende Aussagen aus Formel und Bedingung (z. B. `$x(t) -> 0$ für $t -> oo$`)
+bei Bedarf mit `~` koppeln oder in `#box[...]` fassen, damit sie nicht über den
+Zeilenrand zerrissen werden, wenn sie gemeinsam auf eine Zeile passen.
+
 ## Farbe in Formeln
 
 **Positional, innerhalb einer Herleitung:** `markA` Quelle/gegeben, `markB`
@@ -742,7 +784,8 @@ Commit-Autor ist ausschliesslich die menschliche Git-Identität. Niemals
 ## Finder-Arbeitsansicht
 
 Der Sammelordner `LatexZSFSem2` blendet Systemebene, Harness, Build-Artefakte,
-Templates und Archive im macOS Finder bewusst aus. Das ist nur eine lokale
+und Archive im macOS Finder bewusst aus. Template-Arbeitsordner bleiben sichtbar.
+Das ist nur eine lokale
 Darstellungsschicht: versteckte Regeln und Adapter bleiben funktional und
 verbindlich. Dateien nie verschieben, umbenennen oder löschen, nur um die
 Finder-Ansicht zu verändern. Nach strukturellen Änderungen
@@ -790,6 +833,16 @@ Nicht Vollständigkeit, nicht Allgemeinheit, nicht lückenlose Strenge.
 
 ## Kernregeln
 
+- **Kein Vorlesungsbegleitkommentar / kein Tutorial:** Keine philosophischen
+  Erklärungen (»Warum transformieren wir?«, »Was gehört zum System?«) und keine
+  mündlichen Metaphern aus Vorlesung oder PVK übernehmen. Wer die ZSF nutzt,
+  kennt die Grundlagen und sucht das operative Werkzeug: Ansatz, Formel,
+  Schrittfolge, Tabelle, Stolperfalle.
+- **Der Fluch der Vollständigkeit:** Der Drang, jede Aussage mit allen
+  theoretischen Randbedingungen aus den Lecture Notes »wasserdicht« zu machen,
+  ist eine Falle. Er erzeugt Bleiwüsten und kostet Übersicht. **Nicht
+  korrekter machen — sondern nützlicher und intuitiver.** Mut zur tragfähigen
+  Vereinfachung auf Kursniveau schlägt akademische Vollständigkeit.
 - **Ungenauigkeiten auf Kursniveau sind ok**, solange sie tragfähig bleiben.
 - **Standard ist die einfachste Kursniveau-Form.** Eine Präzisierung
   hinzuzufügen ist im Zweifel ein Fehler: Zusatzstoff und akademische Strenge
