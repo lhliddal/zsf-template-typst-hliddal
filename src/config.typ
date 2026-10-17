@@ -188,7 +188,8 @@
       // müssen mit ihr zusammenbleiben, wenn ein Rollen-Faktor gedreht wird.
       tag: c.size * 0.82, // Meta-Tag im Titel
       header-note: c.size * quiet-step, // Autorenzeile im Dokumentkopf
-      footer: 6pt, // Seitenmöbel: feste physische Grösse
+      footer: 6pt, // Seitenmöbel: Release-Kennung
+      footer-page: 9.5pt, // Seitenmöbel: Seitenzahl (feste physische Grösse)
     ),
   )
 }

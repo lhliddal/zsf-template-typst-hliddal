@@ -15,7 +15,7 @@
 // die Gliederung flacher, nicht tiefer.
 
 #import "config.typ": conf
-#import "palette.typ": tone-of, ink-faint, ink-on-accent-soft
+#import "palette.typ": tone-of, ink-faint, ink-on-accent-soft, body-fill
 
 // ── Kapitelfarbe ─────────────────────────────────────────────
 // Slot 0 gehört dem Front-Matter; nummerierte Kapitel rotieren über den Rest.
@@ -320,16 +320,15 @@
 }
 
 // ── Seitenfuss ───────────────────────────────────────────────
-// Kennung mittig, Seitenzahl rechts — beide gedämpft, damit sie im
-// Prüfungsstress nicht mit Inhalt verwechselt werden.
+// Kennung mittig (dezent gedämpft), Seitenzahl rechts (gross, fett, schwarz
+// für schnelle Orientierung im Prüfungsstress wie im bewährten Standard).
 #let page-footer(release) = context {
   let c = conf()
-  set text(size: c.font-size.footer, fill: ink-faint)
   grid(
     columns: (1fr, auto, 1fr),
-    align: (left, center, right),
+    align: (horizon + left, horizon + center, horizon + right),
     [],
-    release,
-    counter(page).display(),
+    text(size: c.font-size.footer, fill: ink-faint)[#release],
+    text(size: c.font-size.footer-page, weight: "bold", fill: body-fill)[#counter(page).display()],
   )
 }

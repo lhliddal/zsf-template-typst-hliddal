@@ -51,7 +51,7 @@ catalog-status:
 ## install — Package unter @local/zsf verfügbar machen (Symlink auf dieses Repo)
 install:
 	@mkdir -p "$$(dirname "$(PKG_DIR)")"
-	@if [ ! -L "$(PKG_DIR)" ]; then ln -sfn "$(ROOT)" "$(PKG_DIR)"; echo "@local/$(PKG_NAME):$(PKG_VER) → $(ROOT)"; fi
+	@if [ ! -L "$(PKG_DIR)" ] || [ "$$(readlink "$(PKG_DIR)")" != "$(ROOT)" ]; then ln -sfn "$(ROOT)" "$(PKG_DIR)"; echo "@local/$(PKG_NAME):$(PKG_VER) → $(ROOT)"; fi
 
 ## fork — neuen Fach-Fork anlegen:  make fork NAME=zsf-analysis2-fs2026
 fork: install
