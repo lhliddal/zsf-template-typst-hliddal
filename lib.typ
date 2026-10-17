@@ -101,7 +101,7 @@
     columns: c.columns,
     fill: white,
     footer: _s.page-footer(c.release),
-    footer-descent: c.margin * 0.4,
+    footer-descent: c.footer-descent,
   )
   // Der Steg der Seitenspalten haengt am `columns`-Element, nicht an `page`.
   set columns(gutter: c.gutter)

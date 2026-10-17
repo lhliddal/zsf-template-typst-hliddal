@@ -321,14 +321,15 @@
 
 // ── Seitenfuss ───────────────────────────────────────────────
 // Kennung mittig (dezent gedämpft), Seitenzahl rechts (gross, fett, schwarz
-// für schnelle Orientierung im Prüfungsstress wie im bewährten Standard).
+// mit symmetrischem Abstand von 2 mm nach rechts und unten).
 #let page-footer(release) = context {
   let c = conf()
+  let dx = c.margin - c.footer-inset
   grid(
     columns: (1fr, auto, 1fr),
-    align: (horizon + left, horizon + center, horizon + right),
+    align: (bottom + left, bottom + center, bottom + right),
     [],
     text(size: c.font-size.footer, fill: ink-faint)[#release],
-    text(size: c.font-size.footer-page, weight: "bold", fill: body-fill)[#counter(page).display()],
+    move(dx: dx)[#text(size: c.font-size.footer-page, weight: "bold", fill: body-fill)[#counter(page).display()]],
   )
 }

@@ -163,6 +163,9 @@
     // Dieselbe leise Stufe als VERHÄLTNIS — für Stellen, die schon in einer
     // gesetzten Umgebung stehen und ihr folgen sollen (Register-Seitenzahl).
     quiet-scale: quiet-step,
+    // Seitenmöbel: fester physischer Abstand zum Rand (symmetrisch 2 mm nach rechts und unten)
+    footer-inset: 2mm,
+    footer-descent: -1mm,
     // Schriftrollen, alle als Vielfaches der Grundgrösse.
     // Drei Rollen, drei Fragen. `body` ist der Bausteininhalt, `prose` der
     // Text dazwischen, und alles Übrige hängt direkt an der Grundgrösse —
