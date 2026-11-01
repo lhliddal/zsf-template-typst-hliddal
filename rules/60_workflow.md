@@ -47,7 +47,7 @@ Nie `AGENTS.md` oder seine Symlinks editieren — sie sind erzeugt. Stattdessen
 die passende `rules/*.md` ändern, dann `make sync-rules`. `make check` meldet
 Drift.
 
-**Was in `rules/` gehört:** Alles hier landet in jeder Sitzung im Kontext. Der
+**Was in `rules/` gehört:** Nur der kompakte Codex-Einstieg wird automatisch geladen; Fachregeln werden bei Bedarf gelesen. Der
 Massstab ist nicht »stimmt und ist interessant«, sondern: *Braucht eine KI das
 beim Arbeiten, ohne dass man sie hinschickt?* Historische Begründungen,
 Wiederholungen und Detailverbote gegen Dinge, die ohnehin niemand täte, gehören
@@ -66,3 +66,7 @@ Shell, CI und fremde Systeme.
 
 Commit-Autor ist ausschliesslich die menschliche Git-Identität. Niemals
 `Co-Authored-By`, Modellnamen oder Tool-Signaturen in Commit-Nachrichten.
+
+## Kompakter Codex-Einstieg (01.11.2026)
+
+`rules/00_codex_entry.md` ist die Quelle der kurzen AGENTS.md. Die übrigen Regeln bleiben verbindliche Fachquellen und werden auftragsbezogen gelesen; sie sind keine automatische Vollinjection mehr. Der persönliche Kern kommt aus dem globalen Codex-Profil. Vorhandene Sync-/Driftbefehle erhalten. Diese Migration verändert keine Inhalte, Gestaltung oder PDF-Builds; fachbezogene Gates gelten weiterhin im jeweiligen Auftrag.

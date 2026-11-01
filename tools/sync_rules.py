@@ -45,6 +45,9 @@ def build() -> str:
     if not files:
         sys.exit("rules/ ist leer")
     parsed = [(p, *parse(p)) for p in files]
+    entry = next((body for path, _, body in parsed if path.name == "00_codex_entry.md"), None)
+    if entry is not None:
+        return "> ERZEUGT aus rules/00_codex_entry.md; make sync-rules / make check-rules.\n\n" + entry + "\n"
 
     body_hash = hashlib.sha256(
         "".join(b for _, _, b in parsed).encode("utf-8")
