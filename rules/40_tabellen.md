@@ -4,6 +4,11 @@ scope: chapters
 purpose: Tabellen
 ---
 
+Jede Tabelle hat einen aussagekräftigen Titel: einen eigenen oder einen
+unmittelbar zugehörigen Titel der umgebenden Box. Eine Spaltenkopfzeile allein
+ersetzt diese inhaltliche Einordnung nicht. Keine doppelten Titel für dieselbe
+Tabelle setzen.
+
 Tabelle und Tabellenbox sind **ein** Baustein:
 
 ```typ

@@ -51,10 +51,13 @@ beide `font`-Stufen), `prose-scale` den Text, der zu **keinem** gehört.
 eine Formel in einer zweispaltigen Zelle einzeilig bleibt, entscheidet er
 allein — über `size` gelöst schrumpfen die Balken mit.
 
-**Reihenfolge beim Platzsparen:** `size` (grösster Hebel), dann `density`,
-zuletzt `leading` — danach das PDF auf kollidierende Formelzeilen prüfen. Die
-drei sind getrennt, weil unterschiedlich riskant: Abstände vertragen jede
-Skalierung, die Zeilenhöhe enthält die Schrift selbst.
+**Platzbedarf:** Bei einer beauftragten Verdichtung zuerst Inhalt,
+Doppelungen und Struktur im erlaubten Umfang prüfen (`80_didaktik`).
+Lesbarkeit und bewusste Schrift-/Spaltenentscheidungen erhalten. Für eine
+autorisierte Anpassung des Satzes `density`, `size` und zuletzt `leading`
+gezielt nach der Ursache wählen; danach auf kollidierende Formelzeilen prüfen.
+Die Zeilenhöhe enthält die Schrift selbst und verträgt weniger Verdichtung
+als reiner Leerraum. Ein Seitenziel gilt nur auf ausdrücklichen Auftrag.
 
 ## Die 3-Ebenen-Regler-Pyramide (L1 / L2 / L3)
 

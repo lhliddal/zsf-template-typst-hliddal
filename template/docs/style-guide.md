@@ -1,6 +1,11 @@
 # Hliddal-Stilmittel
 
-Diese Übersicht ist die Ausgangsbasis für neue ZSF und für beauftragte Überarbeitungen bestehender Kapitel. Stilmittel nach ihrem Nutzen auswählen: Zuordnung zeigen, Teile benennen, einen Arbeitsweg lesbar machen oder eine wichtige Stelle auffindbar machen. Nicht jedes Mittel muss in jedem Kapitel vorkommen. Fachinhalt, Annahmen und Quellen bleiben unverändert, sofern kein Inhaltsauftrag vorliegt.
+Die gemeinsamen [ZSF-Prinzipien](../../rules/80_didaktik.md) bestimmen Stoffauswahl,
+intuitives Verständnis, konkrete Anwendung und ersetzende Überarbeitungen;
+der [Sprachstil](../../rules/00_meta.md) gilt in der gewählten Dokumentsprache.
+Diese Übersicht erklärt die vorhandenen Darstellungsmittel. Vor neuen ZSF
+und beauftragten Kapitelüberarbeitungen lesen; nach tatsächlichem Nutzen
+wählen, ohne jedes Mittel zu erzwingen.
 
 ## Übersicht
 

@@ -12,7 +12,7 @@ Echte Entscheidungen mit Problem, Drastik, sinnvollen Optionen (mindestens drei 
 
 ## Quellen nach Auftrag
 
-- Vor Inhalts-/Layoutarbeit die Regeln `00_meta.md`, `80_didaktik.md` und vorhandene Mandatsregeln im lokalen `rules/` lesen; bewusste fachspezifische Ausnahmen haben Vorrang. Das Fachmaterial und Quellenverzeichnis bestimmen erlaubte Quellen; keine Prüfungsquellen verwenden, wenn lokal ausgeschlossen.
+- Vor Inhalts-/Layoutarbeit die Regeln `00_meta.md`, `80_didaktik.md` und vorhandene Mandatsregeln im lokalen `rules/` lesen. `80_didaktik.md` trägt die gemeinsamen ZSF-Prinzipien: bewusste Stoffauswahl (bei zweifelhaftem Nutzen eher weglassen), intuitive Einordnung, konkrete Anwendung und ersetzendes Rework. Stilmittel nach Nutzen wählen. Bewusste fachspezifische Ausnahmen haben Vorrang. Das Fachmaterial und Quellenverzeichnis bestimmen erlaubte Quellen; keine Prüfungsquellen verwenden, wenn lokal ausgeschlossen.
 - Fachliche Details und Gestaltungskonventionen liegen in `rules/`; nur die für die Änderung passenden Architektur-, Struktur-, Tabellen-, Formel-, Code- oder Indexregeln lesen. Bestehende Bausteine und Regler verwenden, Layout nicht in Kapitel-Fachinhalt mischen.
 - Build/Verifikation/Harness-Pflege: `rules/60_workflow.md`; vor Git/Veröffentlichung `rules/70_github.md` und die Parent-Vorgaben zu bereinigter Fachhistorie beachten. Verbindliche Gates erhalten, keine zusätzliche Prüffamilie für reine Harness-Arbeit.
 

@@ -51,6 +51,12 @@ folglich nicht eigenständig — er braucht dieses Repository am Platz.
 
 ## Ein Kapitel sieht so aus
 
+Die [didaktische Leitlinie](rules/80_didaktik.md) gilt für die gesamte ZSF:
+zentrale Begriffe, Zeichen und Zusammenhänge verständlich machen. Gemeinsame
+Symbolübersichten am Anfang, konkrete Beispiele, Beschriftungen an
+Formeltermen, Grafiken und lokale Erinnerungen werden nach ihrem tatsächlichen
+Verständnisnutzen eingesetzt; sie bilden kein Pflichtschema.
+
 Die [Hliddal-Stilmittel](template/docs/style-guide.md) sind die zentrale Auswahlhilfe
 für neue ZSF und Kapitelüberarbeitungen: Farbverfolgung, Grössenfarben, beschriftete
 geschweifte Klammern und weitere Mittel mit Zweck und Beispielen. Die Übersicht

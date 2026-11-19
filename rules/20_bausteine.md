@@ -104,6 +104,11 @@ Inhaltsfrage, nicht auf »welche Box nehme ich«.
   passt das Bild in die Zeile, in `fig` füllt es einen Block. `height` gehört
   nur an eine Stelle, die bewusst aus der Reihe fallen soll. Keine Rastergrafiken
   (PNG/JPG) für Plots — Vektorgrafiken bevorzugt.
+- **Grafiken erklären:** Farben, Linienarten und Markierungen direkt zuordnen,
+  durch Beschriftung oder eine nahe Legende. Bei zusammengehörigen Bildern
+  dieselben Grössen gleich kennzeichnen; Text kollisionsfrei beim gemeinten
+  Element platzieren. Wichtige Leseaussagen gehören in normal lesbaren Text
+  mit klarer Zugehörigkeit zum Bild, nicht in kleine graue Bildunterschriften.
 - **Diagramme & Graphen:**
   - *Funktionsverläufe & Geometrie:* Nativ mit `@preview/cetz` und `@preview/cetz-plot` direkt in `fig(…)` oder `picture[…]`.
   - *Flussbilder & Kreisprozesse:* Nativ mit `@preview/fletcher`.

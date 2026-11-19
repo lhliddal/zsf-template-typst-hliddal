@@ -6,6 +6,10 @@ purpose: Überschriften, Marker, Verweise, Farbe, Register
 
 ## Gliederung sind normale Überschriften
 
+Fachkapitel mit einem kurzen, einfachen Zweckeinstieg eröffnen: Worum geht
+es und wozu wird es verwendet? Wenige passende Sätze genügen; keine
+historische Einleitung oder wiederholte Inhaltsliste.
+
 Direkt aufeinanderfolgende Titelbalken haben 1 pt Abstand, unabhängig von
 Grundschrift und Dichte. Leerraum und unsichtbare Metadaten unterbrechen die
 Titelfolge nicht; auch der Dokumentkopf gehört dazu, wenn ein Titel folgt.
@@ -19,6 +23,13 @@ Zwischen Dokumenttitel samt Autorenzeile
 und dem ersten Kapiteltitel steht in keiner Fach-ZSF eine zusätzliche Status-,
 Hinweis- oder Untertitelzeile wie „Arbeitsfassung“. Arbeitsstände gehören in
 die externe Arbeitsdokumentation.
+
+Eine sinnvolle gemeinsame Übersicht oder allgemeine Grundlage vor den
+Fachkapiteln gehört in **Kapitel 0**, wenn sie keinem Fachkapitel zugehört
+und vorne gebraucht wird. Bei einem vorne gewählten Index ist die Reihenfolge
+Titel/Autor → Index → Kapitel 0 → Kapitel 1; vor dem Index steht keine
+zusätzliche Übersicht. Kapitel 0 ist kein Pflichtkapitel und ersetzt keine
+ausdrücklich anders gewählte Indexposition.
 
 ```typ
 = Kapitel <ch:name>          // Balken in der Kapitelfarbe, auto-nummeriert
@@ -90,10 +101,11 @@ wenn der Sprung in der Prüfung Suchzeit spart. `sec-ref(<label>)` ist die
 kompakte Zielnummer für lokale Übersichten. `script-ref(42)` verweist auf die
 Skript-Seite. Ein Verweis ins Leere bricht den Build.
 
-**Persönliche Präferenz — business-fact:** F-07 (`xref`) ist Loris' Favorit und
-voraussichtlich die am häufigsten verwendete Verweisform. Für präzise Sprünge
-zu Abschnitten und Unterkapiteln innerhalb desselben Kapitels oder
-kapitelübergreifend bevorzugen; weiterhin nach Suchnutzen einsetzen.
+**Persönliche Präferenz — business-fact:** Für interne Verweise bevorzugt
+Loris F-07 (`xref`). Für einen Sprung zu einer konkreten Formel, Tabelle
+oder Grafik innerhalb eines Abschnitts steht ein nativer Anker wie
+`#metadata(none) <ref:calculation>` direkt vor dem Baustein.
+`xref(<ref:calculation>)` zeigt die Abschnittsnummer und springt zum Anker.
 
 **Neuro-Didaktische Doppelkodierung (Farbe vor Zahl):** Unter Prüfungsstress
 sinkt die sequentielle Lesekapazität. Das periphere Sehen erfasst Farben und

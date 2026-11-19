@@ -4,35 +4,103 @@ scope: chapters
 purpose: Inhaltliches Prinzip — was drinsteht und wie erklärt wird
 ---
 
-Die ZSF wird **in der Prüfung** benutzt. Massstab für jeden Satz:
+Die ZSF unterstützt Verständnis, Vorbereitung und selbstständiges Anwenden;
+wo im Fach erlaubt, wird sie auch **in der Prüfung** benutzt. Massstab:
 
-> Hilft das beim schnellen, sicheren Lösen von Prüfungsaufgaben?
+> Hilft das, Zeichen und Begriffe einzuordnen, Zusammenhänge zu verstehen
+> und Aufgaben schnell und sicher zu lösen?
 
-Nicht Vollständigkeit, nicht Allgemeinheit, nicht lückenlose Strenge.
+## Intuitives Verständnis
 
-## Kernregeln
+Die ZSF soll zentrale Begriffe, Symbole und Zusammenhänge aus sich heraus
+verständlich machen. Der Leser soll ihre Bedeutung erklären, Beziehungen
+erkennen und Wirkungen abschätzen können. Zentrale Verständnislücken dürfen
+direkt in der ZSF geschlossen werden.
 
-- **Kein Vorlesungsbegleitkommentar / kein Tutorial:** Keine philosophischen
-  Erklärungen (»Warum transformieren wir?«, »Was gehört zum System?«) und keine
-  mündlichen Metaphern aus Vorlesung oder PVK übernehmen. Wer die ZSF nutzt,
-  kennt die Grundlagen und sucht das operative Werkzeug: Ansatz, Formel,
-  Schrittfolge, Tabelle, Stolperfalle.
-- **Der Fluch der Vollständigkeit:** Der Drang, jede Aussage mit allen
-  theoretischen Randbedingungen aus den Lecture Notes »wasserdicht« zu machen,
-  ist eine Falle. Er erzeugt Bleiwüsten und kostet Übersicht. **Nicht
-  korrekter machen — sondern nützlicher und intuitiver.** Mut zur tragfähigen
-  Vereinfachung auf Kursniveau schlägt akademische Vollständigkeit.
-- **Ungenauigkeiten auf Kursniveau sind ok**, solange sie tragfähig bleiben.
-- **Standard ist die einfachste Kursniveau-Form.** Eine Präzisierung
-  hinzuzufügen ist im Zweifel ein Fehler: Zusatzstoff und akademische Strenge
-  über das zum Lösen Nötige hinaus kosten Lesezeit und Sicherheit. Nur
-  aufnehmen, wenn die Präzisierung *selbst* prüfungsrelevant ist und die
-  Lesbarkeit nicht kostet. Das ist ein bewusster Guardrail — ein fähigeres
-  Modell neigt eher dazu, ungefragt »vollständiger« zu werden.
-- Darstellungsformen sind Werkzeuge, keine Checkliste: eine nummerierte Liste
-  nur bei einer stabilen Schrittfolge, `danger` nur bei einer echten Falle.
+- **Symbole einordnen:** Bedeutung, Rolle (etwa Signal, Funktion oder Matrix)
+  und Beziehungen erklären. Wo hilfreich, am Anfang der ZSF eine gemeinsame,
+  nach Zusammenhängen gegliederte Symbolübersicht mit konkreten Beispielen
+  vorsehen. Mehrfach belegte Zeichen nach Kontext unterscheiden.
+- **Konkrete Vorstellungen ermöglichen:** Ein passendes, knappes Beispiel
+  verwenden, wenn es abstrakte Grössen oder Zusammenhänge greifbar macht.
+  Innerhalb eines Zusammenhangs beim selben Beispiel bleiben.
+- **Formeln lesbar machen:** Die Bedeutung wichtiger Terme direkt beschriften
+  oder unmittelbar zuordnen. Zusätzliche mathematische Herleitungen sind
+  keine Standardanforderung; benötigte Rechenwege bleiben verständlich.
+- **Wirkungen sichtbar machen:** Geeignete Grafiken und Vergleiche zeigen,
+  was sich etwa durch einen Parameter oder Eingriff verändert. Gute
+  vorhandene Darstellungen nutzen und mit der Erklärung verbinden.
+- **Gemeinsame Erklärung, lokale Erinnerung:** Zusammenhängende Erklärungen
+  an einer passenden Hauptstelle bündeln. An Anwendungsstellen die benötigte
+  kurze Erinnerung und einen gezielten Verweis geben; neue Beziehungen dort
+  erklären, wo sie gebraucht werden.
+
+Diese Mittel nach ihrem tatsächlichen Verständnisnutzen wählen: kein starres
+Darstellungsschema, keine Pflicht zu einer vollständigen Symbolsammlung,
+zu Beispielen in jedem Abschnitt oder zu flächendeckend neuen Grafiken.
+Bestehende Fach-, Quellen- und Formatentscheidungen bleiben massgeblich.
+
+## Stoffauswahl und Kursniveau
+
+- **Nutzen entscheidet über die Aufnahme.** Zwei Fragen getrennt beurteilen:
+  Wird der Inhalt im vereinbarten Kurs-/Lernrahmen gebraucht? Ist benötigter
+  Inhalt so dargestellt, dass man damit arbeiten kann? Auch eine kurze,
+  verständliche und schön gesetzte Formel kann unnötigen Stoff behandeln.
+  **Bei zweifelhaftem Kurs- oder Anwendungsnutzen eher weglassen**, statt
+  vorsorglich aufzunehmen; dies gilt auch für bestehende KI-Ausarbeitung
+  innerhalb einer beauftragten Stoffauswahl. Ausdrückliche Nutzerentscheidungen
+  und der vereinbarte Fachumfang bleiben massgeblich.
+- **Einfache Grundlagen können unverzichtbar sein.** Variablenbedeutungen,
+  Einheiten, elementare Rechenhilfen und Beispiele nach ihrem tatsächlichen
+  Nutzen beurteilen. Einfachheit ist kein Streichungsgrund; fachliche
+  Schwierigkeit ist kein Aufnahmegrund.
+- **Standard ist die einfachste tragfähige Kursniveau-Form.** Unterrichtete
+  Annahmen und Vereinfachungen beibehalten, solange sie im behandelten Rahmen
+  tragen. Für eine Aufgabe den einfachsten brauchbaren Rechenweg wählen;
+  zusätzliche allgemeine Methoden, Hilfsgrössen und Formelapparate entfallen,
+  wenn direktes Einsetzen oder gewöhnliche Algebra dieselbe Aufgabe löst.
+  Bedingungen und Präzisierungen sichtbar machen, wenn sie dort die
+  Fallwahl, Rechnung oder Interpretation verändern. Zusätzliche Allgemeinheit,
+  Herleitungen und mathematische Absicherung allein rechtfertigen keinen
+  Zusatzstoff. Die interne Fachprüfung darf ausführlicher sein als die ZSF.
+
+## Anwendung und Überarbeitung
+
+- **Anwendbare Verfahren geben konkrete Arbeitsschritte.** Der Leser soll aus
+  den gegebenen Daten erkennen, was er bestimmt, wie er dabei vorgeht und
+  wofür er das Ergebnis verwendet. Benötigte Grössen, Fallwahl und einsetzbare
+  Formeln stehen beim Verfahren. Wörter wie «bestimmen», «normieren» oder
+  «entsprechend anpassen» dürfen den entscheidenden Übergang nicht ersetzen.
+  Rechenwege bis zum tatsächlich verwendbaren Ergebnis führen; keine Pflicht,
+  bereits klare Schritte auszuschreiben oder jeden Fall vollständig herzuleiten.
+- **Benötigte Hilfen direkt im Schritt verlinken.** Braucht ein Schritt eine
+  anderswo erklärte Formel, Tabelle oder Übersicht, führt der Verweis zur
+  konkreten Fundstelle. Die benötigte Bedingung und direkt einsetzbare Formel
+  bleiben beim Verfahren. Ist der Schritt mit dem sichtbaren Inhalt bereits
+  ausführbar, braucht er keinen zusätzlichen Verweis.
+- **Ein Rework beurteilt den betroffenen Zusammenhang neu.** Innerhalb des
+  beauftragten Bereichs vorhandene KI-Ausarbeitung nach Nutzen ergänzen,
+  ersetzen, zusammenführen oder entfernen. Zuerst unnötigen Stoff und
+  überflüssige Rechenwege entfernen, dann die verbleibende Darstellung verbessern;
+  Ballast nicht bloss kürzer oder schöner erklären. Neue Erklärungen und Grafiken
+  übernehmen die Aufgabe abgelöster Darstellungen; deren überflüssige Texte,
+  Formeln und Warnungen mit entfernen. Bestehender Inhalt hat allein durch
+  sein Vorhandensein keinen Bestandsschutz.
+- **Jede Darstellung braucht eine Aufgabe.** Herleitung, fertige Formel,
+  Rezept und Beispiel nicht für dieselbe Aussage mehrfach aufbauen. Die
+  Darstellung wählen, die Verständnis und Anwendung am besten trägt.
+  Kurze Einsetzformeln und Beziehungen behalten, wenn sie Rechenarbeit
+  sparen oder einen Zusammenhang auf einen Blick zeigen. Das gilt auch,
+  wenn die Formel herleitbar ist oder ihre Einzelterme bereits erklärt sind.
+  Ausführliche Erklärungen an der tragenden Stelle bündeln.
+- **Darstellungsformen sind Werkzeuge, keine Checkliste.** Eine nummerierte
+  Liste bei einer stabilen Schrittfolge, eine Warnung bei einer echten Falle;
+  kein festes Schema und keine zusätzlichen Boxen als Standardreaktion.
 
 ## Eine gezeigte Prüfungsaufgabe ist ein Diagnosefall
+
+Dieser Abschnitt gilt nur, soweit der Fachauftrag solche Quellen erlaubt;
+lokale Prüfungs- und Quellenverbote haben Vorrang.
 
 Sie ist **Evidenz für eine mögliche strukturelle Lücke, nicht die Vorlage für
 neuen Inhalt**. Ein auf genau diese Aufgabe zugeschnittener Patch macht die ZSF
@@ -51,11 +119,14 @@ nicht verknüpft oder schlecht auffindbar sein.
 
 ## Scannbarkeit
 
-In der Prüfung wird nicht gelesen, sondern gesucht. Jede Information muss in
-Sekunden auffindbar sein — über Bausteine, Titel und Marker statt über
-Fliesstext. **Übersichtlichkeit schlägt Dichte:** lieber klar gegliederte
+Beim Nachschlagen muss jede Information in Sekunden auffindbar sein — über
+Bausteine, Titel und Marker. Verständnisstützen stehen bei den zugehörigen
+Begriffen und Formeln. **Übersichtlichkeit schlägt Dichte:** lieber klar gegliederte
 Blöcke als kompakte, unstrukturierte Absätze. Lange Fliesstext-Passagen sind
 ein Warnsignal.
 
-**Inhalte nie ohne expliziten Befehl ändern, kürzen oder »korrigieren«** —
-Permission-Guardrail, unabhängig vom didaktischen Urteil.
+Fachinhalte nur im beauftragten Umfang bearbeiten. Ein genehmigtes Inhalts-
+oder Rework-Mandat erlaubt dort die passende Auswahl und Umgestaltung ohne
+separate Freigabe jedes ersetzten Satzes. Bewusste Nutzerentscheidungen,
+Originale und Quellenverbote erhalten. Ein reiner Analyse-, Regel- oder
+Layoutauftrag erteilt keine zusätzliche Freigabe zur Stoffänderung.

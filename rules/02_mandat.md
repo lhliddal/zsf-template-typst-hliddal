@@ -62,9 +62,9 @@ Baustein, dem ein Regler fehlt.
 
 ## Randverhalten II — Inhalt
 
-> **Inhalte nie eigenmächtig ändern, ergänzen, kürzen oder »korrigieren«.**
-
-Keine zusätzlichen Sonderfälle, keine Präzisierungen, kein ungefragtes
-Vervollständigen. Ausführlich in `80_didaktik`. Wer den Drang verspürt, etwas
-fachlich »besser« zu machen, ist an dem Punkt, an dem gefragt und nicht
-gehandelt wird.
+Für Inhaltsarbeit gelten Stoffauswahl, Anwendung und Überarbeitung nach
+`80_didaktik`. Innerhalb eines beauftragten Reworks darf bestehende
+KI-Ausarbeitung sinnvoll ersetzt und entfernt werden. Der vereinbarte
+Fachumfang, bewusste Nutzerentscheidungen und Quellenrollen bestimmen die
+Grenzen; zusätzliche Sonderfälle und Stoffänderungen ausserhalb des Auftrags
+sind dadurch nicht freigegeben.

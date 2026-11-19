@@ -26,6 +26,18 @@ zerschossener Stand kostet mehr.
 `make check` ist eine Stufe, keine drei. Der Vorgänger brauchte die Staffelung,
 weil seine Tiefenprüfungen Minuten liefen; hier läuft alles in wenigen Sekunden.
 
+## Eine aktuelle Ausgabe
+
+Bei Überarbeitungen immer die kanonische PDF aus `make build` ersetzen und
+diese Datei verlinken. Keine zusätzlichen Rework-, datierten oder
+Vorher-/Nachher-PDFs und keine parallelen Quellkopien anlegen; die
+Quellhistorie liegt in Git. Nur auf ausdrücklichen Vergleichsauftrag
+temporäre Vergleichsdateien erstellen und nach dessen Abschluss entfernen.
+Vorher und Nachher als gesetzte Ausschnitte in Dokumentreihenfolge zeigen.
+Zu jeder Stelle kurz sagen, was sich geändert hat und warum.
+Das bestehende Release-System mit seinem stabilen Downloadpfad bleibt davon
+unberührt.
+
 ## Was der Harness prüft — und was nicht
 
 | Prüfung | Frage |
