@@ -116,6 +116,8 @@
     hyphenate: true,
   )
   set par(
+    // Auch im Flattersatz den ganzen Absatz statt jeder Zeile einzeln planen.
+    linebreaks: "optimized",
     justify: c.justify,
     leading: 0.62em * c.leading,
     spacing: c.par-space,

@@ -59,10 +59,18 @@ Passt eine Tabelle knapp nicht, erst prüfen **woran** es liegt: zu breit →
 
 ## Linien
 
-Beide Richtungen sind vorbelegt; Wegnehmen ist die Wahl. **Die Aussenkante ist
-der Boxrahmen, nicht das Gitter** — nur er läuft an den runden Ecken mit.
-Deshalb steht eine Tabellenbox auf `frame: "hard"`, und abgeschaltet wird die
-Aussenkante an der **Box** (`frame: "none"`), nicht an der Tabelle.
+Tabellen in gemischten Boxen reichen bis an den direkten Boxrand:
+`tablebox` verwenden, Text und Formeln davor/danach in `inset` setzen.
+Kein Innenabstand zwischen Tabelle und Boxrand.
+
+Jede Tabelle hat einen klaren Anfang und Abschluss. Eine Tabelle mit eigenem
+Titel erhält diese Abgrenzung durch ihren Titel-/Aussenrahmen. Ohne eigenen
+Titel setzt `tabular` automatisch eine dunkle obere und untere Abschlusslinie,
+auch wenn die umgebende Box noch weiteren Text enthält. Keine manuellen
+`table.hline` für diese Standardbegrenzung ergänzen.
+
+Das innere Gitter ist über `grid` wählbar. Die seitliche Aussenkante bleibt
+Aufgabe der Box (`frame`); nur sie folgt deren runden Ecken.
 
 ## Zellverbund und Bilder
 

@@ -153,6 +153,9 @@
           width: 100%,
           above: 0pt,
           below: c.space.s,
+          // Der Titel hält die Akzentkante auch bei randlosen Tabellen frei.
+          // Der Tabellenrumpf bleibt bündig; nur fehlenden Titelabstand ergänzen.
+          inset: (left: calc.max(0pt, c.pad.bar-gap - px)),
           full-edges(text(fill: t.accent, label)),
         )
       }

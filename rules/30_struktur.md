@@ -47,6 +47,12 @@ einer Zeile, ohne dass im Kapitel etwas steht (`bind-units`). Gebunden wird
 nur ein Kürzel aus höchstens drei Buchstaben — `3 Fälle` bricht weiterhin
 normal, sonst entstünden in einer 50 mm schmalen Spalte überlange Zeilen.
 
+Das Template verwendet `par(linebreaks: "optimized")` auch im Flattersatz:
+Typst plant die Zeilen eines Absatzes gemeinsam. Deutsche Silbentrennung,
+nativer Schutz gegen einzelne Absatzzeilen am Spaltenwechsel und der
+Formelschutz bleiben aktiv. Keine pauschal erzwungenen Umbrüche oder
+zusätzlichen Wortbindungs-Regeln; kurze Sinn-Einheiten bei Bedarf mit `~` binden.
+
 Für den Rest ist der Umbruch **native Typst-Syntax**, kein Makro:
 `Donau\-dampf\-schiff` gibt eine Trennstelle vor, `#sym.zws` erlaubt eine,
 `~` bindet von Hand. Sparsam — häufen sie sich, ist der Text zu lang für die
@@ -59,6 +65,14 @@ Kapitels ab — falsch, ohne Meldung. Register und Verweis zeigen das Kurzlabel.
 
 `short:` bei `front` ist der Kurz-Wegweiser, der im Register an der Stelle
 einer Abschnittsnummer erscheint — ein Front-Kapitel hat keine.
+
+## Schlusswort
+
+Ein vorhandenes Schlusswort steht am Dokumentende. Es beginnt ohne Nummer mit
+dem ETH-blauen Balken und weisser Schrift (`#front("Schlusswort")`, bei
+englischen ZSF «Closing Remarks»). Den Text setzt `#panel(weight: "quiet")`
+auf Weiss mit einem ETH-blauen Seitenstrich. Das vollständige Beispiel steht in
+`template/chapters/99_closing.typ`.
 
 ## Kapitelfarbe
 

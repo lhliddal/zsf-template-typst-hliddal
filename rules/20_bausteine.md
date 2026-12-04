@@ -88,6 +88,7 @@ Inhaltsfrage, nicht auf »welche Box nehme ich«.
 - **Kollisionsfreie Formel-Notiz:** `formula-line($…$, […])` zentriert die Formel
   und setzt die Notiz rechtsbündig daneben. Bei Platzmangel weicht die Formel leicht aus
   oder bricht zweizeilig um, ohne jemals überdeckt zu werden.
+- **Titel an Akzentkanten:** Ein leiser Boxtitel hält links immer Abstand zur Akzentkante, auch bei `pad: "none"`/`tablebox`. Der Baustein ergänzt nur den fehlenden Titelabstand; Tabellen bleiben bündig am Rand.
 - **Container vs. Inhalt:** `tablebox` ist der Rahmen (`pad: "none"`, `frame: "hard"`),
   `tabular` das Gitter. Dadurch kann eine Box mehrere Tabellen oder eine Tabelle mit
   erklärendem Text tragen: Textblöcke erhalten mit `inset[…]` horizontalen Innenabstand,

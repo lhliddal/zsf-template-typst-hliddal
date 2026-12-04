@@ -164,8 +164,12 @@
         // der Box — sonst verschmelzen Boxtitel und Kopfzeile zu einem Block.
         if header and y == 0 { t.head-back } else if zebra and calc.odd(i) { t.zebra }
       },
+      // Ohne eigenen Titelrahmen ist der Anfang/das Ende sonst nicht sichtbar,
+      // wenn vor oder nach der Tabelle noch Text in derselben Box steht.
+      ..if title == none { (table.hline(y: 0, stroke: c.rule + t.frame-hard),) } else { () },
       ..if header and head-cells.len() > 0 { (table.header(..head-cells),) } else { () },
       ..body-cells,
+      ..if title == none { (table.hline(stroke: c.rule + t.frame-hard),) } else { () },
     )
 
     {

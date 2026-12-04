@@ -129,6 +129,15 @@ Nicht geprüft wird, was Typst selbst fängt — unbekannte Argumente, falsche
 Typen, fehlende Verweisziele. Eine Prüfung dafür wäre eine zweite Wahrheit
 neben dem Compiler.
 
+## Starterpaket fürs ZSF-Archiv
+
+`python3 tools/build_starter.py 1.0.0 /pfad/zur/ausgabe --ref HEAD` baut aus
+dem gewählten Git-Stand das Starter-ZIP mit Schriften und Lizenzen sowie
+die beiden vorhandenen PDFs (Referenz und Baustein-Katalog). Der Starter
+wird nach dem Entpacken in einem frischen Ordner kompiliert und verwendet
+die Bibliothek über relative Pfade. Die Version des ZIPs ist unabhängig
+vom lokalen `@local/zsf`-Package.
+
 ## Aufbau
 
 ```
