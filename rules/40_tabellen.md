@@ -41,7 +41,7 @@ oder ausdrücklich platzierten Zellen wird nicht gerechnet statt falsch gemeldet
 | `header` | `true`, `false` | farbige Kopfzeile |
 | `zebra` | `true`, `false` | Zebra-Streifen |
 | `grid` | `"both"`, `"horizontal"`, `"none"` | Linien **zwischen** Zeilen und Spalten |
-| `rows` | `"normal"`, `"roomy"`, `"tight"` | Zeilenhöhe |
+| `rows` | `"normal"`, `"roomy"`, `"tight"` | Vertikaler Zellabstand |
 | `colsep` | `"normal"`, `"tight"` | Zellpolsterung |
 | `font` | `"normal"`, `"dense"` | Schriftgrösse |
 | `align` | `left`, `center`, `right` | eine für alle — oder `(left, right)`, eine je Spalte |
@@ -49,13 +49,11 @@ oder ausdrücklich platzierten Zellen wird nicht gerechnet statt falsch gemeldet
 Dazu gelten die Box-Regler (`tone`, `frame`, `breakable`, …), sobald `title`
 gesetzt ist.
 
-**Drei Regler, drei Fragen — bewusst nicht einer:** Eine Formeltabelle will
-normale Schrift *und* mehr Zeilenhöhe; ein siebenspaltiges Register kleine
-Schrift *und* knappe Polsterung *und* normale Zeilenhöhe.
-
-Passt eine Tabelle knapp nicht, erst prüfen **woran** es liegt: zu breit →
-`colsep: "tight"`, notfalls `font: "dense"`. Zeilen stossen aneinander →
-`rows: "roomy"`.
+Brüche, Wurzeln und Indizes fliessen mit ihrer sichtbaren Höhe in die
+automatische Zeilenhöhe ein. Bei `rows: "tight"` zählt auch die sichtbare
+Unterkante von Text und Inline-Code. Beginne auch bei Formeltabellen mit
+`rows: "normal"`. Verwende `"roomy"` für bewusst grössere Abstände und
+`colsep: "tight"` für knappe Spaltenbreiten.
 
 ## Linien
 

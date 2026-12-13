@@ -18,7 +18,7 @@
 /// - `cols`: Gewichte der Spalten, `(1, 2.4, 1)` — oder feste Längen
 /// - `header`: erste `cols.len()` Zellen sind die Kopfzeile
 /// - `zebra`, `grid`: `"both"` · `"horizontal"` · `"none"`
-/// - `rows`: `"normal"` · `"roomy"` (Brüche, Wurzeln) · `"tight"` (Kurzregister)
+/// - `rows`: `"normal"` · `"roomy"` (mehr Abstand) · `"tight"` (Kurzregister)
 /// - `colsep`: `"normal"` · `"tight"` (vielspaltige Register)
 /// - `align`: eine Ausrichtung für alle Spalten — oder eine je Spalte,
 ///   `align: (left, right)` für die Zahlenspalte rechtsbündig
@@ -181,6 +181,10 @@
       // beide Fälle und ist dazu kürzer.
       show table.cell.where(y: 0): set text(fill: t.head-text, weight: "bold") if header
       set text(size: cell-size)
+      // In engen Zeilen zählen auch Unterlängen von Text und Inline-Code.
+      set text(bottom-edge: "bounds") if rows == "tight"
+      // Brüche, Wurzeln und Indizes müssen vor der Gitterlinie Platz haben.
+      show math.equation.where(block: false): set text(top-edge: "bounds", bottom-edge: "bounds")
       // Ein Bild muss in die Zeile passen; das Budget gehört dem Container.
       set image(height: c.image-height, fit: "contain")
       table-content

@@ -81,7 +81,9 @@ Inhaltsfrage, nicht auf »welche Box nehme ich«.
   Trenner einer Warn-Box ist rot, die Glieder einer `steps(tone: "warn")` sind
   es auch. Es gibt dafür nichts zu setzen — `tone` an der Box genügt, und ein
   Baustein darin braucht ihn nicht ein zweites Mal.
-- **Anmerkungen:** `note[…]` als dezente Zeile unter einer Formel. Mehrere Blöcke
+- **Anmerkungen:** `note[…]` als dezente Zeile unter einer Formel. Bei
+  ausladender Inline-Mathe, die an die nächste Zeile stösst, setzt
+  `note(math-bounds: true)[…]` die tatsächlichen Formelgrenzen an. Mehrere Blöcke
   `note[A][B][…]` werden automatisch als atomare Informationseinheiten (`box`) behandelt:
   Sie fliessen auf derselben Zeile, solange Platz ist, und brechen als Ganzes um,
   bevor der Platz ausgeht (keine unschönen Binnentrennungen).

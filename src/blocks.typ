@@ -199,6 +199,7 @@
 
     // Dritte Fassung: der Titel als leichte Zeile ÜBER der Box.
     if weight == "caption" and titled {
+      show math.equation.where(block: false): set text(top-edge: "bounds", bottom-edge: "bounds")
       block(above: c.space.s, below: 0pt, {
         // Eine Beschriftung, keine Überschrift: schlicht, in der Grundfarbe.
         set text(size: c.font-size.body)
@@ -284,7 +285,8 @@
 /// - Einzelblock `#note[...]`: normaler Fließtext.
 /// - Mehrere Blöcke `#note[A][B][...]`: atomare Einheiten (`box`), die auf derselben
 ///   Zeile fliessen, solange Platz ist, und als Ganzes umbrechen, wenn der Platz ausgeht.
-#let note(..args) = context {
+/// - `math-bounds: true` berücksichtigt ausladende Inline-Formeln in dieser Anmerkung.
+#let note(..args, math-bounds: false) = context {
   let c = conf()
   let bodies = args.pos()
   let content = if bodies.len() > 1 {
@@ -294,6 +296,7 @@
   } else {
     none
   }
+  show math.equation.where(block: false): set text(top-edge: "bounds", bottom-edge: "bounds") if math-bounds
   block(above: c.space.s, below: c.space.xs, text(size: c.font-size.note, fill: ink-muted, content))
 }
 
@@ -441,6 +444,7 @@
 // Vorbelegung; die Glieder sind Pillen, damit die Kette scanbar bleibt.
 #let _pill(fill: none, stroke: none, color: black, body) = context {
   let c = conf()
+  show math.equation.where(block: false): set text(top-edge: "bounds", bottom-edge: "bounds")
   box(
     fill: fill,
     stroke: stroke,

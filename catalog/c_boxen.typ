@@ -68,7 +68,7 @@ def f(x):
 
 #panel[C-14 · note][
   #kurz
-  #note[Anmerkung zum Formvergleich.]
+  #note(math-bounds: true)[Für $1/(1+x)$ gilt hier $x > -1$.]
 ]
 #zweck("C-14", "note")[Dezente Zeile unter einer Formel oder Aussage.]
 
