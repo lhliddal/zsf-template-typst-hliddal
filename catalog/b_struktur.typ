@@ -1,36 +1,29 @@
 #import "@local/zsf:0.1.0": *
-#import "tools.typ": muster, kurz, zweck, eintrag
+#import "tools.typ": eintrag, zweck, sprung
 
+#newcol()
 = Struktur <kat:struktur>
-
-Kapitel und Abschnitte sind normale Überschriften. Die drei Ebenen und der
-Dokumentkopf sind hier nicht als Eintrag darstellbar — sie stehen um diesen
-Text herum und sind an jeder Kapitelgrenze dieses Dokuments zu sehen.
 
 == Die Ebenen <kat:ebenen>
 
 === Dritte Ebene
 
-#eintrag[B-01][`=` · `==` · `===`][
-  Kapitel gesättigt, Abschnitt aufgehellt, Unterabschnitt nur getönt. Alle
-  drei sind Show-Regeln auf `heading`, kein eigenes Makro.
+#eintrag("B-01", [`=` · `==` · `===`], namen: ())[
+  Vom Kapitel zum Unterabschnitt wird der Balken stufenweise heller.
 ]
-#zweck("B-01", none)[Gliederung, die von selbst nummeriert, verlinkt und ins Register zeigt.]
+#zweck[Typst nummeriert die Überschriften und legt PDF-Lesezeichen an.]
 
-#eintrag[B-02][`front(titel, short:, anchor:)`][
-  Unnummeriertes Kapitel, trägt Slot 0. `short` ist der Wegweiser, der im
-  Register an Stelle einer Abschnittsnummer erscheint; `anchor: <ze>` macht das
-  Kapitel verweisbar — ein Label daneben zeigte auf das vorhergehende.
+#eintrag("B-02", [`front(titel, short:, anchor:)`], namen: ("front",))[
+  Die Lesehilfe und das Register sind unnummeriert. `short` gibt ihnen ein Kürzel für Verweise. `anchor` setzt das Ziel direkt an die Überschrift.
 ]
-#zweck("B-02", "front")[Front-Matter und das Register selbst.]
+#zweck[Einleitende Teile und Anhänge erhalten die erste Palettenfarbe.]
 
-#eintrag[B-03][`newcol()`][
-  Der einzige Spaltenumbruch im System; steht immer sichtbar im Aufruf.
+#eintrag("B-03", [`newcol()`], namen: ("newcol",))[
+  Ein Kapitel bewusst auf einer neuen Spalte beginnen.
 ]
-#zweck("B-03", "newcol")[Ein Kapitel bewusst auf einer neuen Spalte beginnen.]
+#zweck[Für einen Themenwechsel in derselben Spalte genügt #sprung("D-21").]
 
-#eintrag[B-04][Dokumentkopf][
-  Entsteht aus `title` und `author` in `zsf(...)`, steht im Spaltenfluss und
-  ist eine Spalte breit. Oben links auf Seite 1 zu sehen.
+#eintrag("B-04", [Dokumentkopf], namen: ("zsf",))[
+  `title` und `author` in `zsf(...)` bilden den Dokumentkopf. Er steht zu Beginn der ersten Spalte #xref(<kat:start>).
 ]
-#zweck("B-04", none)[Wem gehört dieses Blatt, und was steht darauf.]
+#zweck[Ein optionales Register steht nach dem Kopf oder vor dem Schlusswort.]

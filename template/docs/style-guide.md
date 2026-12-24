@@ -1,11 +1,9 @@
 # Hliddal-Stilmittel
 
-Die gemeinsamen [ZSF-Prinzipien](../../rules/80_didaktik.md) bestimmen Stoffauswahl,
-intuitives Verständnis, konkrete Anwendung und ersetzende Überarbeitungen;
-der [Sprachstil](../../rules/00_meta.md) gilt in der gewählten Dokumentsprache.
-Diese Übersicht erklärt die vorhandenen Darstellungsmittel. Vor neuen ZSF
-und beauftragten Kapitelüberarbeitungen lesen; nach tatsächlichem Nutzen
-wählen, ohne jedes Mittel zu erzwingen.
+Wähle die einfachste Darstellung, die einen Zusammenhang verständlich macht
+oder den nächsten Arbeitsschritt erleichtert. Bei einer bereits klaren Aussage
+genügt oft ein Satz. Die Auswahl hängt vom Fach und der gewählten
+Dokumentsprache ab.
 
 ## Übersicht
 
@@ -25,9 +23,28 @@ wählen, ohne jedes Mittel zu erzwingen.
 | Vergleichstabelle / Verfahren | Parallele Fälle als Tabelle, eine stabile Schrittfolge als nummerierte Liste zeigen. | `tabular`, `facts` mit `+`-Liste |
 | Verweis | Zu einem bereits erklärten Verfahren führen, statt es erneut auszuschreiben. | `xref`, `sec-ref` |
 
-## Verweise: F-07 als bevorzugte Form
+## Suchen und weiterrechnen
 
-**Persönliche Präferenz — business-fact:** F-07 (`xref`) ist Loris' Favorit und wird voraussichtlich die am häufigsten verwendete Verweisform. Der klickbare Pfeilverweis mit Abschnittsnummer und Farbe des Zielkapitels führt präzise zu anderen Abschnitten oder Unterkapiteln, innerhalb desselben Kapitels oder kapitelübergreifend. Einsetzen, wenn der Sprung Suchzeit spart oder zu einem bereits erklärten Verfahren führt. F-08 (`sec-ref`) bleibt die kompakte Alternative für lokale Übersichten.
+Der bevorzugte Pfeilverweis `xref` (F-07) führt in der Farbe des Zielkapitels
+zur verlinkten Stelle. Die Abschnittsnummer bleibt auch auf Papier nutzbar.
+`sec-ref` (F-08) eignet sich für knappe lokale Übersichten. Wenn ein Schritt
+eine Tabelle oder Formel voraussetzt, den Sprung dort anbieten. Wo zwei
+ähnliche Fälle leicht verwechselt werden, den anderen Fall knapp abgrenzen
+und direkt dorthin verlinken. Die Entscheidung für den aktuellen Fall und
+die nötige Einsetzformel bleiben sichtbar.
+
+Bei einem Register den direkten Weg zur verwendbaren Stelle wählen.
+`idx` setzt eine eigene Fundstelle für einen Suchbegriff, `idx-see` führt
+ein Synonym zum selben Ziel. Für die Unterscheidung mehrerer Lösungswege
+helfen kurze parallele Angaben zu Voraussetzung und erstem Schritt.
+
+## Grafiken lesen
+
+Jede Linie und Farbe braucht eine erkennbare Bedeutung. Grössen direkt
+beschriften oder eine nahe Legende setzen. In verwandten Bildern dieselbe
+Zuordnung beibehalten und Linienarten unterscheiden. Beschriftungen dürfen
+sich nicht überdecken. Die entscheidende Aussage gehört als gut lesbarer Text
+zum Bild. Für die Bildunterschrift genügt dann eine knappe Zuordnung.
 
 ## Klammern: der Name steht am Teil
 
@@ -38,7 +55,7 @@ wählen, ohne jedes Mittel zu erzwingen.
 ]
 ```
 
-Die Klammer beansprucht ihren Platz selbst. Eine Beschriftung direkt am Term erspart das Suchen nach der gemeinten Stelle. Die frühere LaTeX-Sonderlösung für Klammern über getrennte Tabellenzellen oder Matrixspalten ist hier nicht enthalten; bei einem solchen Fall zuerst die konkrete Lücke prüfen.
+Die Klammer beansprucht ihren Platz selbst. Eine Beschriftung direkt am Term erspart das Suchen nach der gemeinten Stelle. Klammern beziehen sich jeweils auf den zusammenhängenden Ausdruck.
 
 ## Farbverfolgung
 

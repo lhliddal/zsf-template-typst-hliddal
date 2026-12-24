@@ -17,10 +17,11 @@
 #import "src/config.typ": density-scope
 #import "src/tables.typ": tabular
 #import "src/media.typ": fig, fig-side, caption
-#import "src/markup.typ": kw, lbl, danger, concl, hl, diagram-label, xref, sec-ref, markA, markB, markC, markD, quantity, script-ref
+#import "src/markup.typ": kw, lbl, danger, target, cue, concl, hl, diagram-label, xref, sec-ref, markA, markB, markC, markD, markE, markF, markG, quantity, script-ref
 #import "src/maths.typ": *
 #import "src/index.typ": idx, idx-see, make-index
 
+#import "src/blocks.typ" as _b
 #import "src/config.typ" as _c
 #import "src/structure.typ" as _s
 #import "src/palette.typ" as _p
@@ -73,6 +74,9 @@
     slots.push(slot)
   }
 
+  if type(c.highlighter) != bool {
+    panic("Stellschraube »highlighter«: erwartet bool — nicht " + repr(c.highlighter))
+  }
   if type(c.check-overflow) != bool {
     panic(
       "Stellschraube »check-overflow«: erwartet bool — nicht "
@@ -80,6 +84,7 @@
     )
   }
 
+  c.formula-style = _b.formula-style(c, _c.defaults.formula-style)
   _c.cfg.update(c)
 
   // ── PDF-Identität ──────────────────────────────────────────
@@ -97,7 +102,7 @@
   set page(
     paper: "a4",
     flipped: true,
-    margin: c.margin,
+    margin: (x: c.margin, top: c.margin, bottom: c.margin-bottom),
     columns: c.columns,
     fill: white,
     footer: _s.page-footer(c.release),
@@ -128,7 +133,7 @@
   show math.equation.where(block: true): it => if c.check-overflow {
     layout(size => context {
       let m = measure(it)
-      if m.width > size.width + 0.5pt {
+      if m.width > size.width + c.overflow-tolerance {
         panic(
           "Gleichung ragt über die Spaltenbreite hinaus ("
             + repr(m.width) + " > " + repr(size.width)
@@ -145,7 +150,10 @@
   show raw: set text(font: c.mono-font, size: c.mono-scale * 1em)
 
   // Verweise tragen die Farbe ihres Ziels; nackte URLs bleiben dezent blau.
-  show link: it => if type(it.dest) == str { text(fill: _p.link-color, it) } else { it }
+  show link: it => if type(it.dest) == str and not c.highlighter { text(fill: _p.link-color, it) } else { it }
+  // Leuchtstift-Modus: Betonung ohne Fett. Ein Stift mit fester Breite zeichnet
+  // breitere Buchstabenstriche nur hohl; eine Unterstreichung ist eine Linie.
+  show strong: it => if c.highlighter { underline(stroke: c.rule, offset: 0.18em, it.body) } else { it }
 
   // ── Gliederung ─────────────────────────────────────────────
   set heading(numbering: "1.1.")
@@ -155,7 +163,7 @@
 
   // ── Kopf und Inhalt ────────────────────────────────────────
   // Der Dokumentkopf steht im Spaltenfluss: eine Spalte breit, kein Seitenkopf.
-  let structured = _s.prepare-headings(body)
+  let structured = _s.prepare-headings(body, c.formula-style.weight)
   _s.doc-header(c.title, c.author, followed-by-heading: structured.starts-with-heading)
   if c.bind-units { _r.bind-units(structured.body) } else { structured.body }
 }

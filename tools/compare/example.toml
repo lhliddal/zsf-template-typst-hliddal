@@ -1,0 +1,25 @@
+# Muster für ein Vorher/Nachher-Dokument. Nach build/compare-<thema>/pairs.toml
+# im Fach kopieren und dort anpassen. Pfade gelten ab dieser Datei.
+before = "before.pdf"
+after = "after.pdf"
+# output = "vorher-nachher.pdf"
+
+# Werte aus zsf(...) in main.typ, Rand und Steg in Millimetern.
+[layout]
+columns = 4
+margin = 4
+gutter = 3.5
+
+[[pair]]
+title = "1.4 Titel der Box"
+tag = "Klar empfohlen"          # optional
+# Die drei Texte sind Typst-Markup, Formeln also mit $...$.
+situation = "Wie es heute ist und was fehlt oder stört."
+improvement = "Was sich ändert und warum."
+comment = "Einschätzung mit Aufwand, Nachteilen und offenen Punkten."
+# Ausschnitt von der Zeile mit `from` bis zur Zeile mit `to`. Leerzeichen
+# spielen keine Rolle, ohne `to` reicht er bis zum Spaltenende.
+# Mehrere Einträge zeigen einen Umbruch über Spalten. Fehlt eine Seite, steht
+# dort «Neu» bzw. «Entfällt». pad = [oben, unten] verschiebt die Schnittkanten in pt.
+before = [{ page = 3, column = 3, from = "Titel der Box", to = "letzte Zeile" }]
+after = [{ page = 3, column = 3, from = "Titel der Box", to = "letzte Zeile" }]

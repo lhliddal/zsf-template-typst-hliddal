@@ -12,7 +12,7 @@
 
 #import "config.typ": conf
 #import "structure.typ": ref-target
-#import "palette.typ": ink-muted, ink-faint, ink-ghost
+#import "palette.typ": marker-line
 
 #let _mark = <zsf-index-entry>
 
@@ -48,12 +48,18 @@
 
 /// Unsichtbarer Registereintrag.
 /// - `sort`: abweichender Sortierschlüssel (flektierte Form auf das Lemma bringen)
-#let idx(term, sort: none) = {
+/// - `main`: Hauptstelle des Begriffs. Hat ein Begriff mehrere Fundstellen,
+///   trägt nur die Hauptstelle im Register Seitenzahl und Kapitelfarbe; die
+///   übrigen stehen als blosse Abschnittsnummer dahinter. Pro Begriff höchstens
+///   eine Hauptstelle (Hub, Rezept oder die Stelle, an der man damit rechnet).
+#let idx(term, sort: none, main: false) = {
   _check-term(term)
+  if type(main) != bool { panic("idx: »main« erwartet bool — nicht " + repr(main)) }
   [#metadata((
       term: term,
       key: sort-key(if sort == none { term } else { sort }),
       see: none,
+      main: main,
     ))#_mark]
 }
 
@@ -65,6 +71,7 @@
       term: term,
       key: sort-key(if sort == none { term } else { sort }),
       see: target,
+      main: false,
     ))#_mark]
 }
 
@@ -72,94 +79,114 @@
 // Der Locator ist derselbe, den `xref` benutzt — Abschnittsnummer, oder das
 // Kurzlabel eines Front-Kapitels. Er steht in `structure.typ`, damit Register
 // und Verweis nicht auseinanderlaufen können.
-#let _locator(loc) = {
+#let _locator(loc, main: true) = {
   let d = ref-target(loc)
-  text(fill: d.accent, weight: "bold", d.body)
+  let c = conf()
+  if c.highlighter {
+    // Leuchtstift-Modus: Nur die Hauptstelle trägt die Farbe ihres Kapitels,
+    // als Linie unter der Nummer. Nebenstellen bleiben schwarz.
+    if main { marker-line(d.accent, c.tip, d.body) } else { d.body }
+  } else if main {
+    text(fill: d.accent, weight: c.strong-weight, d.body)
+  } else {
+    text(fill: c.ink-faint, d.body)
+  }
 }
 
-/// Setzt das Register. Gehört ans Dokumentende, unter ein `front`-Kapitel.
+/// Setzt das Register unter dem gewählten `front`-Kapitel.
 #let make-index() = context {
   let c = conf()
-  let raw-entries = query(_mark)
-
-  // Nach Begriff bündeln: ein Wort, eine Zeile, mehrere Fundstellen.
+  // Der Sortierschlüssel bestimmt nur die Reihenfolge. Auch ein anders
+  // einsortiertes Symbol bleibt über seinen gedruckten Namen erreichbar.
   let grouped = (:)
-  for e in raw-entries {
+  for e in query(_mark) {
     let v = e.value
-    let k = v.key
-    let bucket = grouped.at(k, default: (term: v.term, see: v.see, locs: ()))
-    if v.see != none { bucket.see = v.see }
-    bucket.locs.push(e.location())
-    grouped.insert(k, bucket)
-  }
-
-  let keys = grouped.keys().sorted()
-  let current-letter = ""
-
-  // Zweimal derselbe Abschnitt ist keine zweite Fundstelle. Wer einen Begriff
-  // in einem Abschnitt zweimal markiert, bekam vorher »5.3, 5.3« — Zeichen,
-  // die Platz kosten und nichts sagen. Verglichen wird die ANGEZEIGTE Nummer,
-  // denn genau die ist der Sprung, den jemand macht.
-  let distinct-locs(locs) = {
-    let seen = ()
-    let out = ()
-    for l in locs {
-      let d = ref-target(l)
-      let shown = repr(d.body)
-      if shown in seen { continue }
-      seen.push(shown)
-      out.push(l)
+    let name = lower(v.term)
+    let entry = grouped.at(name, default: v + (locs: (:)))
+    if v.see != none {
+      entry.see = v.see
+    } else {
+      let loc = e.location()
+      let section = repr(ref-target(loc).body)
+      // Pro gedruckter Abschnittsnummer zählt die erste markierte Stelle —
+      // ausser die Hauptstelle liegt im selben Abschnitt.
+      if v.at("main", default: false) {
+        let prev = entry.at("main-section", default: none)
+        if prev != none and prev != section {
+          panic("Register: »" + v.term + "« hat zwei Hauptstellen (" + prev + " und " + section + ")")
+        }
+        entry.main-section = section
+        entry.locs.insert(section, loc)
+      } else if section not in entry.locs { entry.locs.insert(section, loc) }
     }
-    out
+    grouped.insert(name, entry)
   }
 
+  let current-letter = ""
   // Ein Registereintrag ist eine Zeile, die gegen die nächste stösst. Volle
   // Textkanten sind deshalb Pflicht: Typsts Vorbelegung endet auf der
   // Grundlinie, und die Unterlängen ragten in die Folgezeile.
   set par(justify: false, leading: 0.5em, spacing: c.space.xs)
   set text(size: c.font-size.prose, top-edge: "ascender", bottom-edge: "descender")
 
-  for k in keys {
-    let entry = grouped.at(k)
+  for entry in grouped.values().sorted(key: e => e.key) {
+    let k = entry.key
     // Symbole tragen keinen Buchstaben, an dem man sie sucht — sie stehen
     // gemeinsam vor dem Alphabet (siehe `sort-key`).
     let letter = if k.starts-with(symbol-prefix) { "Symbole" } else { upper(k.first()) }
     if letter != current-letter {
       current-letter = letter
+      // Leuchtstift-Modus: Ohne Fett trägt eine Linie über dem Buchstaben die
+      // Gliederung des Registers.
       block(
         above: c.space.m,
         below: c.space.xs,
         sticky: true,
-        text(weight: "bold", fill: ink-faint, size: c.font-size.body, letter),
+        width: 100%,
+        stroke: if c.highlighter { (top: c.rule + black) } else { none },
+        inset: if c.highlighter { (top: c.space.xs) } else { 0pt },
+        text(weight: c.strong-weight, fill: c.ink-faint, size: c.font-size.body, letter),
       )
     }
 
-    block(breakable: false, above: c.space.xs, below: c.space.xs, {
+    // Auch Synonyme führen direkt zur Fachstelle, nie zur unsichtbaren
+    // Position des «siehe»-Eintrags. Bei mehreren Treffern wählt die Nummer.
+    let dest = if entry.see == none { entry } else { grouped.at(lower(entry.see), default: none) }
+    let locs = if dest == none { () } else { dest.locs.values() }
+    // Hauptstelle zuerst. Ohne markierte Hauptstelle gilt die erste Fundstelle.
+    let main-section = if dest == none { none } else { dest.at("main-section", default: none) }
+    if main-section != none and locs.len() > 1 {
+      let main-loc = dest.locs.at(main-section)
+      locs = (main-loc,) + locs.filter(l => l != main-loc)
+    }
+    let row = block(breakable: false, above: c.space.xs, below: c.space.xs, {
       entry.term
       h(0.35em)
-      box(width: 1fr, repeat(gap: 0.22em, text(fill: ink-ghost)[.]))
+      box(width: 1fr, repeat(gap: 0.22em, text(fill: c.ink-ghost)[.]))
       h(0.35em)
       if entry.see != none {
-        // Ein »siehe«-Eintrag hat keine eigene Nummer — aber die des Ziels.
-        // Ohne sie kostet jede Abkürzung zwei Nachschlagevorgänge statt einem,
-        // und Abkürzungen sind der halbe Zweck des Registers.
-        text(style: "italic", fill: ink-faint)[siehe ]
+        text(style: "italic", fill: c.ink-faint)[siehe ]
         entry.see
-        let target-key = sort-key(entry.see)
-        let target = grouped.at(target-key, default: none)
-        if target != none and target.see == none {
-          h(0.35em)
-          distinct-locs(target.locs).map(_locator).join([, ])
-        }
-      } else {
-        let locs = distinct-locs(entry.locs)
-        locs.map(_locator).join([, ])
-        // Die Druckseite nur bei genau einer Fundstelle: bei mehreren ist der
-        // Abschnitt der schnellere Weg, und zwei Zahlenpaare lesen sich schlecht.
-        if c.index-pages and locs.len() == 1 {
-          text(fill: ink-faint, size: c.quiet-scale * 1em)[ · S.#locs.first().page()]
-        }
+        if locs.len() > 0 { h(0.35em) }
+      }
+      // Seitenzahl nur bei der Hauptstelle: Die Nebenstellen findet man über
+      // die Abschnittsbalken, ihre Seiten würden das Register nur verlängern.
+      let page(loc) = if c.index-pages {
+        text(fill: c.ink-faint, size: c.quiet-scale * 1em)[ · S.#loc.page()]
+      }
+      if locs.len() == 1 {
+        // Eine einzige Fundstelle ist nichts, zwischen dem man wählen müsste:
+        // Im Leuchtstift-Modus bleibt sie schwarz, die Farbe zeigt nur die Wahl.
+        _locator(locs.first(), main: not c.highlighter)
+        if entry.see == none { page(locs.first()) }
+      } else if locs.len() > 1 {
+        link(locs.first(), box[#_locator(locs.first())#page(locs.first())])
+        text(fill: c.ink-faint)[ · ]
+        locs.slice(1).map(loc => link(loc, box(_locator(loc, main: false)))).join([, ])
       }
     })
+    // Der Link umfasst die ganze Zeile. Einzelne Textlinks würden im
+    // dichten Register in die Klickfläche der nächsten Zeile hineinragen.
+    if locs.len() == 1 { link(locs.first(), row) } else { row }
   }
 }

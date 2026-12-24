@@ -53,6 +53,7 @@
 #let ink-muted = luma(35%) // Anmerkung, Bildunterschrift, Zwischenschritt
 #let ink-faint = luma(52%) // Seitenmöbel, Register-Locator, Skript-Verweis
 #let ink-ghost = luma(75%) // Punktführung im Register — sichtbar, nie gelesen
+#let ink-pen = black // Leuchtstift-Modus: Der Fineliner kennt kein Grau
 #let ink-on-accent-soft = white.darken(12%) // zweite Zeile auf gefärbter Fläche
 
 // ── Ton-Ableitung ────────────────────────────────────────────
@@ -122,6 +123,170 @@
   )
 }
 
+// ── Leuchtstift-Modus ────────────────────────────────────────
+// Für eine ZSF, die ein Stiftplotter mit EINER Strichbreite schreibt und die
+// danach von Hand mit Leuchtstift eingefärbt wird (`zsf(highlighter: true)`).
+// Alle Schrift und alle Linien sind schwarz; Farbe gibt es nur als
+// Leuchtstiftschicht HINTER der Schrift. Ein Leuchtstift kennt nur einen Ton —
+// deshalb hat die Rollenfamilie keine Abstufungen: Der Akzent ist die
+// Stiftfarbe, alles andere ist Schwarz oder Weiss.
+//
+// Zwei Formen, zwei Fragen: Farbe HINTER der Schrift sagt, was etwas ist
+// (Kernaussage, Falle, Wegweiser, Beispiel, Formelstrang). Farbe als LINIE
+// sagt, wo man ist (Kapitel, Abschnitt, Ziel eines Verweises).
+//
+// `mark` ist die Farbe hinter dem Boxtitel; ohne sie bleibt der Titel schwarz
+// auf weiss. Das Kapitel färbt also keine Boxtitel.
+#let highlighter-tone(accent, mark: none) = (
+  accent: accent,
+  mark: mark,
+  light: accent,
+  title-back: white,
+  title-text: black,
+  quiet: white,
+  loud: white,
+  emphasis: white,
+  zebra: white,
+  frame-soft: black,
+  rule: black,
+  frame-strong: black,
+  frame-hard: black,
+  bar: accent,
+  bar-text: black,
+  bar-light: white,
+  bar-light-text: black,
+  head-back: white,
+  head-text: black,
+)
+
+// Echte Stifte, Nummer am Rand. Überstrichen wird mit STABILO BOSS, Linien und
+// Rahmen zieht STABILO Pen 68. Gleiche Nummer heisst nicht gleiche Farbe. Jeder
+// Wert ist die Farbe EINES Strichs auf weissem Papier, gemessen an fotografierten
+// Schriftmustern. Die Kapitelfarben kommen aus `palette` und sind Linien.
+//
+// Verbinden: zusammengehörige Formelteile. Reihenfolge = Vergabe; e bis g nur, wenn
+// die ersten nicht reichen. f ähnelt a und g ähnelt b, darum nie als Gegenpaar.
+#let highlighter-marks = (
+  a: rgb("#9EE0ED"), // BOSS 31 Blau
+  b: rgb("#D6FBD0"), // BOSS 33 Grün
+  c: rgb("#D1B1F1"), // BOSS 55 Violett
+  d: rgb("#FBF688"), // BOSS 144 warmes Gelb
+  e: rgb("#F7DCCE"), // BOSS 126 Pfirsich
+  f: rgb("#B8EAE4"), // BOSS 51 Türkis
+  g: rgb("#E8FCDA"), // BOSS 116 Minzgrün
+)
+// Lösen: was das Auge beim Lösen sucht.
+#let highlighter-core = rgb("#F7FFB6") // BOSS 24 Neongelb: der entscheidende Satz
+#let highlighter-target = rgb("#FFDF9C") // BOSS 54 Orange: die Zielformel zum Einsetzen
+#let highlighter-warn = rgb("#FAC7C8") // BOSS 40 Rot: Stolperfalle
+#let highlighter-cue = rgb("#F9A8E9") // BOSS 58 Pink: Erkennungsmerkmal
+// Orientieren: Boxtitel und Rahmen.
+#let highlighter-hub = rgb("#F6D3FE") // BOSS 155 Zartlila: Titel eines Wegweisers
+#let highlighter-example = rgb("#D4F7F4") // BOSS 113 Zarttürkis: Titel eines Beispiels
+#let highlighter-key = rgb("#2C3E69") // Pen 22 Preussischblau: Rahmen einer Schlüsselformel
+
+// Die Tinte ist durchscheinend. `color` ist die Farbe eines Strichs auf weissem
+// Papier; daraus folgen Farbstoff und Deckkraft: so durchsichtig wie möglich,
+// ohne dass sich der Strich auf Weiss ändert. Ein heller Stift deckt dadurch
+// weniger als ein dunkler, und zwei Schichten werden dunkler. Jede Stelle, die im
+// Leuchtstift-Modus Farbe aufträgt, geht durch diese Funktion.
+//
+// Plotterversion: `--input ink=off` lässt jede Farbschicht weg. Es bleibt, was der
+// Fineliner schreibt. Umbruch und Lage ändern sich nicht, weil die Tinte nie Platz
+// braucht.
+#let highlighter-dry = sys.inputs.at("ink", default: "on") == "off"
+#let highlighter-ink(color) = {
+  if highlighter-dry { return rgb(255, 255, 255, 0) }
+  let channels = rgb(color).components(alpha: false)
+  let paper = calc.min(..channels) // Anteil des Papiers, der durchscheint
+  if paper == 100% { return color }
+  rgb(..channels.map(v => (v - paper) / (100% - paper) * 100%)).transparentize(paper)
+}
+
+/// Leuchtstift hinter einem Stück Schrift. Die Box ändert die Breite nicht;
+/// die Farbe ragt nur über `outset` hinaus.
+#let marker-box(color, body) = box(
+  fill: highlighter-ink(color),
+  outset: (x: 0.08em, y: 0.24em),
+  radius: 0.14em,
+  body,
+)
+
+// Steht `body` im Mathe-Modus (`$danger(x)$`) oder im Text (`#danger[…]`)?
+#let _math-elements = (
+  "symbol", "attach", "frac", "root", "mat", "vec", "lr", "op", "cases", "mid",
+  "accent", "class", "primes", "scripts", "limits", "align-point", "binom",
+)
+#let _is-math(body) = {
+  if body.func() == math.equation { false }
+  else if repr(body.func()) in _math-elements { true }
+  else if body.has("children") and type(body.children) == array {
+    body.children.any(k => type(k) == content and _is-math(k))
+  } else { false }
+}
+
+/// Leuchtstift über einen Satz, eine Zeile oder eine Formel. Anders als
+/// `marker-box` bricht er mit dem Text um, und eine abgesetzte Formel wird als
+/// Ganzes hinterlegt. Er verschiebt nichts: Umbruch und Lage bleiben gleich.
+///
+/// Text und Formeln werden getrennt hinterlegt. Ein `highlight` um beides malte
+/// aufrechte Schrift in Formeln (arg, log, Textindizes) ein zweites Mal.
+#let marker-text(fill, body) = {
+  if _is-math(body) {
+    return box(fill: fill, outset: (x: 0.08em, y: 0.24em), radius: 0.14em, $#body$)
+  }
+  let stroke-over(run) = highlight(fill: fill, top-edge: 0.88em, bottom-edge: -0.24em, extent: 0pt, run.join())
+  let has-math(it) = {
+    if it.func() == math.equation { true }
+    else if it.has("children") { it.children.any(has-math) }
+    else if it.func() == strong { has-math(it.body) }
+    else { false }
+  }
+  // Die Ausrichtung gilt erst innerhalb der Formel, darum die Show-Regel.
+  let paint-block(it) = {
+    show math.equation: eq => context {
+      let size = measure(eq)
+      block(width: 100%, {
+        place(align.alignment.x + top, box(..size, fill: fill, outset: 0.24em, radius: 0.14em))
+        eq
+      })
+    }
+    it
+  }
+  let paint(it) = if it.func() == math.equation {
+    if it.block { paint-block(it) } else { box(fill: fill, outset: (y: 0.24em), it) }
+  } else if it.func() == strong {
+    strong(paint(it.body))
+  } else if it.has("children") {
+    let run = ()
+    for child in it.children {
+      if has-math(child) {
+        if run.len() > 0 { stroke-over(run) }
+        run = ()
+        paint(child)
+      } else { run.push(child) }
+    }
+    if run.len() > 0 { stroke-over(run) }
+  } else { stroke-over((it,)) }
+  paint(body)
+}
+
+/// Oberkante jeder Farblinie über der Grundlinie: ein Drittel der Versalhöhe. Die Tinte
+/// ist durchscheinend, also darf sie das untere Drittel der Buchstaben mitfärben.
+/// Braucht einen Kontext.
+#let marker-rise() = measure(text(top-edge: "cap-height", bottom-edge: "baseline")[H]).height / 3
+
+/// Farblinie an einem Stück Schrift, zwei Stiftstriche (`tip`) dick, von der
+/// Drittelhöhe der Buchstaben abwärts. Sie liegt hinter der Schrift und ändert weder
+/// Breite noch Zeilenhöhe.
+#let marker-line(color, tip, body) = context underline(
+  stroke: (paint: highlighter-ink(color), thickness: 2 * tip, cap: "butt"),
+  offset: tip - marker-rise(), // Mitte des Strichs, positiv nach unten
+  evade: false,
+  background: true,
+  body,
+)
+
 // ── Die mitgelieferten Töne ──────────────────────────────────
 // `chapter` ist kein fester Wert, sondern die Farbe des laufenden Kapitels;
 // er wird in `structure.typ` aufgelöst.
@@ -134,6 +299,9 @@
   b: rgb("#C2410C"), // Gegenstück / abgeleitet / zweiter Strang
   c: rgb("#1D4ED8"), // Ziel / Endform / Resultat
   d: rgb("#A50D68"), // dritter paralleler Strang (sparsam)
+  e: rgb("#7A5A00"), // weitere Stränge, nur bei Bedarf
+  f: rgb("#2F6B2F"),
+  g: rgb("#5B3FA0"),
 )
 
 // Grössenfarben: Farbe als Identität EINER Grösse über das ganze Dokument.

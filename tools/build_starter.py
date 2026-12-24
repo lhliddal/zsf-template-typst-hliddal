@@ -9,38 +9,59 @@ import shutil
 import subprocess
 import tarfile
 import tempfile
-from urllib.request import urlopen
 from zipfile import ZipFile, ZIP_DEFLATED
 
 
 ROOT = Path(__file__).resolve().parents[1]
-FONT_LICENSES = {
-    "Carlito-OFL.txt": "https://raw.githubusercontent.com/googlefonts/carlito/main/OFL.txt",
-    "NewCM-GUST-Font-License.txt": "https://tug.org/fonts/licenses/GUST-FONT-LICENSE.txt",
-    "NewCM-LPPL-1.3c.txt": "https://www.latex-project.org/lppl/lppl-1-3c.txt",
-}
-MIT_LICENSE = """MIT License
 
-Copyright (c) Loris Hliddal
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+def package_version(source):
+    manifest = (source / "typst.toml").read_text(encoding="utf-8")
+    return re.search(r'^version = "(\d+\.\d+\.\d+)"', manifest, re.M)[1]
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-"""
+def copy_starter(source, starter, *, portable):
+    """Create the same starter from a Git export (ZIP) or a local template (subject)."""
+    version = package_version(source)
+    package = starter if portable else starter / "vendor/packages/local/zsf" / version
+    package.mkdir(parents=True, exist_ok=True)
+    for pattern in ("lib.typ", "src/*.typ", "fonts/*.ttf", "fonts/*.otf"):
+        for file in source.glob(pattern):
+            target = package / file.relative_to(source)
+            target.parent.mkdir(exist_ok=True)
+            shutil.copy2(file, target)
+    if not portable:
+        shutil.copy2(source / "typst.toml", package)
+
+    licenses = source / "tools/licenses"
+    if not licenses.is_dir():  # Older releases predate bundled licences.
+        licenses = ROOT / "tools/licenses"
+    shutil.copy2(licenses / "LICENSE", package / ("LICENSE.txt" if portable else "LICENSE"))
+    font_licenses = package / ("licenses" if portable else "fonts")
+    font_licenses.mkdir(exist_ok=True)
+    for license_file in licenses.glob("*.txt"):
+        shutil.copy2(license_file, font_licenses)
+
+    template = source / "template"
+    (starter / "chapters").mkdir()
+    shutil.copytree(template / "graphics", starter / "graphics",
+                    ignore=shutil.ignore_patterns("_originals", ".DS_Store"))
+    main = (template / "main.typ").read_text(encoding="utf-8")
+    # The local Makefile instructions before the import apply only to a lightweight fork.
+    main = main[main.index('#import "'):]
+    package_import = f"@local/zsf:{version}"
+    if portable:
+        (starter / "docs").mkdir()
+        shutil.copy2(template / "docs/style-guide.md", starter / "docs")
+        main = main.replace(package_import, "./lib.typ")
+        main = main.replace('author: "Loris Hliddal"', 'author: "Dein Name"')
+    (starter / "main.typ").write_text(main, encoding="utf-8")
+    for chapter in (template / "chapters").glob("*.typ"):
+        text = chapter.read_text(encoding="utf-8")
+        if portable:
+            text = text.replace(package_import, "../lib.typ")
+        (starter / "chapters" / chapter.name).write_text(text, encoding="utf-8")
+    return package
 
 
 def build(version, output, ref):
@@ -57,20 +78,7 @@ def build(version, output, ref):
             tar.extractall(source, filter="data")
 
         starter = work / name
-        starter.mkdir()
-        for folder in ("chapters", "docs", "graphics"):
-            shutil.copytree(source / "template" / folder, starter / folder)
-        for folder in ("src", "fonts"):
-            shutil.copytree(source / folder, starter / folder)
-        shutil.copy2(source / "lib.typ", starter)
-
-        source_main = (source / "template" / "main.typ").read_text(encoding="utf-8")
-        main = '#import "./lib.typ": *' + source_main.split(": *", 1)[1]
-        (starter / "main.typ").write_text(main.replace('author: "Loris Hliddal"', 'author: "Dein Name"').lstrip(), encoding="utf-8")
-        for chapter in (starter / "chapters").glob("*.typ"):
-            content = chapter.read_text(encoding="utf-8")
-            content = re.sub(r'@local/zsf:[^"]+', '../lib.typ', content)
-            chapter.write_text(content, encoding="utf-8")
+        copy_starter(source, starter, portable=True)
 
         (starter / "README.md").write_text(
             f"""# Hliddal Typst-Template v{version}
@@ -93,12 +101,6 @@ im Ordner `licenses/`.
 """,
             encoding="utf-8",
         )
-        (starter / "LICENSE.txt").write_text(MIT_LICENSE, encoding="utf-8")
-        licenses = starter / "licenses"
-        licenses.mkdir()
-        for filename, url in FONT_LICENSES.items():
-            with urlopen(url, timeout=25) as response:
-                (licenses / filename).write_bytes(response.read())
 
         zip_path = work / f"{name}.zip"
         with ZipFile(zip_path, "w", ZIP_DEFLATED) as bundle:
@@ -119,11 +121,10 @@ im Ordner `licenses/`.
             cwd=verification / name, check=True,
         )
 
-        package_version = re.search(r'^version = "([^"]+)"', (source / "typst.toml").read_text(), re.M)[1]
         subprocess.run(
             [
                 "make", "build", "catalog",
-                f"PKG_DIR={packages / 'local' / 'zsf' / package_version}",
+                f"PKG_DIR={packages / 'local' / 'zsf' / package_version(source)}",
                 f"RELEASE_ID=v{version}",
                 f"BUILD_ID={revision[:12]}",
             ],

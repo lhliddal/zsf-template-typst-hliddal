@@ -10,7 +10,7 @@
 // Wer enger will, dreht `density`; wer grösser will, dreht `size`. Fehlt ein
 // Bereich, kommt ein weiterer Faktor dazu — kein Mass wird überschrieben.
 
-#import "palette.typ": seeds
+#import "palette.typ": seeds, ink-muted as _ink-muted, ink-faint as _ink-faint, ink-ghost as _ink-ghost, ink-pen
 
 #let defaults = (
   // ── Identität ──────────────────────────────────────────────
@@ -71,7 +71,7 @@
   bind-units: true,
   // Prüft abgesetzte Formeln auf Spaltenüberlauf. Bei `true` bricht der Build
   // ab, wenn eine Gleichung breiter als der verfügbare Satzspiegel ist.
-  check-overflow: false,
+  check-overflow: true,
 
   // ── Farbe ──────────────────────────────────────────────────
   palette: seeds,
@@ -80,8 +80,17 @@
   // Nimmt für den S/W-Druck alle Grössenfarben zurück, ohne die Vergabe
   // oben anzutasten.
   quantity-colors: true,
+  // Leuchtstift-Modus: Ein Stiftplotter schreibt die ZSF mit EINER Strichbreite,
+  // die Farbe kommt danach von Hand mit Leuchtstift. Dann ist alle Schrift
+  // schwarz und normal (Fett würde der Stift nur hohl zeichnen), nichts ist
+  // grösser als `size`, alle schwarzen Linien haben die Breite `rule`. Farbe
+  // liegt hinter der Schrift (was etwas ist) oder als Linie darunter (welches
+  // Kapitel). Siehe palette.typ → Leuchtstift-Modus.
+  highlighter: false,
 
   // ── Bausteine ──────────────────────────────────────────────
+  // Fachweite Formeldarstellung. Der einzelne Aufruf kann jede Rolle ändern.
+  formula-style: (weight: "loud", align: center, pad: "tight"),
   // Zeigt das Register zusätzlich die Druckseite, nicht nur den Abschnitt?
   index-pages: true,
   // Die Höhe, die ein Bild-Container reserviert — Inhalt, kein Abstand, folgt
@@ -95,6 +104,10 @@
 // ── Abgeleitete Masse ────────────────────────────────────────
 // Eine Rechenstelle für alles, was aus den Reglern folgt.
 #let derive(c) = {
+  // Die Fusszeile bleibt am Blattrand, auch bei anderem Satzspiegel.
+  // 3 mm für die Fusszeile, mindestens 2.6 mm für Ziffern und Luft im unteren Rand.
+  let footer-inset = 2mm
+  let margin-bottom = calc.max(c.margin, footer-inset + 2.6mm)
   let d = c.density
   let unit = c.size / 8pt // Basismasse sind auf 8pt geeicht
   // »Eine Stufe kleiner« — dieselbe Stufe für den `dense`-Regler und für Code.
@@ -102,58 +115,72 @@
   // Und die leisere Stufe darunter: Anmerkung, Bildunterschrift, Kopfzeile.
   let quiet-step = 0.86
 
-  let blocks = d * c.density-blocks
-  let tables = d * c.density-tables
-  let texts = d * c.density-text
-  let struct = d * c.density-structure
+  let scale = d * unit
+  let blocks = scale * c.density-blocks
+  let tables = scale * c.density-tables
+  let texts = scale * c.density-text
+  let struct = scale * c.density-structure
 
   c + (
     // Die Abstandsskala zwischen Blöcken.
     space: (
-      xs: 1pt * blocks * unit,
-      s: 4pt * blocks * unit,
-      m: 7pt * blocks * unit,
-      l: 10pt * blocks * unit,
+      xs: 1pt * blocks,
+      s: 4pt * blocks,
+      m: 7pt * blocks,
+      l: 10pt * blocks,
     ),
     // Innenabstände der Bausteine.
     pad: (
-      x: 4pt * blocks * unit,
-      y: 3.2pt * blocks * unit,
-      x-tight: 2.4pt * blocks * unit,
-      y-tight: 1.8pt * blocks * unit,
+      x: 4pt * blocks,
+      y: 3.2pt * blocks,
+      x-tight: 2.4pt * blocks,
+      y-tight: 1.8pt * blocks,
       // Der Akzentbalken der leisen Fassung und der Platz, den er freihält.
-      bar: 2.2pt * unit,
-      bar-gap: 4.4pt * blocks * unit,
+      // Im Leuchtstift-Modus eine gewöhnliche Linie: nur eine Strichbreite.
+      bar: if c.highlighter { 0.5pt } else { 2.2pt * unit },
+      bar-gap: 4.4pt * blocks,
     ),
     // Tabellen: Zellpolsterung und Zeilenluft.
     cell: (
-      x: 3.2pt * tables * unit,
+      x: 3.2pt * tables,
       // `colsep: "tight"` lieh sich bisher das SENKRECHTE Register `y`. Es war
       // zufällig kleiner und sah deshalb richtig aus — aber wer je die
       // Zeilenluft ändert, verstellte damit still die Spaltenpolsterung.
-      x-tight: 2.2pt * tables * unit,
-      y: 2.2pt * tables * unit,
-      y-tight: 1.2pt * tables * unit,
-      y-roomy: 4.2pt * tables * unit,
+      x-tight: 2.2pt * tables,
+      y: 2.2pt * tables,
+      y-tight: 1.2pt * tables,
+      y-roomy: 4.2pt * tables,
     ),
     // Gliederung: was ein Titelbalken an Raum nimmt und freihält. Eigenes
     // Register, damit »Balken enger an den Text« und »Boxen enger« zwei
     // Entscheidungen bleiben.
     bar: (
       consecutive: 1pt,
-      pad-x: 4pt * struct * unit,
-      pad-y: 1.8pt * struct * unit,
-      above-chapter: 10pt * struct * unit,
-      above-section: 7pt * struct * unit,
-      above-subsection: 4pt * struct * unit,
-      below: 4pt * struct * unit,
-      below-subsection: 1pt * struct * unit,
+      pad-x: 4pt * struct,
+      pad-y: 1.8pt * struct,
+      // Im Leuchtstift-Modus trägt der Abstand einen Teil der Rangfolge.
+      above-chapter: (if c.highlighter { 14pt } else { 10pt }) * struct,
+      above-section: 7pt * struct,
+      above-subsection: 4pt * struct,
+      below: 4pt * struct,
+      below-subsection: 1pt * struct,
     ),
     // Absatzabstand im Fliesstext.
-    par-space: 4.4pt * texts * unit,
+    par-space: 4.4pt * texts,
     // Form.
     radius: 2.2pt * unit,
     rule: 0.5pt,
+    // Leuchtstift-Modus: Breite EINES Farbstrichs (Filzstiftspitze). Ein
+    // dicker Strich sind mehrere nebeneinander.
+    tip: 1mm,
+    // Betonung: fett, oder im Leuchtstift-Modus normal.
+    strong-weight: if c.highlighter { "regular" } else { "bold" },
+    // Gedämpfte Tinte: drei Grauwerte, im Leuchtstift-Modus Schwarz — der
+    // Stift kennt kein Grau.
+    ink-muted: if c.highlighter { ink-pen } else { _ink-muted },
+    ink-faint: if c.highlighter { ink-pen } else { _ink-faint },
+    ink-ghost: if c.highlighter { ink-pen } else { _ink-ghost },
+    overflow-tolerance: 0.5pt,
     // Code steht RELATIV zu seiner Umgebung und nicht auf einer absoluten
     // Grösse: An `dense` gebunden war Inline-Code im Fliesstext bei
     // `prose-scale: 0.75` GRÖSSER als der Text darum herum — dieselbe
@@ -164,8 +191,9 @@
     // gesetzten Umgebung stehen und ihr folgen sollen (Register-Seitenzahl).
     quiet-scale: quiet-step,
     // Seitenmöbel: fester physischer Abstand zum Rand (symmetrisch 2 mm nach rechts und unten)
-    footer-inset: 2mm,
-    footer-descent: -1mm,
+    footer-inset: footer-inset,
+    margin-bottom: margin-bottom,
+    footer-descent: margin-bottom - footer-inset - 3mm,
     // Schriftrollen, alle als Vielfaches der Grundgrösse.
     // Drei Rollen, drei Fragen. `body` ist der Bausteininhalt, `prose` der
     // Text dazwischen, und alles Übrige hängt direkt an der Grundgrösse —
@@ -174,9 +202,11 @@
     font-size: (
       body: c.size * c.content-scale,
       prose: c.size * c.prose-scale,
-      doc-title: c.size * 1.55, // Dokumentkopf
-      chapter: c.size * 1.30,
-      section: c.size * 1.06,
+      // Im Leuchtstift-Modus ist nichts grösser als die Grundgrösse: Breitere
+      // Buchstabenstriche zeichnet ein Stift mit fester Breite nur hohl.
+      doc-title: c.size * if c.highlighter { 1.0 } else { 1.55 }, // Dokumentkopf
+      chapter: c.size * if c.highlighter { 1.0 } else { 1.30 },
+      section: c.size * if c.highlighter { 1.0 } else { 1.06 },
       subsection: c.size * 1.0,
       title: c.size * 1.0, // Box-Titel
       dense: c.size * c.content-scale * step, // der `dense`-Regler
@@ -216,6 +246,12 @@
 #let density-scope(..args) = {
   let named = args.named()
   let pos = args.pos()
+  if named.keys().any(k => k not in ("density", "breakable")) {
+    panic("density-scope kennt nur density und breakable.")
+  }
+  if pos.len() > 2 or (pos.len() == 2 and "density" in named) {
+    panic("density-scope: Dichte höchstens einmal angeben.")
+  }
   if pos.len() == 0 {
     panic("density-scope: erwartet [Inhalt] als letztes Argument")
   }

@@ -1,17 +1,5 @@
-// =============================================================
-// Baustein-Katalog — zweites Dokument neben showcase/
-// =============================================================
-// Zweck: EINE Seite Wahrheit darüber, was das Template an sichtbaren
-// Bausteinen hergibt. Jeder Eintrag zeigt denselben Mustertext, damit
-// Unterschiede rein gestalterisch sind und Redundanz auffällt.
-//
-// Bewusst KEINE zweite Showcase:
-//   showcase/ — führt die Bausteine im Fluss einer ZSF vor
-//               (Referenz-Implementierung, Grundlage von `make coverage`)
-//   catalog/  — reiht sie zum Vergleich nebeneinander
-//               (Arbeitsinstrument fürs Aussortieren; prüft nichts)
-//
-// Bauen: make catalog → katalog.pdf
+// Bausteine nach Zweck auswählen, Varianten vergleichen und über die ID finden.
+// Mit `make catalog` bauen. Die Referenz in showcase/ zeigt den Einsatz im Fluss.
 
 #import "@local/zsf:0.1.0": *
 

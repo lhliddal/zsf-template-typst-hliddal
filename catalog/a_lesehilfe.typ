@@ -1,46 +1,51 @@
 #import "@local/zsf:0.1.0": *
-#import "tools.typ": muster, zweck
+#import "tools.typ": nr, muster, zweck, sprung
 
-#front("Lesehilfe", short: "Kat")
-
-Jeder sichtbare Baustein des Templates einmal, mit identischem Mustertext. Was
-sich zwischen zwei Einträgen unterscheidet, ist deshalb der Baustein und nie
-der Inhalt.
-
-#panel[A-00 · Aufbau eines Eintrags][#muster]
-#zweck("A-00", none)[Der Titel trägt ID und Bausteinnamen, der Inhalt ist überall derselbe,
-diese Zeile nennt den Zweck.]
-
-#panel(weight: "quiet")[A-01 · Die drei Teile][
-  #lbl[ID:] adressierbar — »D-11 raus« genügt als Auftrag. \
-  #lbl[Name:] der Baustein oder der Regler samt Wert. \
-  #lbl[Zweckzeile:] wofür er gedacht war, in einem Satz.
-]
+#front("Lesehilfe", short: "Kat", anchor: <kat:start>)
 
 #tabular(
-  title: [A-02 · Wo was steht], cols: (0.34, 1.0, 1.6),
-  [ID], [Kap.], [Inhalt],
-  [B], sec-ref(<kat:struktur>), [Kapitel, Balken, Umbruch],
-  [C], sec-ref(<kat:boxen>), [die Bausteine],
-  [D], sec-ref(<kat:regler>), [jeder Regler, jeder Wert],
-  [E], sec-ref(<kat:tabellen>), [tabular],
-  [F], sec-ref(<kat:marker>), [Inline-Semantik, Verweise],
-  [G], sec-ref(<kat:formeln>), [Bilder und Formelsatz],
-  [H], sec-ref(<kat:inventar>), [Liste: Name, Modul, Art],
+  title: [Was möchtest du zeigen?],
+  cols: (1.5, 1, 0.45), colsep: "tight",
+  [Ziel], [Auswahl], [ID],
+  [Begriff erklären], [`panel`], sprung("C-01"),
+  [Nebenpunkt anfügen], [`quiet`], sprung("C-03"),
+  [Kurze Falle markieren], [`danger`], sprung("F-04"),
+  [Eine Falle erklären], [`warn`], sprung("C-05"),
+  [Formel hervorheben], [`formula`], sprung("C-06"),
+  [Notiz neben Formel], [`formula-line`], sprung("G-10"),
+  [Terme verfolgen], [`markA`–`markG`], sprung("G-05"),
+  [Schritte nummerieren], [`facts` mit `+`], sprung("C-10"),
+  [Rechenweg zeigen], [`steps`], sprung("C-08"),
+  [Fälle vergleichen], [`tabular`], sprung("E-01"),
+  [Text und Tabelle], [`tablebox`], sprung("E-10"),
+  [Zwei Blöcke vergleichen], [`split`], sprung("C-12"),
+  [In einer Box gliedern], [`sep`], sprung("C-13"),
+  [Ein Bild erklären], [`fig-side`], sprung("G-02"),
+  [Code zeigen], [`code`], sprung("C-09"),
+  [Zum Verfahren springen], [`xref`], sprung("F-07"),
+  [Suchwort ergänzen], [`idx`], sprung("F-11"),
 )
-#zweck("A-02", none)[B bis G zeigen, wie ein Baustein aussieht. H sagt, was er ist und in
-welcher Datei er lebt — die beiden Fragen nach der Entscheidung.]
+#zweck[Die farbigen IDs springen zum Beispiel. Auf Papier zeigt die Farbe das Zielkapitel.]
 
-#panel(tone: "neutral", weight: "quiet")[A-03 · Vollständigkeit][
-  Die Liste in H wird beim Bauen aus `lib.typ` und `src/config.typ` gelesen,
-  nicht gepflegt. Sie kann deshalb nicht veralten — anders als im Vorgänger,
-  wo sie von Hand nachgeführt wurde.
-]
-#zweck("A-03", none)[Was das System kann, steht im System; der Katalog liest es ab.]
+#panel[#nr("A-00") · Aufbau eines Eintrags][#muster]
+#zweck[#nr("A-01") · Im Titel stehen ID und Name. Die Zeile darunter erklärt, wann der Baustein hilft.]
 
-#warn[A-04 · Kein Prüfgegenstand][
-  Dieses Dokument prüft nichts und wird von nichts geprüft. Die Vorführpflicht
-  der öffentlichen API hängt an #lbl[showcase/]; ein hier gestrichener Eintrag
-  verschwindet nicht aus dem System.
+#tabular(
+  title: [#nr("A-02") · Nach Baustein suchen], cols: (0.4, 0.55, 2.3),
+  [ID], [Kap.], [Inhalt],
+  [B], sec-ref(<kat:struktur>), [Gliederung und Umbruch],
+  [C], sec-ref(<kat:boxen>), [Boxen und Kombinationen],
+  [D], sec-ref(<kat:regler>), [Farbe, Abstände und Schrift],
+  [E], sec-ref(<kat:tabellen>), [Tabellen und Zellverbünde],
+  [F], sec-ref(<kat:marker>), [Markierungen und Verweise],
+  [G], sec-ref(<kat:formeln>), [Bilder und Formeln],
+  [H], sec-ref(<kat:inventar>), [Namen, Module, Vorbelegungen],
+)
+
+#panel(weight: "quiet")[#nr("A-03") · Alle öffentlichen Namen][
+  Im Inventar #xref(<kat:namen>) führt die ID zum Beispiel. Dokumentweite Einstellungen findest du unter #xref(<kat:schrauben>).
 ]
-#zweck("A-04", none)[Was hier steht, ist ein Vorschlag zum Streichen — kein Befund.]
+
+#panel(weight: "quiet", tone: "neutral")[#nr("A-04") · Vergleich und Prüfung][
+  Benenne Varianten über die ID. Für die Prüfung mit `make coverage` zählen die Beispiele in `showcase/` und `template/`.
+]

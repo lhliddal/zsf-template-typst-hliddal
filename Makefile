@@ -57,7 +57,6 @@ install:
 fork: install
 	@test -n "$(NAME)" || { echo "NAME= fehlt, z.B. make fork NAME=zsf-analysis2-fs2026"; exit 1; }
 	@typst init @local/$(PKG_NAME):$(PKG_VER) ../$(NAME)
-	@cp template/Makefile ../$(NAME)/Makefile
 	@echo "Fork in ../$(NAME) — dort: make build"
 
 ## fonts — Schriften ins System kopieren, damit der Editor sie kennt

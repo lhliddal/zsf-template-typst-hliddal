@@ -1,178 +1,119 @@
 ---
 name: 30_struktur
 scope: chapters
-purpose: Überschriften, Marker, Verweise, Farbe, Register
+purpose: Gliederung, Marker, Verweise, Farbe und Stichwortverzeichnis
 ---
 
-## Gliederung sind normale Überschriften
+## Dokumentanfang und Gliederung
 
-Fachkapitel mit einem kurzen, einfachen Zweckeinstieg eröffnen: Worum geht
-es und wozu wird es verwendet? Wenige passende Sätze genügen; keine
-historische Einleitung oder wiederholte Inhaltsliste.
+Jede ZSF beginnt mit Titel und Autorenzeile. Arbeitsstände gehören in die
+externe Dokumentation. Bis zum ersten Kapitel keine Status-, Hinweis- oder
+Untertitelzeile einfügen.
 
-Direkt aufeinanderfolgende Titelbalken haben 1 pt Abstand, unabhängig von
-Grundschrift und Dichte. Leerraum und unsichtbare Metadaten unterbrechen die
-Titelfolge nicht; auch der Dokumentkopf gehört dazu, wenn ein Titel folgt.
-Eine direkt folgende Inhaltsbox mit Titelbalken erhält ebenfalls 1 pt Abstand.
-Fliesstext, Boxen ohne Titelbalken und explizite Umbrüche unterbrechen die Folge;
-hier gelten die normalen Strukturabstände. Die Erkennung
-liegt zentral im Package; keine lokalen Abstandskorrekturen in Kapiteln.
+Die Position des optionalen Registers wählt der Nutzer pro ZSF. In `main.typ`
+steuert `index-position` die Ausgabe mit `make-index()` unter einem `front`-Titel.
+`"front"` setzt es unmittelbar nach Titel und Autor, `"back"` nach den
+Fachkapiteln vor dem Schlusswort und `"off"` blendet es aus. Ein optionales
+Kapitel 0 für gemeinsame Grundlagen steht vor Kapitel 1 und bei vorderem
+Register hinter diesem. Lokale Festlegungen haben Vorrang.
 
-**Dokumentanfang — business-fact:** Jede ZSF beginnt mit dem Dokumenttitel und der Autorenzeile. Das Stichwortverzeichnis ist optional und abschaltbar; seine Position vorne oder hinten wird pro ZSF nach Wunsch gewählt.
-Zwischen Dokumenttitel samt Autorenzeile
-und dem ersten Kapiteltitel steht in keiner Fach-ZSF eine zusätzliche Status-,
-Hinweis- oder Untertitelzeile wie „Arbeitsfassung“. Arbeitsstände gehören in
-die externe Arbeitsdokumentation.
-
-Eine sinnvolle gemeinsame Übersicht oder allgemeine Grundlage vor den
-Fachkapiteln gehört in **Kapitel 0**, wenn sie keinem Fachkapitel zugehört
-und vorne gebraucht wird. Bei einem vorne gewählten Index ist die Reihenfolge
-Titel/Autor → Index → Kapitel 0 → Kapitel 1; vor dem Index steht keine
-zusätzliche Übersicht. Kapitel 0 ist kein Pflichtkapitel und ersetzt keine
-ausdrücklich anders gewählte Indexposition.
+Fachkapitel mit wenigen einfachen Sätzen zu Thema und Zweck eröffnen.
+Im Regelfall reichen Kapitel und Abschnitte. Unterabschnitte nur bei
+echtem Bedarf. Fachlich bedingte Umbrüche vor die Überschrift setzen.
 
 ```typ
-= Kapitel <ch:name>          // Balken in der Kapitelfarbe, auto-nummeriert
-== Abschnitt <sec:name>      // getönter Balken
-=== Unterabschnitt           // Akzentkante, nur bei echter fachlicher Tiefe
-#front("Zeichen & Einheiten", short: "Z&E")   // unnummeriert, Slot 0
-#newcol()                    // bewusster Spaltenumbruch, vor die Überschrift
+= Kapitel <ch:name>
+== Abschnitt <sec:name>
+=== Unterabschnitt
+#front("Zeichen & Einheiten", short: "Z&E", anchor: <ze>)
+#newcol()
 ```
 
-Kapitel bringen dadurch Gliederung, PDF-Lesezeichen und die Registernummern
-von selbst mit.
+Überschriften liefern PDF-Lesezeichen und Abschnittsnummern. `front` erzeugt
+einen unnummerierten Titel. Sein `short` erscheint im Register und bei
+Verweisen anstelle einer Nummer. Das Sprungziel direkt mit `anchor` übergeben.
+Ein daneben platziertes Label kann noch zum vorigen Kapitel gehören.
 
-**Zahl und Einheit binden von selbst.** `10 m/s`, `95 %`, `20 °C` bleiben in
-einer Zeile, ohne dass im Kapitel etwas steht (`bind-units`). Gebunden wird
-nur ein Kürzel aus höchstens drei Buchstaben — `3 Fälle` bricht weiterhin
-normal, sonst entstünden in einer 50 mm schmalen Spalte überlange Zeilen.
+Ein vorhandenes Schlusswort steht am Ende. Das Beispiel in
+[99_closing.typ](../template/chapters/99_closing.typ) verwendet den ETH-blauen
+Balken `#front("Schlusswort")` und `#panel(weight: "quiet")` mit Seitenstrich
+auf Weiss. Englischer Titel ist «Closing Remarks».
 
-Das Template verwendet `par(linebreaks: "optimized")` auch im Flattersatz:
-Typst plant die Zeilen eines Absatzes gemeinsam. Deutsche Silbentrennung,
-nativer Schutz gegen einzelne Absatzzeilen am Spaltenwechsel und der
-Formelschutz bleiben aktiv. Keine pauschal erzwungenen Umbrüche oder
-zusätzlichen Wortbindungs-Regeln; kurze Sinn-Einheiten bei Bedarf mit `~` binden.
+## Satz und Farben
 
-Für den Rest ist der Umbruch **native Typst-Syntax**, kein Makro:
-`Donau\-dampf\-schiff` gibt eine Trennstelle vor, `#sym.zws` erlaubt eine,
-`~` bindet von Hand. Sparsam — häufen sie sich, ist der Text zu lang für die
-Spalte.
+Direkt aufeinanderfolgende Titelbalken haben 1 pt Abstand. Das gilt auch für
+den Dokumentkopf und eine direkt folgende betitelte Inhaltsbox. Leerraum
+und unsichtbare Metadaten unterbrechen die Folge nicht. Fliesstext, Boxen
+ohne Titelbalken und bewusste Umbrüche führen zu den normalen Abständen.
+Das Package übernimmt die Abstände zentral.
 
-Ein Front-Kapitel wird über **`anchor`** verweisbar: `#front("Zeichen &
-Einheiten", short: "Z&E", anchor: <ze>)`. Ein Label daneben hinge an der Marke
-**vor** der Überschrift, und `xref` läse dort die Nummer des vorhergehenden
-Kapitels ab — falsch, ohne Meldung. Register und Verweis zeigen das Kurzlabel.
+Der Absatzumbruch ist auch bei Flattersatz optimiert. `bind-units` hält
+Zahlen und kurze Einheiten zusammen, etwa `10 m/s` und `20 °C`. Für einzelne
+Sinn-Einheiten bindet `~`, `\-` erlaubt eine Trennung mit Bindestrich und
+`#sym.zws` eine ohne. Bei häufigem Bedarf die Formulierung prüfen.
 
-`short:` bei `front` ist der Kurz-Wegweiser, der im Register an der Stelle
-einer Abschnittsnummer erscheint — ein Front-Kapitel hat keine.
+In der Standardpalette trägt das unnummerierte Vorder- und Schlussmaterial
+Slot 0 in ETH-Blau. Kapitel rotieren über die übrigen 17 Farben. Die
+Gliederung führt von gesättigten Kapitelbalken über hellere Abschnitte
+zu dezent getönten Unterabschnitten. Die Farbe folgt der Kapitelnummer.
+In Balken mit eigener Schriftfarbe übernehmen farbige Marker deren Kontrast.
+Wenn die Zielfarbe wichtig ist, den Verweis in den Inhalt setzen.
 
-## Schlusswort
+## Marker und Verweise
 
-Ein vorhandenes Schlusswort steht am Dokumentende. Es beginnt ohne Nummer mit
-dem ETH-blauen Balken und weisser Schrift (`#front("Schlusswort")`, bei
-englischen ZSF «Closing Remarks»). Den Text setzt `#panel(weight: "quiet")`
-auf Weiss mit einem ETH-blauen Seitenstrich. Das vollständige Beispiel steht in
-`template/chapters/99_closing.typ`.
-
-## Kapitelfarbe
-
-18 Slots. Slot 0 gehört dem Front-Matter (ETH-Blau), nummerierte Kapitel
-rotieren über die übrigen 17.
-
-Die drei Gliederungsebenen sind verschieden laut: Kapitel gesättigt mit weisser
-Schrift, Abschnitt aufgehellt mit weisser Schrift, Unterabschnitt nur getönt mit
-dunkler. Jede Stufe hat über alle 18 Slots hinweg dieselbe Helligkeit und damit
-denselben Kontrast — im Katalog nachgeschlagen unter »Palette«. Die Farbe wird aus dem Überschriften-Zähler
-**abgeleitet** und ist kein Zustand — sie kann an keiner Stelle veralten.
-Kapitelfarben nie hart schreiben; die Töne holen sie sich selbst.
-
-## Inline-Marker
-
-| Marker | Wofür |
+| Aufruf | Bedeutung |
 |---|---|
-| `kw[…]` | Fachbegriff, primärer Scan-Anker — **landet automatisch im Register** |
-| `lbl[…]` | neutrale Beschriftung ohne Fachbegriff-Semantik, kein Registereintrag |
-| `danger[…]` | Inline-Pille für eine kurze Warnung innerhalb einer Box |
-| `concl[…]` | leitet eine Folgerung ein (⇒) |
-| `hl[…]` | die prüfungskritischste Aussage einer Box, sparsam |
+| `kw[…]` | Fachbegriff mit automatischem Registereintrag |
+| `kw(index: false)[…]` | Fachbegriff ohne zusätzlichen Eintrag |
+| `lbl[…]` | Neutrale Beschriftung, etwa «Eingabe» |
+| `danger[…]` | Falle, direkt an der Stelle, an der der Fehler passiert |
+| `target[…]` | Zielformel zum Einsetzen, streng ausgewählt; Farbe nur im Leuchtstift-Modus |
+| `cue[…]` | Erkennungsmerkmal in Plot oder Formel, höchstens eines pro Tabelle; Farbe nur im Leuchtstift-Modus |
+| `concl[…]` | Folgerung mit ⇒ |
+| `hl[…]` | Entscheidende Aussage einer Box, sparsam |
+| `xref(<label>)` | Bevorzugter interner Verweis F-07, Pfeil und Nummer bleiben in der Farbe des Ziels zusammen |
+| `sec-ref(<label>)` | Kompakte klickbare Nummer F-08 für lokale Übersichten |
+| `script-ref(42)` | Skriptseite, nur bei fachlich erlaubten Quellenhinweisen |
 
-`kw` und `lbl` sehen gleich aus und unterscheiden sich allein in der Bedeutung.
-Nach der Bedeutung wählen, nicht nach dem Aussehen. `kw(index: false)[…]` ist
-der Fachbegriff, der ausnahmsweise nicht ins Register soll.
+`hl`, `target`, `danger` und `cue` nehmen einen Satz, eine ganze Formel oder im
+Mathe-Modus einen Term. Sie gehören auf Satz, Zeile oder Term, nicht auf den
+ganzen Kasten, und verschieben im Leuchtstift-Modus nichts.
 
-Die Registerform liest `kw` aus dem Begriff — auch aus einem ausgezeichneten
-(`kw[Satz von *Taylor*]`). Steckt eine Formel darin, ist sie nicht lesbar und
-der Build bricht ab: dann `kw(term: "C¹-Funktion")[$C^1$-Funktion]`.
+Ein präzises Ziel für eine Formel, Tabelle oder Grafik kann unmittelbar
+vor dem Baustein stehen. `#metadata(none) <ref:calculation>` setzt den Anker.
+`#xref(<ref:calculation>)` zeigt die Abschnittsnummer und springt zur Marke.
 
-**Inline-Betonung trägt keine Farbe.** Farbe ist für drei Dinge reserviert:
-Kapitel-Identität auf Flächen, den Wegweiser zum Ziel eines Verweises, und die
-Zuordnung in Formeln.
+## Stichwortverzeichnis
 
-## Verweise & Doppelkodierung
-
-`xref(<label>)` springt mit Pfeil und in der Farbe des Zielkapitels — einsetzen,
-wenn der Sprung in der Prüfung Suchzeit spart. `sec-ref(<label>)` ist die
-kompakte Zielnummer für lokale Übersichten. `script-ref(42)` verweist auf die
-Skript-Seite. Ein Verweis ins Leere bricht den Build.
-
-**Persönliche Präferenz — business-fact:** Für interne Verweise bevorzugt
-Loris F-07 (`xref`). Für einen Sprung zu einer konkreten Formel, Tabelle
-oder Grafik innerhalb eines Abschnitts steht ein nativer Anker wie
-`#metadata(none) <ref:calculation>` direkt vor dem Baustein.
-`xref(<ref:calculation>)` zeigt die Abschnittsnummer und springt zum Anker.
-
-**Neuro-Didaktische Doppelkodierung (Farbe vor Zahl):** Unter Prüfungsstress
-sinkt die sequentielle Lesekapazität. Das periphere Sehen erfasst Farben und
-Formen in Millisekunden vor Ziffern:
-- **Redundante Wegweiser:** `xref` paart immer die Farbe des Zielkapitels mit der
-  Abschnittsnummer. Das Auge erkennt das Themenfeld sofort aus dem Augenwinkel.
-- **Grössenfarben (`quantity`):** Eine Fachgrösse behält dokumentweit dieselbe Tinte
-  (z. B. Geschwindigkeit immer Türkis). Substitutionsschritte werden sofort scanbar.
-- **Lautstärke-Differenzierung:** Kapitel gesättigt, Abschnitte hell, Unterabschnitte
-  dezent — hierarchische Orientierung ohne Farb-Wildwuchs im Fliesstext.
-
-## Der Ink-Vertrag
-
-Ein farbtragender Marker auf einer Fläche, die ihre eigene Textfarbe setzt,
-erbt deren Kontrastfarbe automatisch und bleibt lesbar. Das ist keine gepflegte
-Liste von Flächen, sondern eine Ableitung — wer eine neue gefärbte Fläche baut,
-muss dafür nichts tun.
-
-Die eine Folgerung fürs Schreiben: Ein `xref` im Titel eines Balkens ist erlaubt
-und lesbar, verliert dort aber seine Wegweiser-Farbe. Wo die Farbe die
-eigentliche Information ist, gehört der Verweis in den Boxinhalt.
-
-## Register
-
-Ein Eintrag zeigt auf die **Abschnittsnummer** in der Farbe des Zielkapitels;
-bei genau einer Fundstelle zusätzlich auf die Druckseite.
+Für die [Wahl von Suchbegriffen und Zielen](80_didaktik.md#suchwege-und-anwendung)
+den Begriff direkt an der nützlichen Stelle markieren. `kw` liest auch
+ausgezeichnete Begriffe wie `kw[Satz von *Taylor*]`. Mit `term` die gesuchte
+Wortform oder bei Mathematik die lesbare Textform angeben.
 
 ```typ
-#kw[Stetigkeit]                         // markiert und indexiert zugleich
-#idx("Lemma von Zorn")                  // unsichtbarer Eintrag
-#idx-see("EW", "Eigenwert")             // »EW, siehe Eigenwert 5.3«
-#idx("Ω", sort: "Omega")                // anders einsortiert, gleich angezeigt
-#kw(term: "Zähler")[Zählers]            // anders angezeigt: die Lemmaform
+#kw(term: "Zähler")[Zählers]
+#kw(term: "C¹-Funktion")[$C^1$-Funktion]
+#idx("Eigenwert", main: true)
+#idx-see("EW", "Eigenwert")
+#idx("Ω", sort: "Omega")
 ```
 
-Ausgegeben wird das optionale Register mit `make-index()` unter einem `front`-Kapitel.
-`index-position` in `main.typ` wählt `"front"` (nach Titel und Autorenzeile),
-`"back"` (nach den Fachkapiteln, vor dem Schlusswort) oder `"off"` (aus).
+`idx` setzt eine unsichtbare Marke. Gleiche angezeigte Abschnittsnummern
+zählen als eine Fundstelle. Die erste Marke des Abschnitts bestimmt den
+PDF-Sprung. Bei genau einem Ziel ist die gesamte Registerzeile anklickbar.
+Bei mehreren Zielen führt jede Nummer zur zugehörigen Marke.
+Bei `idx-see` den gedruckten Namen eines direkt markierten Zielbegriffs
+verwenden. Ist dessen Fundstelle eindeutig, führen auch Synonym und Zielbegriff
+dorthin. `sort` steuert nur die Reihenfolge im Register.
+Braucht eine Situation eine eigene Fundstelle, dort `idx` setzen.
+Hat ein Begriff mehrere Fundstellen, markiert `main: true` die beste
+(`#idx("Pol", main: true)`, `#kw(main: true)[Pol]`): einen Hub, ein Rezept oder
+die Stelle, an der man mit dem Begriff rechnet. Sie steht zuerst, trägt die
+Kapitelfarbe und als einzige die Druckseite (`index-pages`); die übrigen folgen
+als blosse Abschnittsnummern. Ohne Markierung gilt die erste Fundstelle als
+Hauptstelle; zwei Hauptstellen für denselben Begriff brechen den Build ab.
+Eine einzige Fundstelle trägt ihre Seite ebenfalls, im Leuchtstift-Modus
+aber keine Farbe: Die Farbe zeigt dort nur die Wahl unter mehreren Zielen.
 
-Ein `idx-see` trägt die Nummer seines Ziels mit — der Sprung bleibt einer.
-Umlaute brauchen keinen Sortkey: Sortiert wird nach DIN 5007-1 (ä wie a,
-ß wie ss). Begriffe ohne Buchstaben (`Ω`, `∇`) stehen als Gruppe **Symbole**
-vor dem Alphabet. Zweimal derselbe Abschnitt zählt als eine Fundstelle.
-
-**Was hineingehört:** ein Name, den jemand gezielt ansteuert — eine benannte
-Grösse, ein Gesetz, eine Regel, ein Verfahren, ein Objekt. An dem *einen* Ort,
-wo es definiert oder anwendbar ist, nicht bei jeder Erwähnung. Massstab ist
-Auffindbarkeit unter Zeitdruck, nicht Vollständigkeit.
-
-**Der grösste Hebel** ist das Treffen der Wörter, die jemand tatsächlich sucht:
-Abkürzungen (`idx-see("DGL", "Differentialgleichung")`), Eponyme in beide
-Richtungen, Einheiten und Symbole auf den Sachbegriff, die Nominalform zu einem
-nur adjektivisch erwähnten Konzept, typische »wie mache ich X«-Suchen.
-
-`kw` nur auf **Begriffe** anwenden, nie auf ganze Sätze — sonst landet der Satz
-als Registereintrag.
+Umlaute werden nach DIN 5007-1 eingeordnet. Reine Symbole ohne eigenen
+Sortierschlüssel stehen vor dem Alphabet in der Gruppe «Symbole».

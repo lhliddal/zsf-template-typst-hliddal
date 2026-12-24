@@ -46,8 +46,9 @@ Klammern unter dem Term, Vektoren und Matrizen. Ergänzt wird nur, was fehlt.
 
 #formula[Farbe verfolgt die Grösse][
   $ markA(u) dot markB(v) + markD(z) = markC(w) $
+  $ markE(a) + markF(b) + markG(c) $
   #note[#lbl[markA] Quelle, #lbl[markB] Gegenstück, #lbl[markC] Ziel,
-  #lbl[markD] dritter Strang. Positional, innerhalb EINER Herleitung — nicht
+  #lbl[markD] dritter Strang, #lbl[markE] bis #lbl[markG] nur bei Bedarf. Positional, innerhalb EINER Herleitung — nicht
   zur Dekoration.]
 ]
 

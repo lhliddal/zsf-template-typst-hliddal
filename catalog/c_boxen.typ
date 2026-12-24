@@ -1,79 +1,75 @@
 #import "@local/zsf:0.1.0": *
-#import "tools.typ": muster, kurz, zweck, eintrag
+#import "tools.typ": anker, nr, muster, kurz, zweck, sprung
 
-#newcol()
 = Bausteine <kat:boxen>
-
-Eine Box und fünf Vorbelegungen. Jeder Eintrag zeigt denselben Mustertext.
 
 == Die Box in drei Gewichten <kat:gewichte>
 
-#panel[C-01 · panel][#muster]
-#zweck("C-01", "panel")[Die allgemeine Inhaltsbox: Definition, Satz, gewichtige Aussage.]
+#panel[#nr("C-01", "panel") · panel][#muster]
+#zweck[Definition, Satz oder Aussage mit eigenem Titel.]
 
-#panel[#muster]
-#zweck("C-02", none)[C-02 · panel ohne Titel — der ruhige Fall, weisse Fläche.]
+#panel[#anker("C-02")#muster]
+#zweck[C-02 · `panel` ohne Titel hat eine weisse Fläche.]
 
-#panel(weight: "quiet")[C-03 · weight: quiet][#muster]
-#zweck("C-03", none)[Kompakte Aussage: Akzentkante statt Kopfzeile.]
+#panel(weight: "quiet")[#nr("C-03") · weight: quiet][#muster]
+#zweck[Die Akzentkante kennzeichnet einen ergänzenden Gedanken.]
 
-#panel(weight: "caption")[C-04 · weight: caption][#kurz]
-#zweck("C-04", none)[Beschriftung statt Überschrift — der häufigste Fall einer Formel.]
+#panel(weight: "caption")[#nr("C-04") · weight: caption][#muster]
+#zweck[Eine kurze Beschriftung bleibt am Inhalt, etwa bei Code oder Formeln.]
 
 == Die Vorbelegungen <kat:presets>
 
-#warn[C-05 · warn][#muster]
-#zweck("C-05", "warn")[Stolperfalle mit vorbelegtem Titel und rufender Fläche.]
+#warn[#nr("C-05", "warn") · warn][#muster]
+#zweck[Ohne eigenen Titel erscheint «Achtung». Für kurze Warnungen im Satz genügt #sprung("F-04").]
 
-#formula[C-06 · formula][$ integral_a^b f'(x) dif x = f(b) - f(a) $]
-#zweck("C-06", "formula")[Formelblock: betont geflächt, zentriert, harte Kontur.]
+#formula[#nr("C-06", "formula") · formula][$ integral_a^b f'(x) dif x = f(b) - f(a) $]
+#zweck[Zentrierte Formel. Erläuterungen ergänzen mit #sprung("C-14") und #sprung("G-10").]
 
-#picture[C-07 · picture][
+#picture[#nr("C-07", "picture") · picture][
   #image("../showcase/graphics/beispiel.svg", height: 1.1cm)
 ]
-#zweck("C-07", "picture")[Container für eine selbstgezeichnete Abbildung.]
+#zweck[In diese Box passt eine selbst gezeichnete Skizze. Für Bilddateien siehe #sprung("G-01").]
 
-#steps[C-08 · steps][#case[Bedingung][Ausdruck][Resultat]]
-#zweck("C-08", ("steps", "case"))[Herleitung und Fallunterscheidung als Kette.]
+#steps[#nr("C-08", "steps", "case") · steps][#case[Bedingung][Ausdruck][Resultat]]
+#zweck[`case` verbindet drei Glieder. Die freie Folge zeigt #sprung("G-07").]
 
-#code[C-09 · code][```python
+#code[#nr("C-09", "code") · code][```python
 def f(x):
     return x**2
 ```]
-#zweck("C-09", "code")[Code-Schnipsel; Sprache am Codeblock, Färbung von Typst.]
+#zweck[Die Sprache am Codeblock bestimmt die Syntaxfarben.]
 
-#facts[C-10 · facts][
-  - Erster Eintrag zum Formvergleich.
+#facts[#nr("C-10", "facts", "item") · facts][
+  - #item[Marke][Erster Eintrag zum Formvergleich.]
   - Zweiter Eintrag zum Formvergleich.
 ]
-#zweck("C-10", ("facts", "item"))[Faktenliste; mit `+` statt `-` wird sie zum Verfahren.]
+#zweck[`item` hebt die Marke hervor. Mit `+` nummeriert Typst die Schritte.]
 
-#tabular(title: [C-11 · tabular], cols: (1, 1.4),
+#tabular(title: [#nr("C-11", "tabular") · tabular], cols: (1, 1.4),
   [Spalte], [Spalte],
   [Muster], [zum Formvergleich],
 )
-#zweck("C-11", "tabular")[Tabelle und Tabellenbox in einem Baustein.]
+#zweck[`title` setzt die Tabelle in eine eigene Box. Varianten ab #sprung("E-01").]
 
 == Fügen und Trennen <kat:fuegen>
 
-#panel[C-12 · split][#split[#kurz][#kurz]]
-#zweck("C-12", "split")[Zwei Blöcke nebeneinander; komponiert in jeder Box.]
+#panel[#nr("C-12", "split") · split][#split[#kurz][#kurz]]
+#zweck[Zwei Blöcke stehen nebeneinander. `ratio` bestimmt den Anteil links.]
 
-#panel[C-13 · sep][
+#panel[#nr("C-13", "sep") · sep][
   #kurz
   #sep(label: [Fall B])
   #kurz
 ]
-#zweck("C-13", "sep")[Blockwechsel innerhalb einer Box, wahlweise beschriftet.]
+#zweck[`sep()` trennt Teile einer Box. `label` benennt den folgenden Teil.]
 
-#panel[C-14 · note][
+#panel[#nr("C-14", "note") · note][
   #kurz
-  #note(math-bounds: true)[Für $1/(1+x)$ gilt hier $x > -1$.]
+  #note[Für $1/(1+x)$ gilt hier $x > -1$.]
 ]
-#zweck("C-14", "note")[Dezente Zeile unter einer Formel oder Aussage.]
+#zweck[Anmerkung unter der Formel. Hohe Brüche erhalten automatisch Platz.]
 
-#before[C-15 · before — dieser Satz gehört zur folgenden Box.]
+#before[#nr("C-15", "before", "after") · before bindet diesen Satz an die folgende Box.]
 #panel[#kurz]
-#after[C-15 · after — dieser Satz gehört zur vorhergehenden Box.]
-#zweck("C-15", ("before", "after"))[Text an eine Box binden, nach unten oder
-nach oben. Ein Eintrag für beide: Sie sind dieselbe Bindung in zwei Richtungen.]
+#after[after setzt diesen Satz dicht unter die vorige Box.]
+#zweck[Bei `before` ziehen Satz und Box gemeinsam in die nächste Spalte.]

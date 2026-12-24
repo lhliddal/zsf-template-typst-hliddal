@@ -11,7 +11,7 @@
 
 #import "config.typ": conf
 #import "knobs.typ": pick, reject-unknown
-#import "blocks.typ": panel, resolve-tone
+#import "blocks.typ": tablebox, resolve-tone
 
 /// Tabelle, wahlweise als eigener Baustein mit Titel.
 ///
@@ -34,17 +34,15 @@
   font: "normal",
   tone: auto,
   align: left,
-  breakable: false,
+  breakable: auto,
 ) = {
+  let opts = cells.named()
+  let knobs = ("title", "cols", "header", "zebra", "grid", "rows", "colsep", "font", "tone", "align", "breakable")
+  reject-unknown("dieser Tabelle", opts, if title == none { knobs } else { knobs + ("weight", "frame") })
+  if breakable not in (auto, false, true) {
+    panic("Regler »breakable«: erwartet true, false oder auto — nicht " + repr(breakable))
+  }
   let sized = context {
-    // Alles Benannte ist oben deklariert und damit gebunden — was im Sink
-    // landet, ist ein Tippfehler. Ohne diese Zeile hiess `tabular(colss: …)`
-    // still »eine Spalte«: die Tabelle stand falsch, ohne dass etwas brach.
-    reject-unknown(
-      "dieser Tabelle",
-      cells.named(),
-      ("title", "cols", "header", "zebra", "grid", "rows", "colsep", "font", "tone", "align", "breakable"),
-    )
     let c = conf()
     let t = resolve-tone(tone)
     let n = cols.len()
@@ -52,7 +50,7 @@
     // Eine Spaltenliste, die nicht aufgeht, zerstört die Tabelle lautlos: Bei
     // `cols: ()` fällt alles in eine Spalte, bei einem Gewicht 0 drucken zwei
     // Zellen übereinander (»Wpfrt«). Beides kompiliert ohne ein Wort.
-    if cols.len() == 0 {
+    if n == 0 {
       panic("Regler »cols«: eine Tabelle braucht mindestens eine Spalte.")
     }
     for w in cols {
@@ -115,7 +113,7 @@
       // Eine Kopfzeile, die nicht über alle Spalten reicht, ist immer ein
       // Versehen — und eines, das man im Satz nicht sieht: Die Tabelle steht
       // dann einfach mit einer halben Kopfzeile da.
-      if used < n {
+      if used != n {
         panic(
           "Kopfzeile deckt " + str(used) + " von " + str(n) + " Spalten ab. "
             + "Die ersten Zellen SIND die Kopfzeile — eine je Spalte.",
@@ -146,6 +144,7 @@
     let head-cells = all.slice(0, split-at)
     let body-cells = all.slice(split-at)
 
+    let open-edges = title == none or opts.at("frame", default: "hard") == "none" or opts.at("weight", default: "loud") == "quiet"
     let table-content = table(
       columns: columns,
       inset: (x: pad-x, y: pad-y),
@@ -166,10 +165,10 @@
       },
       // Ohne eigenen Titelrahmen ist der Anfang/das Ende sonst nicht sichtbar,
       // wenn vor oder nach der Tabelle noch Text in derselben Box steht.
-      ..if title == none { (table.hline(y: 0, stroke: c.rule + t.frame-hard),) } else { () },
+      ..if open-edges { (table.hline(y: 0, stroke: c.rule + t.frame-hard),) } else { () },
       ..if header and head-cells.len() > 0 { (table.header(..head-cells),) } else { () },
       ..body-cells,
-      ..if title == none { (table.hline(stroke: c.rule + t.frame-hard),) } else { () },
+      ..if open-edges { (table.hline(stroke: c.rule + t.frame-hard),) } else { () },
     )
 
     {
@@ -179,7 +178,12 @@
       // werden (sonst läge sie in einem `text()` und wäre keine Zelle mehr) — und
       // blieb dadurch schwarz auf der gesättigten Kopfzeile. Die Regel trifft
       // beide Fälle und ist dazu kürzer.
-      show table.cell.where(y: 0): set text(fill: t.head-text, weight: "bold") if header
+      show table.cell.where(y: 0): set text(fill: t.head-text, weight: c.strong-weight) if header
+      // Leuchtstift-Modus: Die Kopfzeile ist unterstrichen statt fett — eine
+      // Linie in Stiftbreite, wie jede andere Betonung in diesem Modus.
+      show table.cell.where(y: 0): it => if header and c.highlighter {
+        underline(stroke: c.rule, offset: 0.18em, it)
+      } else { it }
       set text(size: cell-size)
       // In engen Zeilen zählen auch Unterlängen von Text und Inline-Code.
       set text(bottom-edge: "bounds") if rows == "tight"
@@ -192,10 +196,11 @@
 
   }
 
-  if title == none {
-    sized
+  if title != none {
+    tablebox(title, sized, tone: tone, breakable: breakable, ..opts)
+  } else if breakable == false {
+    block(breakable: false, sized)
   } else {
-    // Der Inhalt polstert sich selbst — sonst endete das Zebra vor dem Rahmen.
-    panel(title, sized, pad: "none", frame: "hard", tone: tone, breakable: breakable)
+    sized
   }
 }

@@ -1,44 +1,69 @@
 #import "@local/zsf:0.1.0": *
-#import "tools.typ": kurz, zweck, eintrag
+#import "tools.typ": anker, nr, kurz, zweck, eintrag, sprung
 
 #newcol()
 = Bilder und Formeln <kat:formeln>
 
 == Abbildungen <kat:bilder>
 
-#fig(image("../showcase/graphics/beispiel.svg"), cap: [Mustertext zum Formvergleich])
-#zweck("G-01", ("fig", "caption"))[G-01 · `fig` — die eigenständige Abbildung mit Bildunterschrift.]
+#fig([#anker("G-01", "fig", "caption")#image("../showcase/graphics/beispiel.svg")], cap: [G-01 · fig mit Bildunterschrift])
+#zweck[`cap` setzt eine kurze Bildunterschrift. In einer Zeichnung übernimmt `caption` diese Aufgabe.]
 
-#fig-side(image("../showcase/graphics/beispiel.svg"))[#kurz]
-#zweck("G-02", "fig-side")[G-02 · `fig-side` — Bild links, Text rechts.]
+#fig-side(image("../showcase/graphics/beispiel.svg"))[#nr("G-02", "fig-side") · fig-side \
+  #kurz]
+#zweck[Das Bild steht links, die Erklärung rechts. `ratio` teilt die Breite auf.]
 
-#tabular(title: [G-03 · image in der Zelle], cols: (0.7, 1.3),
+#tabular(title: [#nr("G-03") · image in der Zelle], cols: (0.7, 1.3),
   [Bauform], [Bezeichnung],
   image("../showcase/graphics/beispiel.svg"), [Mustertext ohne Höhenangabe],
   image("../showcase/graphics/beispiel-b.svg"), [Zweite Zeile, gleich hoch],
 )
-#zweck("G-03", none)[Das nackte `image`; die Höhe stellt der Container.]
+#zweck[Die Tabelle gibt die Bildhöhe vor.]
+
+#panel[#nr("G-11") · fig in einer Box][
+  #fig(image("../showcase/graphics/beispiel.svg"), height: 3em)
+  #kurz
+]
+#zweck[Die umgebende Box liefert Rahmen und Innenabstand.]
 
 == Formelsatz <kat:mathe>
 
-#eintrag[G-04][ergänzte Operatoren][
-  $sgn(x), rang(A), Spur(M), Ker(f), Bild(f), eig(A)$ \
+#eintrag("G-04", "Operatoren", namen: (
+  "sgn", "rang", "Spur", "Ker", "Bild", "eig", "Adj", "grad", "divg",
+  "rot", "diag", "spann", "proj", "Arsinh", "Arcosh", "Artanh", "vc",
+))[
+  $sgn(x), rang(A), Spur(M), Ker(f), Bild(f), eig(A), Adj(A)$ \
   $grad f, divg vc(F), rot vc(F), diag(a, b), spann(v), proj(u)$ \
   $Arsinh(x), Arcosh(x), Artanh(x), vc(v)$
 ]
-#zweck("G-04", ("sgn", "rang", "Spur", "Ker", "Bild", "eig", "grad", "divg", "rot", "diag", "spann", "proj", "Adj", "Arsinh", "Arcosh", "Artanh", "vc"))[Alles, was Typst nicht selbst mitbringt — mehr gibt es nicht.]
+#zweck[Häufige Operatoren aus Analysis und linearer Algebra. `vc` setzt einen Vektor fett.]
 
-#eintrag[G-05][markA – markD][
+#eintrag("G-05", "markA – markG", namen: ("markA", "markB", "markC", "markD", "markE", "markF", "markG"))[
   $ markA(u) dot markB(v) + markD(z) = markC(w) $
+  $ markE(a) + markF(b) + markG(c) $
 ]
-#zweck("G-05", ("markA", "markB", "markC", "markD"))[Positional innerhalb EINER Herleitung: Quelle, Gegenstück, dritter Strang, Ziel.]
+#zweck[Innerhalb einer Herleitung verfolgen A, B und D die Terme. C hebt das Ergebnis hervor.]
 
-#eintrag[G-06][quantity][
+#eintrag("G-06", "quantity")[
   $ #quantity("Kraft", $F$) = m dot a, quad W = #quantity("Kraft", $F$) dot #quantity("Weg", $s$) $
 ]
-#zweck("G-06", "quantity")[Eine Farbe gehört im ganzen Dokument EINER Grösse.]
+#zweck[Eine Grösse behält ihre Farbe im ganzen Dokument.]
 
-#eintrag[G-08][palette · tone-of][
+#steps[#nr("G-07", "given", "step", "target") · given · step · target][
+  #given[Voraussetzung] #sym.arrow.r #step[Schritt] #sym.arrow.r #target[Ziel]
+]
+#zweck[Eine freie Folge kann mehrere Schritte enthalten. Für genau drei Glieder genügt `case` #sprung("C-08").]
+
+#formula[#nr("G-10", "formula-line") · formula-line][
+  #formula-line($E = m c^2$, [Ruheenergie])
+  #sep()
+  #formula-line($nabla times bold(E) = - (dif bold(B)) / (dif t)$, [Induktion])
+]
+#zweck[Die Notiz steht rechts und rückt bei Platzmangel unter die Formel.]
+
+== Farben für Zeichnungen <kat:farben>
+
+#eintrag("G-08", "palette · tone-of", namen: ("palette", "tone-of"))[
   #grid(columns: 6, gutter: 2pt, ..palette.slice(0, 6).map(a => {
     let t = tone-of(a)
     stack(
@@ -49,10 +74,9 @@
     )
   }))
 ]
-#zweck("G-08", ("palette", "tone-of"))[Die Kapitelfarben und die daraus
-abgeleiteten Rollen. Vollständig in der Referenz unter »Palette«.]
+#zweck[Die ersten sechs Kapitelfarben mit Abschnittsbalken, Boxentitel und Tabellenstreifen.]
 
-#eintrag[G-09][tone][
+#eintrag("G-09", "tone")[
   #context {
     let t = tone()
     grid(columns: 3, gutter: 3pt,
@@ -61,18 +85,4 @@ abgeleiteten Rollen. Vollständig in der Referenz unter »Palette«.]
       circle(radius: 7pt, fill: t.zebra, stroke: 1pt + t.frame-soft))
   }
 ]
-#zweck("G-09", "tone")[Der Ton, in dem gerade gesetzt wird. Damit eine selbst
-gezeichnete Skizze Farbe hat, ohne den direkten Griff — in einer Warn-Box
-faellt sie rot aus, ohne dass im Kapitel etwas steht.]
-
-#steps[G-07 · given · step · target][
-  #given[Voraussetzung] #sym.arrow.r #step[Schritt] #sym.arrow.r #target[Ziel]
-]
-#zweck("G-07", ("given", "step", "target"))[Die Glieder einer Kette einzeln, wenn `case` zu starr ist.]
-
-#formula[G-10 · formula-line][
-  #formula-line($E = m c^2$, [im Vakuum])
-  #sep()
-  #formula-line($nabla times bold(E) = - (dif bold(B)) / (dif t)$, [Induktion])
-]
-#zweck("G-10", "formula-line")[Zentrierte Formel mit dynamisch kollisionsfreier Notiz.]
+#zweck[`tone()` liefert die Farben der umgebenden Box oder des Kapitels. In einer Warnbox färbt sich die Skizze rot.]

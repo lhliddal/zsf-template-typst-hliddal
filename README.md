@@ -1,10 +1,20 @@
-# zsf — Prüfungs-Zusammenfassungen in Typst
+# Zusammenfassungen mit Typst
 
-Vierspaltiges A4-Querformat, dicht gesetzt, für Zusammenfassungen, die **in der
-Prüfung** benutzt werden. Nachfolger des LaTeX-Templates in `../zsf-template`.
+Das Hliddal-Template unterstützt Verständnis, Prüfungsvorbereitung und
+selbstständiges Anwenden. Wo das Fach es erlaubt, dient die ZSF auch als
+Nachschlagewerk in der Prüfung. A4 quer mit vier Spalten ist der Standard.
+Schrift, Spalten und Formelstil werden für das Fach in `main.typ` gewählt.
 
-Der Kern ist eine Bibliothek (`src/`) mit einem kleinen Baustein-Katalog und
-vielen Reglern. Kapitel enthalten Inhalt und sonst nichts.
+## Einstieg nach Aufgabe
+
+| Ziel | Einstieg |
+|---|---|
+| Ein aktives Fach im persönlichen Sammelordner beginnen | [Fachgenerator](../README.md#neues-typst-fach) mit eigenständigem Build und fest eingebundener Bibliothek |
+| Die Vorlage lokal ausprobieren | `make fork NAME=zsf-beispiel-fs2027` mit dem installierten Package |
+| Eine unabhängige Vorlage weitergeben | [Starterpaket](#starterpaket-fürs-zsf-archiv) mit relativen Importen |
+| Einen passenden Baustein finden | [Stilhilfe](template/docs/style-guide.md) für die Auswahl und [Katalog](katalog.pdf) mit klickbaren IDs |
+| Eine Funktion nachschlagen | [Referenz](template_fs0000_hliddal.pdf) und [Quellen](showcase/main.typ) |
+| Einen Zusammenhang überarbeiten | [ZSF-Prinzipien](rules/80_didaktik.md) und die lokalen Fachvorgaben |
 
 ## Anfangen
 
@@ -13,17 +23,12 @@ make install                       # Package unter @local/zsf bereitstellen
 make build                         # Referenz  → template_fs0000_hliddal.pdf
 make catalog                       # Katalog   → katalog.pdf
 make watch                         # live nachbauen
-make fork NAME=zsf-analysis2-fs2026
+make fork NAME=zsf-beispiel-fs2027
 ```
 
-**Zwei Dokumente.** Die *Referenz* führt jeden Baustein im Fluss einer echten
-ZSF vor und ist die Grundlage der Coverage-Prüfung. Der *Katalog* reiht
-dieselben Bausteine mit identischem Mustertext nebeneinander, jeder mit einer
-ID — ein Arbeitsinstrument fürs Aussortieren, das nichts prüft und von nichts
-geprüft wird. Sein Inventar liest die API beim Bauen aus dem Quelltext.
-
-Ein Fork enthält `main.typ`, `chapters/`, `graphics/` und ein Makefile — sonst
-nichts. Der Katalog bleibt hier.
+Die Referenz zeigt die Bausteine im Satz und dient der Prüfung mit
+`make coverage`. Der Katalog stellt Varianten nebeneinander. Sein Inventar
+wird aus der Bibliothek abgeleitet.
 
 Die ZSF beginnt immer mit Titel und Autorenzeile. `index-position` in `main.typ`
 wählt das optionale Stichwortverzeichnis: `"front"` vorne, `"back"` hinten
@@ -32,7 +37,7 @@ und Fork-Vorlage verwenden dafür `template/chapters/99_closing.typ` mit den
 Links zur ZSF-Seite und zum Typst-Template.
 
 ```bash
-cd ../zsf-analysis2-fs2026
+cd ../zsf-beispiel-fs2027
 make watch                         # schreiben, PDF aktualisiert sich
 ```
 
@@ -44,24 +49,12 @@ Die Schriften liegen im Repository und werden dem Compiler vom Makefile
 im Editor sehen will (Vorschau in VS Code, tinymist): `make fonts` kopiert sie
 einmalig nach `~/Library/Fonts`.
 
-Genau deshalb ist dies ein **lokales** Package (`@local/zsf`) und keines für
-Typst Universe: Ein veröffentlichtes Package darf keine Schriften mitliefern,
-und ohne Carlito und NewCM Sans Math stimmt das Satzbild nicht. Ein Fork ist
-folglich nicht eigenständig — er braucht dieses Repository am Platz.
+Der lokale Fork enthält `main.typ`, Kapitel, Grafiken, Stilhilfe und Makefile.
+Er verwendet `@local/zsf` über einen Symlink auf dieses Repository unter macOS.
+Die eigenständigen Fachprojekte enthalten ihre Bibliothek mit Schriften unter
+`vendor/` und verwenden den in `.github/zsf-build.json` dokumentierten Stand.
 
 ## Ein Kapitel sieht so aus
-
-Die [didaktische Leitlinie](rules/80_didaktik.md) gilt für die gesamte ZSF:
-zentrale Begriffe, Zeichen und Zusammenhänge verständlich machen. Gemeinsame
-Symbolübersichten am Anfang, konkrete Beispiele, Beschriftungen an
-Formeltermen, Grafiken und lokale Erinnerungen werden nach ihrem tatsächlichen
-Verständnisnutzen eingesetzt; sie bilden kein Pflichtschema.
-
-Die [Hliddal-Stilmittel](template/docs/style-guide.md) sind die zentrale Auswahlhilfe
-für neue ZSF und Kapitelüberarbeitungen: Farbverfolgung, Grössenfarben, beschriftete
-geschweifte Klammern und weitere Mittel mit Zweck und Beispielen. Die Übersicht
-kommt als `docs/style-guide.md` in jedem neuen Fork mit. Das Kapitel
-„Hliddal-Stilmittel“ in der Referenz zeigt ihr Zusammenspiel im Satz.
 
 ```typ
 #import "@local/zsf:0.1.0": *
@@ -88,25 +81,16 @@ werden markiert und landen damit automatisch im Register.
 
 ## Was es gibt
 
-**Bausteine** — `panel` und fünf Vorbelegungen davon: `warn`, `formula`,
-`picture`, `steps`, `code`. Dazu `tabular`, `facts`, `fig`, `fig-side`,
-`split`, `sep`, `note`, `before`, `after`.
+**Stellschrauben** — 33 benannte Argumente von `zsf(...)`. Die
+[Übersicht](rules/15_stellschrauben.md) beschreibt die Vorbelegungen.
+Bei `formula-style: (weight: "quiet",)` erhalten Formeln fachweit eine
+Akzentkante. `align` und `pad` lassen sich ebenso vorbelegen. Eine lokale
+Angabe wie `formula(weight: "caption")` hat Vorrang. Zu breite abgesetzte
+Formeln meldet der Build standardmässig.
 
-**Regler** — benannte Argumente, auf jeder Box: `tone`, `weight`, `pad`,
-`frame`, `surface`, `align`, `font`, `tag`, `breakable`.
-
-**Marker** — `kw`, `lbl`, `danger`, `concl`, `hl`, `xref`, `sec-ref`,
-`script-ref`, `diagram-label`, `markA`–`markD`, `quantity`.
-
-**Register und Gliederung** — `front`, `newcol`, `idx`, `idx-see`,
-`make-index`; `tone()` gibt einer selbst gezeichneten Skizze die Farbwelt, in
-der sie steht.
-
-**Stellschrauben** — 31 benannte Argumente von `zsf(...)`, von `size` und
-`density` bis `palette` und `columns`. Ein Tippfehler bricht den Build.
-
-Vollständig gesetzt in der Referenz (`make build`), nebeneinander im Katalog
-(`make catalog`), beschrieben in `rules/`.
+Über [Verweise und Register](rules/30_struktur.md) erreicht man in der PDF
+die markierte Stelle. Bei einem eindeutigen Ziel ist die ganze Zeile
+anklickbar. Bei mehreren Zielen wählt man die passende Abschnittsnummer. Die farbigen Nummern dienen gleichzeitig der Orientierung auf Papier.
 
 ## Prüfen
 
@@ -117,17 +101,16 @@ make check       # alles, in wenigen Sekunden
 | Stufe | Frage |
 |---|---|
 | `test` | Stimmen die reinen Funktionen? |
-| `errors` | Bricht jede falsche Eingabe verständlich ab statt still durchzulaufen? |
+| `errors` | Werden typische Eingabefehler verständlich gemeldet? |
 | `lint` | Steht Gestaltung im Kapitel oder ein hartes Mass ausserhalb von `config.typ`? |
 | `knobs` | Hat **jede** Stellschraube eine messbare Wirkung? |
-| `coverage` | Wird jeder öffentliche Name vorgeführt und beschrieben? |
+| `coverage` | Werden die benannten Exporte vorgeführt und sind die Stellschrauben dokumentiert? |
 | `warnings` | Bauen Referenz, Katalog und Fork-Vorlage ohne eine einzige Compiler-Meldung? |
 | `identity` | Trägt das PDF Titel, Autor und Kennungen — mit ihren Werten? |
 | `fork-check` | `typst init` + `make build`: Funktioniert der Fork-Weg am Tag 1? |
 
-Nicht geprüft wird, was Typst selbst fängt — unbekannte Argumente, falsche
-Typen, fehlende Verweisziele. Eine Prüfung dafür wäre eine zweite Wahrheit
-neben dem Compiler.
+Die automatischen Prüfungen ergänzen die Sichtkontrolle des gesetzten Dokuments.
+`make check-rules` prüft den aus `rules/00_codex_entry.md` erzeugten Einstieg.
 
 ## Starterpaket fürs ZSF-Archiv
 
@@ -136,7 +119,8 @@ dem gewählten Git-Stand das Starter-ZIP mit Schriften und Lizenzen sowie
 die beiden vorhandenen PDFs (Referenz und Baustein-Katalog). Der Starter
 wird nach dem Entpacken in einem frischen Ordner kompiliert und verwendet
 die Bibliothek über relative Pfade. Die Version des ZIPs ist unabhängig
-vom lokalen `@local/zsf`-Package.
+vom lokalen `@local/zsf`-Package. Die Lizenztexte liegen in `tools/licenses/`.
+Fachgenerator und ZIP verwenden dieselbe Kopierfunktion in `tools/build_starter.py`.
 
 ## Aufbau
 
@@ -148,41 +132,12 @@ template/      was ein Fork bekommt
 showcase/      die Referenz-Implementierung
 catalog/       der Baustein-Katalog
 fonts/         Carlito (OFL) und NewCM Sans Math (GUST)
-rules/         das Regelwerk für KI-Agenten → AGENTS.md
+rules/         Einstieg und gezielt geladene Fachregeln
 tests/         der Harness
+tools/         Starterpaket, Regelabgleich und Vorher/Nachher-Vergleich (compare/)
 ```
 
-## Gegenüber dem LaTeX-Vorgänger
-
-| | LaTeX | Typst |
-|---|---|---|
-| Gestaltungssystem | 5560 Zeilen (`styles/`) | 1706 Zeilen (`lib.typ` + `src/`) |
-| Harness | 4102 Zeilen | 944 Zeilen |
-| Regelwerk | 95 KB | 33 KB |
-| Vollbuild | 7,2 s | 0,13 s |
-| `make check` | 8 s + Tiefenprüfungen | wenige Sekunden |
-| Fork anlegen | eigenes Skript plus Verifier | `typst init` |
-
-Die Typst-Spalte ist eine Momentaufnahme und wächst mit dem System; die
-belastbare Zahl zählt der Katalog beim Bauen (`make catalog`, Eintrag H-05).
-
-Der grösste Teil des alten Systems war Notwehr gegen LaTeX: verzögerte
-Farbauflösung, damit Regler einander nicht verwerfen; Reserven und Penalties,
-damit ein Titelbalken nicht allein am Spaltenfuss steht; ein Verifier, der jedes
-Reglerpaar in beiden Reihenfolgen setzt. In Typst sind benannte Argumente
-reihenfolgefrei, `block(sticky: true)` bindet den Balken, und ein unbekanntes
-Argument bricht den Build.
-
-Erhalten geblieben ist das Satzbild: vier Spalten, dieselbe 18-Slot-Palette mit
-Slot 0 für Front-Matter, heller Box-Titel mit dunkler Schrift auf fast weissem
-Rumpf, gesättigte Kapitel- und Abschnittsbalken, Register mit farbcodiertem
-Abschnitts-Locator.
-
-Das Farbmodell ist dabei nicht übersetzt, sondern **abgeleitet**: Die 18
-handgewählten Aufhellungen des Vorgängers liegen alle bei L ≈ 88.5 % mit einem
-Fünftel der Buntheit ihres Akzents. Aus dieser gemessenen Regel entsteht hier
-jede Fläche — mit dem Nebeneffekt, dass jeder Slot exakt denselben Kontrast
-trägt, wo der Vorgänger je nach Farbe zwischen 33 und 41 Punkten schwankte.
+Die [Migrationshilfe](MIGRATION.md) ordnet die früheren LaTeX-Bausteine den Typst-Aufrufen zu.
 
 ## Lizenz
 

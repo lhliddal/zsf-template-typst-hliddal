@@ -87,6 +87,7 @@ check "content-scale" 'content-scale: 0.8'
 check "leading" 'leading: 1.3'
 check "density" 'density: 0.6'
 check "density-blocks" 'density-blocks: 0.5'
+check "formula-style" 'formula-style: (pad: "normal", align: left)'
 check "density-text" 'density-text: 2.2'
 check "density-tables" 'density-tables: 0.4'
 check "density-structure" 'density-structure: 2.4'
@@ -146,6 +147,26 @@ qbw() {
 }
 if [ "$(qbw true)" = "$(qbw false)" ]; then
   echo "  quantity-colors — KEINE WIRKUNG"
+  fail=1
+fi
+
+# `highlighter: true` setzt Betonung, Titel und Marker anders (Leuchtstift).
+hlprobe() {
+  {
+    echo '#import "@local/zsf:0.1.0": *'
+    echo "#show: zsf.with(title: \"P\", highlighter: $1)"
+    echo '= K'
+    echo '#hl[Kern] *fett* $markA(x) + 1$'
+  } >tests/out/hl.typ
+  rm -f tests/out/hl*.png
+  typst compile tests/out/hl.typ "tests/out/hl{p}.png" --ppi 60 --root . >/dev/null 2>&1 || {
+    echo BUILD-FEHLER
+    return
+  }
+  cat tests/out/hl*.png | shasum | cut -d' ' -f1
+}
+if [ "$(hlprobe true)" = "$(hlprobe false)" ]; then
+  echo "  highlighter — KEINE WIRKUNG"
   fail=1
 fi
 

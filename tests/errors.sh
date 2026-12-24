@@ -40,9 +40,12 @@ echo "errors: falsche Eingaben"
 expect "Regler mit Tippfehler" "Unbekannter Regler" '#panel(weigth: "quiet")[T][x]'
 expect "Regler auf einer Vorbelegung" "Unbekannter Regler" '#formula(padx: "none")[x]'
 expect "unbekannter Ton" "erwartet auto" '#panel(tone: "lila")[T][x]'
+expect "Tippfehler im Formelstil" "formula-style" '#show: zsf.with(formula-style: (wieght: "quiet",))'
 expect "zu viele Argumente" "erwartet [Rumpf]" '#panel[a][b][c]'
 expect "Verweis ins Leere" "gibt es nicht" '#xref(<nichtvorhanden>)'
 expect "nicht vergebene Grösse" "Unbekannte Grösse" '$#quantity("Kraft", $F$)$'
+expect "zwei Register-Hauptstellen" "zwei Hauptstellen" $'#idx("Pol", main: true)\n== A\n#idx("Pol", main: true)\n#make-index()'
+expect "Hauptstelle kein bool" "erwartet bool" '#idx("Pol", main: "ja")'
 
 # Der Sink schluckt auch an Tabelle, Liste und Abbildung. `tabular(colss: …)`
 # war der teuerste Fall: Die Tabelle stand einspaltig, und nichts brach.

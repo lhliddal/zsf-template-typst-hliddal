@@ -15,8 +15,12 @@ Zuordnung in Formeln.
     der Begriff, der ausnahmsweise nicht hinein soll.]
   - #item[lbl][Neutrale Beschriftung ohne Fachbegriff-Semantik. Kein
     Registereintrag: #lbl[Eingabe], #lbl[Ausgabe].]
-  - #item[danger][#danger[Nur für $x eq.not 0$] — die Inline-Pille für die
-    kurze Warnung innerhalb einer Box.]
+  - #item[danger][#danger[Nur für $x eq.not 0$] — die Falle,
+    direkt an der Stelle, an der der Fehler passiert.]
+  - #item[target][#target[$y = m x + q$] — die Zielformel zum Einsetzen.
+    Farbe nur im Leuchtstift-Modus.]
+  - #item[cue][#cue[Knick nach unten] — das Erkennungsmerkmal in Plot oder
+    Formel. Farbe nur im Leuchtstift-Modus.]
   - #item[concl][#concl[Daraus folgt die Behauptung.]]
   - #item[hl][#hl[Die eine Aussage, die in der Prüfung zählt.] Sparsam,
     sonst flacht das Signal ab.]

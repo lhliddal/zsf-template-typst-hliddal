@@ -64,8 +64,26 @@ Bestehende Fach-, Quellen- und Formatentscheidungen bleiben massgeblich.
   Herleitungen und mathematische Absicherung allein rechtfertigen keinen
   Zusatzstoff. Die interne Fachprüfung darf ausführlicher sein als die ZSF.
 
-## Anwendung und Überarbeitung
+## Suchwege und Anwendung
 
+Orientiere die Navigation an der Frage, mit der jemand einsteigt. Bei einem
+beauftragten Kapitel oder Register nur die tatsächlich hilfreichen Wege setzen.
+Die [technische Umsetzung](30_struktur.md) beschreibt Einträge und Sprungziele.
+
+- **Begriff.** Einen zentralen Begriff beim ersten nützlichen Vorkommen markieren.
+  Im Register die Form verwenden, nach der man sucht. Geläufige Synonyme,
+  Abkürzungen, Eponyme, Einheiten, Symbole und anderssprachige Kursbegriffe
+  auf dasselbe Ziel führen, wenn sie dieselbe Frage beantworten.
+- **Situation.** Kurze Formulierungen aus Aufgabenstellungen und typische
+  Gegebenheiten können zu einer anderen Stelle führen als der Fachbegriff.
+  Etwa «Neumann» bei der Definition der Randbedingung, «isolierte Enden»
+  bei der Lösung für den Stab. Den Einstieg wählen, an dem man weiterarbeiten
+  kann. Keine Einträge für jede Erwähnung oder ganze Sätze.
+- **Verfahrenswahl.** Wenn mehrere Methoden leicht verwechselt werden, die
+  unterscheidenden Angaben mit dem ersten konkreten Rechenschritt und dessen
+  Fundstelle verbinden. Eine kurze Vergleichstabelle oder lokale Übersicht
+  hilft vor allem in langen Nachschlagekapiteln. Bei klarer Wahl reicht der
+  direkte Einstieg. Nur wirklich gleichwertige Fälle als äquivalent darstellen.
 - **Anwendbare Verfahren geben konkrete Arbeitsschritte.** Der Leser soll aus
   den gegebenen Daten erkennen, was er bestimmt, wie er dabei vorgeht und
   wofür er das Ergebnis verwendet. Benötigte Grössen, Fallwahl und einsetzbare
@@ -78,6 +96,19 @@ Bestehende Fach-, Quellen- und Formatentscheidungen bleiben massgeblich.
   konkreten Fundstelle. Die benötigte Bedingung und direkt einsetzbare Formel
   bleiben beim Verfahren. Ist der Schritt mit dem sichtbaren Inhalt bereits
   ausführbar, braucht er keinen zusätzlichen Verweis.
+- **Verwechslungsfälle direkt abfangen.** Wo ein Leser bei ähnlicher
+  Gleichung, Formulierung oder Methode leicht an einer nahe verwandten
+  Stelle landet, die eigentliche Lösung für seinen Fall aber anderswo
+  steht, den Unterschied knapp benennen und direkt zur passenden
+  Fundstelle verlinken. Etwa bei derselben Gleichung auf anderem Gebiet
+  oder demselben Begriff in einer anderen Transformation. Nur echte
+  Verwechslungsgefahren abfangen, keine allgemeinen Querverweise setzen.
+
+## Überarbeitung
+
+- Eine vorhandene Zusammenfassung kann als Grundlage dienen, soweit
+  die Quellenrollen und der Auftrag dies erlauben. Bewusste Fachentscheidungen,
+  Originalvorlagen und der vereinbarte Umfang bleiben dabei geschützt.
 - **Ein Rework beurteilt den betroffenen Zusammenhang neu.** Innerhalb des
   beauftragten Bereichs vorhandene KI-Ausarbeitung nach Nutzen ergänzen,
   ersetzen, zusammenführen oder entfernen. Zuerst unnötigen Stoff und

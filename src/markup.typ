@@ -11,7 +11,7 @@
 // sobald es auf einer Fläche steht, die ihre eigene Textfarbe setzt.
 
 #import "config.typ": conf
-#import "palette.typ": ink, danger-color, math-marks, quantity-colors, tone-of, ink-faint
+#import "palette.typ": ink, danger-color, math-marks, quantity-colors, tone-of, highlighter-marks, highlighter-core, highlighter-target, highlighter-warn, highlighter-cue, highlighter-ink, marker-box, marker-text, marker-line
 #import "structure.typ": accent-for, ref-target
 #import "index.typ": idx
 
@@ -48,7 +48,7 @@
 /// - `term`: die Registerform, wenn der Satz sie nicht hergibt
 ///   (`kw(term: "C¹-Funktion")[$C^1$-Funktion]`)
 /// - `sort`: abweichender Sortierschlüssel
-#let kw(body, index: true, term: none, sort: none) = {
+#let kw(body, index: true, term: none, sort: none, main: false) = {
   if index {
     let plain = if term != none { term } else { _plain(body) }
     if plain == none {
@@ -58,31 +58,48 @@
           + "kw(term: \"…\")[…] — oder mit kw(index: false)[…] darauf verzichten.",
       )
     }
-    idx(plain, sort: sort)
+    idx(plain, sort: sort, main: main)
   }
   strong(body)
+}
+
+// Ein Verweis trägt die Farbe seines Zielkapitels: als Schriftfarbe, im
+// Leuchtstift-Modus als Linie darunter, wie das Kapitel selbst.
+#let _place-ink(color, body) = context {
+  let c = conf()
+  if c.highlighter { marker-line(color, c.tip, body) } else { ink(color, body) }
 }
 
 /// Neutrale Beschriftung ohne Fachbegriff-Semantik. Kein Registereintrag.
 #let lbl(body) = strong(body)
 
-/// Stolperfalle als Inline-Pille.
-#let danger(body) = context {
-  let c = conf()
-  box(
-    fill: tone-of(danger-color).emphasis,
-    radius: c.radius * 0.7,
-    inset: (x: 0.3em, y: 0.15em),
-    outset: (y: 0.15em),
-    text(fill: danger-color, weight: "bold", size: 0.95em, body),
-  )
-}
+// Vier Marken fürs Lösen: `hl` Satz, `target` Zielformel, `danger` Falle, `cue`
+// Merkmal. Im Leuchtstift-Modus liegt nur Farbe dahinter, der Satz bleibt gleich.
+// Alle vier nehmen Text, eine ganze Formel oder im Mathe-Modus einen Term. Die
+// Marke <zsf-mark> unterscheidet sie von einem Verweis.
+#let _solve(color, plain, body) = [#context {
+    if conf().highlighter { marker-text(highlighter-ink(color), body) } else { plain(body) }
+  }<zsf-mark>]
+
+/// Stolperfalle, direkt an der Stelle, an der der Fehler passiert.
+#let danger(body) = _solve(highlighter-warn, body => marker-text(
+  tone-of(danger-color).emphasis,
+  text(fill: danger-color, weight: "bold", body),
+), body)
+
+/// Zielformel: die Zeile, in die man einsetzt. Streng auswählen. Ausserhalb des
+/// Leuchtstift-Modus ohne Wirkung.
+#let target(body) = _solve(highlighter-target, body => body, body)
+
+/// Erkennungsmerkmal in Plot oder Formel. Höchstens eine Marke pro Tabelle.
+/// Ausserhalb des Leuchtstift-Modus ohne Wirkung.
+#let cue(body) = _solve(highlighter-cue, body => body, body)
 
 /// Leitet eine Folgerung ein.
 #let concl(body) = [#sym.arrow.double.r #body]
 
 /// Die prüfungskritischste Aussage einer Box. Sparsam — sonst flacht das Signal ab.
-#let hl(body) = underline(offset: 0.15em, stroke: 0.06em, strong(body))
+#let hl(body) = _solve(highlighter-core, body => underline(offset: 0.15em, stroke: 0.06em, strong(body)), body)
 
 /// Beschriftung innerhalb einer Zeichnung — die kalibrierte Grösse, damit im
 /// Kapitel kein lokales `#text(size: …)` entsteht. Für eine ganze cetz-Zeichnung
@@ -107,7 +124,7 @@
 /// Querverweis »(→ 6.6)« in der Farbe des Zielkapitels.
 #let xref(target) = context {
   let d = _target(target)
-  link(target, ink(d.accent, [(#sym.arrow.r #d.body)]))
+  link(target, box(_place-ink(d.accent, [(#sym.arrow.r #d.body)])))
 }
 
 /// Kompakte, klickbare Zielnummer ohne Pfeil — für lokale Inhaltsübersichten.
@@ -118,13 +135,13 @@
 /// `xref` bleibt als feststehender Begriff einteilig.
 #let sec-ref(target) = context {
   let d = _target(target)
-  link(target, ink(d.accent, d.body))
+  link(target, _place-ink(d.accent, d.body))
 }
 
 /// Verweis auf die Skript-Seite.
 #let script-ref(page) = context text(
   size: conf().font-size.note,
-  fill: ink-faint,
+  fill: conf().ink-faint,
 )[(S.#page)]
 
 // ── Formel-Marker ────────────────────────────────────────────
@@ -133,10 +150,21 @@
 //
 // Namen in Grossbuchstaben statt `mark-a`, weil im Mathe-Modus ein Bindestrich
 // ein Minuszeichen ist: `$mark-a(x)$` läse sich als `mark - a(x)`.
-#let markA(body) = ink(math-marks.a, body) // Quelle / gegeben / erster Strang
-#let markB(body) = ink(math-marks.b, body) // Gegenstück / abgeleitet / zweiter Strang
-#let markC(body) = ink(math-marks.c, body) // Ziel / Endform / Resultat
-#let markD(body) = ink(math-marks.d, body) // dritter paralleler Strang (sparsam)
+//
+// Im Leuchtstift-Modus liegt die Farbe hinter dem Term. Der Term wird dafür
+// als eigene Inline-Formel gesetzt, damit Abstände und Schrift der Formel
+// erhalten bleiben. Sie steht im Textstil: Ein Bruch oder eine Summe mit
+// Grenzen braucht `display(…)`, ein Term im Exponenten `script(…)`.
+#let _mark(key, body) = context {
+  if conf().highlighter { marker-box(highlighter-marks.at(key), $#body$) } else { ink(math-marks.at(key), body) }
+}
+#let markA(body) = _mark("a", body) // Quelle / gegeben / erster Strang
+#let markB(body) = _mark("b", body) // Gegenstück / abgeleitet / zweiter Strang
+#let markC(body) = _mark("c", body) // Ziel / Endform / Resultat
+#let markD(body) = _mark("d", body) // dritter paralleler Strang (sparsam)
+#let markE(body) = _mark("e", body) // weitere Stränge, nur bei Bedarf
+#let markF(body) = _mark("f", body)
+#let markG(body) = _mark("g", body)
 
 /// Grössenfarbe: eine Farbe gehört im ganzen Dokument EINER Grösse.
 /// Vergabe in `zsf(quantities: ("Kraft": 0, "Moment": 4))`.
@@ -151,6 +179,9 @@
   // `quantity-colors: false` nimmt für den S/W-Druck die Farbe zurück, ohne
   // die Vergabe anzutasten — der Satz bleibt sonst Zeichen für Zeichen gleich.
   if not c.quantity-colors { return body }
+  // Im Leuchtstift-Modus gibt es für Grössen keine eigene Farbe: Die dunklen
+  // Grössenfarben liessen sich nicht als Leuchtstift nachmalen.
+  if c.highlighter { return body }
   // Kein `calc.rem` mehr: Es liess einen Slot ausserhalb der Liste lautlos auf
   // einen fremden rutschen. Bereich und Eindeutigkeit prüft `zsf()` einmal am
   // Dokumentkopf, wo die Vergabe steht.

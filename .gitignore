@@ -8,3 +8,6 @@ tests/out-unit.pdf
 
 # System
 .DS_Store
+
+# Python
+__pycache__/

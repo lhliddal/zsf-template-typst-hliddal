@@ -13,6 +13,8 @@
 #import "../src/config.typ": defaults, derive
 #import "../src/readability.typ": unit-pattern
 
+#assert(defaults.check-overflow)
+
 // ── Sortierung nach DIN 5007-1 ───────────────────────────────
 #assert.eq(sort-key("Übung"), "ubung")
 #assert.eq(sort-key("Öffnung"), "offnung")

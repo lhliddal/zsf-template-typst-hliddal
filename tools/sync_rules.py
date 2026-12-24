@@ -1,112 +1,48 @@
 #!/usr/bin/env python3
-"""rules/*.md -> AGENTS.md.
-
-Ein Compiler, kein Framework: Die Regeln werden in fester Reihenfolge
-zusammengesetzt, mit Index und Hash-Stempel. `--check` meldet Drift.
-
-Der Vorgänger erzeugte vier Adapter (AGENTS, CLAUDE, .cursor, .agents). Hier
-gibt es eine Datei und einen Symlink — jedes Werkzeug, das dieses Repo liest,
-liest eines von beiden.
-"""
-
-from __future__ import annotations
-
-import hashlib
+"""Den kompakten Einstieg erzeugen und die Metadaten der Fachregeln prüfen."""
+from pathlib import Path
 import re
 import sys
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-RULES = ROOT / "rules"
+ROOT = Path(__file__).resolve().parents[1]
+ENTRY = ROOT / "rules/00_codex_entry.md"
 OUT = ROOT / "AGENTS.md"
-BUDGET = 40_000  # Zeichen; alles hier landet in jeder Sitzung im Kontext
-
-FRONT = re.compile(r"\A---\n(.*?)\n---\n", re.S)
+LINK = ROOT / "CLAUDE.md"
 
 
-def parse(path: Path) -> tuple[dict[str, str], str]:
-    text = path.read_text(encoding="utf-8")
-    m = FRONT.match(text)
-    if not m:
-        sys.exit(f"{path.name}: Frontmatter fehlt (name, scope, purpose)")
-    meta = {}
-    for line in m.group(1).splitlines():
-        if ":" in line:
-            k, v = line.split(":", 1)
-            meta[k.strip()] = v.strip()
-    for key in ("name", "scope", "purpose"):
-        if key not in meta:
-            sys.exit(f"{path.name}: »{key}« fehlt im Frontmatter")
-    return meta, text[m.end() :].strip()
+def build():
+    entry = None
+    for path in sorted(ENTRY.parent.glob("*.md")):
+        front = re.match(r"\A---\n(.*?)\n---\n", path.read_text(encoding="utf-8"), re.S)
+        if not front:
+            sys.exit(f"{path.name}: Frontmatter fehlt")
+        for field in ("name", "scope", "purpose"):
+            if not re.search(rf"^{field}:[ \t]*\S", front[1], re.M):
+                sys.exit(f"{path.name}: »{field}« fehlt im Frontmatter")
+        if path == ENTRY:
+            entry = front.string[front.end():].strip()
+    if not entry:
+        sys.exit(f"{ENTRY.name} fehlt oder ist leer")
+    return f"> ERZEUGT aus rules/{ENTRY.name}; make sync-rules / make check-rules.\n\n{entry}\n"
 
 
-def build() -> str:
-    files = sorted(RULES.glob("*.md"))
-    if not files:
-        sys.exit("rules/ ist leer")
-    parsed = [(p, *parse(p)) for p in files]
-    entry = next((body for path, _, body in parsed if path.name == "00_codex_entry.md"), None)
-    if entry is not None:
-        return "> ERZEUGT aus rules/00_codex_entry.md; make sync-rules / make check-rules.\n\n" + entry + "\n"
-
-    body_hash = hashlib.sha256(
-        "".join(b for _, _, b in parsed).encode("utf-8")
-    ).hexdigest()[:16]
-
-    out = [
-        "# ZSF Template (Typst) — AGENTS.md",
-        "",
-        f"> ERZEUGT — rules-hash:{body_hash}",
-        ">",
-        "> Quelle: `rules/*.md`. Nicht direkt bearbeiten.",
-        "> Ändern: `rules/*.md` editieren → `make sync-rules`. Drift: `make check-rules`.",
-        "",
-        "Kompiliertes Regelwerk für KI-Agenten. Diese Datei ist eigenständig —",
-        "sie enthält alle Projekt-Regeln.",
-        "",
-        "## Befehle",
-        "",
-        "```bash",
-        "make build      # Katalog bauen (im Fork: die ZSF)",
-        "make watch      # live nachbauen",
-        "make check      # der ganze Harness",
-        "make fork NAME=zsf-fach-fs2026",
-        "```",
-        "",
-        "## Regel-Index",
-        "",
-    ]
-    for path, meta, _ in parsed:
-        out.append(f"- `{path.name}` — {meta['scope']} — {meta['purpose']}")
-    out += ["", "## Regeln", ""]
-    for path, _, body in parsed:
-        out += [f"### `{path.name}`", "", body, ""]
-    return "\n".join(out).rstrip() + "\n"
-
-
-def main() -> int:
+def main():
     text = build()
-    size = len(text)
-    pct = round(100 * size / BUDGET)
-
     if "--check" in sys.argv:
-        current = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
-        if current != text:
-            print("check-rules: AGENTS.md weicht von rules/ ab — `make sync-rules`")
-            return 1
-        print(f"check-rules: synchron ({size // 1000} KB, {pct} % des Budgets)")
-        return 0
+        if not OUT.is_file() or OUT.read_text(encoding="utf-8") != text:
+            sys.exit("AGENTS.md weicht vom Einstieg ab. Bitte make sync-rules ausführen.")
+        if not LINK.is_symlink() or LINK.resolve() != OUT:
+            sys.exit("CLAUDE.md muss auf AGENTS.md verweisen.")
+        print("check-rules: Einstieg und Symlink synchron")
+        return
 
+    if LINK.is_symlink() and LINK.resolve() != OUT or LINK.exists() and not LINK.is_symlink():
+        sys.exit("CLAUDE.md hat ein anderes Ziel oder ist eine eigene Datei. Sie bleibt erhalten.")
     OUT.write_text(text, encoding="utf-8")
-    link = ROOT / "CLAUDE.md"
-    if not link.is_symlink():
-        link.unlink(missing_ok=True)
-        link.symlink_to("AGENTS.md")
-    print(f"sync-rules: AGENTS.md ({size // 1000} KB, {pct} % des Budgets)")
-    if pct > 75:
-        print("  Budget zu über 75 % belegt — kürzen (rules/60_workflow → Regeln ändern)")
-    return 0
+    if not LINK.is_symlink():
+        LINK.symlink_to(OUT.name)
+    print(f"sync-rules: AGENTS.md ({len(text)} Zeichen)")
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()

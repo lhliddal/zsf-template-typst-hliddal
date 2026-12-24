@@ -15,7 +15,7 @@
 // die Gliederung flacher, nicht tiefer.
 
 #import "config.typ": conf
-#import "palette.typ": tone-of, ink-faint, ink-on-accent-soft, body-fill
+#import "palette.typ": tone-of, highlighter-tone, highlighter-ink, ink-on-accent-soft, body-fill
 
 // ── Kapitelfarbe ─────────────────────────────────────────────
 // Slot 0 gehört dem Front-Matter; nummerierte Kapitel rotieren über den Rest.
@@ -41,7 +41,10 @@
 }
 
 /// Der Ton des laufenden Kapitels. Nur innerhalb von `context`.
-#let chapter-tone() = tone-of(current-accent())
+#let chapter-tone() = {
+  let accent = current-accent()
+  if conf().highlighter { highlighter-tone(accent) } else { tone-of(accent) }
+}
 
 // ── Der aktive Ton ───────────────────────────────────────────
 // Ein Baustein, der in einer Box steht, muss deren Ton kennen: Der Trenner in
@@ -107,13 +110,13 @@
 // `include` liegen in verschachtelten Sequenzen; deren Reihenfolge bleibt
 // erhalten. Eine Box mit Titelbalken kann eine Folge abschliessen;
 // ihr Rumpf, anderer Inhalt und explizite Umbrüche beenden die Folge.
-#let prepare-headings(body) = {
+#let prepare-headings(body, formula-weight) = {
   let items = _flow-items(body)
   let visible = ()
   let box-title = false
   for (i, it) in items.enumerate() {
     if it.func() == metadata and it.has("label") and it.label == <zsf-box-title> {
-      box-title = it.value
+      box-title = if it.value == auto { formula-weight == "loud" } else { it.value }
     } else if not _flow-space(it) {
       visible.push((index: i, heading: it.func() == heading, box: box-title))
       box-title = false
@@ -181,51 +184,77 @@
   body
 }
 
-#let _bar(fill: none, size: 1em, color: black, radius: 0pt, pad: 0pt, body) = block(
+#let _bar(fill: none, size: 1em, color: black, radius: 0pt, pad: 0pt, body) = context block(
   sticky: true,
   width: 100%,
   fill: fill,
   radius: radius,
   inset: pad,
-  full-edges(text(size: size, weight: "bold", fill: color, body)),
+  full-edges(text(size: size, weight: conf().strong-weight, fill: color, body)),
 )
+
+// Leuchtstift-Modus: Der Balken ist keine Fläche, sondern eine Farblinie über
+// die ganze Spaltenbreite. Sie liegt hinter der Schrift, färbt das untere Drittel
+// der Buchstaben mit und läuft von dort nach unten. `strokes` zählt
+// Stiftstriche: Ein Abschnitt hat zwei; ein Kapitel und der Dokumentkopf haben
+// drei und bekommen dafür unten zusätzlichen Raum. `cover` zieht die Farbe
+// stattdessen über die ganze Schrift; Lage und Höhe des Titels bleiben gleich.
+#let _line-bar(color, strokes: 2, cover: false, size: 1em, pad: (x: 0pt, y: 0pt), body) = context {
+  let c = conf()
+  let label = text.with(size: size, weight: c.strong-weight, fill: black)
+  let depth = measure(label(top-edge: "baseline", bottom-edge: "descender")[H]).height
+  let rise = measure(label(top-edge: "cap-height", bottom-edge: "baseline")[H]).height / 3
+  let below = if cover { 0.6 * c.tip } else { strokes * c.tip - rise }
+  let above = if cover { 3 * rise + 0.4 * c.tip } else { rise }
+  block(
+    sticky: true,
+    width: 100%,
+    inset: (x: pad.x, top: pad.y, bottom: pad.y + (strokes - 2) * c.tip),
+    {
+      place(bottom + left, dx: -pad.x, dy: below - depth, rect(
+        width: 100% + 2 * pad.x,
+        height: above + below,
+        fill: highlighter-ink(color),
+      ))
+      full-edges(label(body))
+    },
+  )
+}
+
+// Leuchtstift-Modus: Ohne Fett und ohne grössere Schrift trägt beim Kapitel und
+// beim Dokumentkopf die gesperrte Versalschrift den Rang.
+#let _caps(c, body) = if c.highlighter { text(tracking: 0.14em, upper(body)) } else { body }
 
 // Die Nummer trägt einen Punkt und etwas Luft: »1.« und »1.1.«, nicht »1«.
 #let _num(it) = if it.numbering != none {
   counter(heading).display(it.numbering) + h(0.5em)
 }
 
-#let chapter-bar(it) = context {
+#let chapter-bar(it, cover: false) = context {
   let c = conf()
   let accent = if it.numbering == none { c.palette.first() } else { current-accent() }
+  let label = _caps(c)[#_num(it)#it.body]
+  let look = (size: c.font-size.chapter, pad: (x: c.bar.pad-x, y: c.bar.pad-y))
   block(
     .._bar-spacing(it, c.bar.above-chapter, c.bar.below),
-    _bar(
-      fill: accent,
-      color: white,
-      radius: c.radius,
-      size: c.font-size.chapter,
-      pad: (x: c.bar.pad-x, y: c.bar.pad-y),
+    if c.highlighter { _line-bar(accent, strokes: 3, cover: cover, ..look, label) } else {
       // Die Fläche setzt eine eigene Textfarbe und besitzt damit die Tinte
       // (siehe palette.typ → Ink-Vertrag). Ein Verweis im Titel bleibt lesbar.
-      [#_num(it)#it.body],
-    ),
+      _bar(fill: accent, color: white, radius: c.radius, ..look, label)
+    },
   )
 }
 
 #let section-bar(it) = context {
   let c = conf()
   let t = chapter-tone()
+  let label = [#_num(it)#it.body]
+  let look = (size: c.font-size.section, pad: (x: c.bar.pad-x, y: c.bar.pad-y))
   block(
     .._bar-spacing(it, c.bar.above-section, c.bar.below),
-    _bar(
-      fill: t.bar,
-      color: t.bar-text,
-      radius: c.radius,
-      size: c.font-size.section,
-      pad: (x: c.bar.pad-x, y: c.bar.pad-y),
-      [#_num(it)#it.body],
-    ),
+    if c.highlighter { _line-bar(t.bar, ..look, label) } else {
+      _bar(fill: t.bar, color: t.bar-text, radius: c.radius, ..look, label)
+    },
   )
 }
 
@@ -240,7 +269,9 @@
       radius: c.radius,
       size: c.font-size.subsection,
       pad: (x: c.bar.pad-x, y: c.bar.pad-y * 0.8),
-      [#_num(it)#it.body],
+      if c.highlighter {
+        underline(stroke: c.rule, offset: 0.18em)[#_num(it)#it.body]
+      } else [#_num(it)#it.body],
     ),
   )
 }
@@ -254,11 +285,13 @@
 /// `anchor` nimmt das Verweisziel entgegen: `#front("Zeichen", anchor: <ze>)`.
 /// Ein Label DANEBEN zu setzen genügt nicht — es hinge an der Marke vor der
 /// Überschrift, und `xref` läse dort die Nummer des vorigen Kapitels ab.
-#let front(title, short: auto, anchor: none) = {
+/// `cover: true` überstreicht den Titel im Leuchtstift-Modus ganz.
+#let front(title, short: auto, anchor: none, cover: false) = {
   // Die Marke steht VOR der Überschrift, damit ein Verweis, der auf die
   // Überschrift selbst zeigt, sie noch findet.
   [#metadata(if short == auto { title } else { short })#label("zsf-front-label")]
   let h = heading(numbering: none, level: 1, title)
+  show heading: it => if cover { chapter-bar(it, cover: true) } else { it }
   if anchor == none { h } else { [#h#anchor] }
 }
 
@@ -296,25 +329,35 @@
     below: if followed-by-heading { c.bar.consecutive } else { c.space.m },
     sticky: true,
     width: 100%,
-    fill: c.palette.first(),
+    fill: if c.highlighter { none } else { c.palette.first() },
     radius: c.radius,
     inset: (x: c.bar.pad-x, y: c.pad.y),
     {
       set align(center)
       set par(justify: false)
+      // Leuchtstift-Modus: dieselben drei Striche wie beim Kapitel, zuerst
+      // gesetzt, damit sie hinter der Schrift liegen.
+      if c.highlighter {
+        place(bottom + left, dy: c.tip, rect(
+          width: 100%,
+          height: 3 * c.tip,
+          fill: highlighter-ink(c.palette.first()),
+        ))
+      }
       block(above: 0pt, below: 0pt, full-edges(text(
         size: c.font-size.doc-title,
-        weight: "bold",
-        fill: white,
-        title,
+        weight: c.strong-weight,
+        fill: if c.highlighter { black } else { white },
+        _caps(c, title),
       )))
       if author != "" {
         block(above: c.space.xs, below: 0pt, text(
           size: c.font-size.header-note,
           style: "italic",
-          fill: ink-on-accent-soft,
+          fill: if c.highlighter { black } else { ink-on-accent-soft },
         )[von #author])
       }
+      if c.highlighter { block(above: c.space.xs, below: 0pt, height: 0pt) }
     },
   )
 }
@@ -329,7 +372,7 @@
     columns: (1fr, auto, 1fr),
     align: (bottom + left, bottom + center, bottom + right),
     [],
-    text(size: c.font-size.footer, fill: ink-faint)[#release],
-    move(dx: dx)[#text(size: c.font-size.footer-page, weight: "bold", fill: body-fill)[#counter(page).display()]],
+    text(size: c.font-size.footer, fill: c.ink-faint)[#release],
+    move(dx: dx)[#text(size: c.font-size.footer-page, weight: c.strong-weight, fill: body-fill)[#counter(page).display()]],
   )
 }

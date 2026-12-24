@@ -1,83 +1,94 @@
 #import "@local/zsf:0.1.0": *
-#import "tools.typ": muster, kurz, zweck, eintrag
+#import "tools.typ": nr, kurz, zweck, sprung
 
 #newcol()
 = Regler <kat:regler>
 
-Jeder Regler auf derselben Box, mit demselben Mustertext. Wo zwei Einträge
-gleich aussehen, ist einer überflüssig.
-
 == tone <kat:tone>
 
-#panel[D-01 · tone: auto][#kurz]
-#zweck("D-01", none)[Vorbelegung: die Farbe des laufenden Kapitels.]
+#panel[#nr("D-01") · tone: auto][#kurz]
+#zweck[Die Box übernimmt die Kapitelfarbe.]
 
-#panel(tone: "neutral")[D-02 · tone: neutral][#kurz]
-#zweck("D-02", none)[Der Hinweis, der bewusst nicht zum Kapitelthema gehört.]
+#panel(tone: "neutral")[#nr("D-02") · tone: neutral][#kurz]
+#zweck[Für Hinweise, die über das Kapitel hinaus gelten.]
 
-#panel(tone: "warn")[D-03 · tone: warn][#kurz]
-#zweck("D-03", none)[Der Warn-Ton ohne die `warn`-Vorbelegung.]
+#panel(tone: "warn")[#nr("D-03") · tone: warn][#kurz]
+#zweck[Die Warnfarbe steht auch anderen Bausteinen zur Verfügung.]
 
-#panel(tone: rgb("#4C248F"))[D-04 · tone: \<Farbe\>][#kurz]
-#zweck("D-04", none)[Ein eigener Ton ist eine Farbe — keine Deklaration mit Rollen.]
+#panel(tone: palette.at(14))[#nr("D-04") · tone: \<Farbe\>][#kurz]
+#zweck[Aus einer Akzentfarbe entstehen alle Farbabstufungen.]
 
-== surface, frame, pad <kat:flaechen>
+== surface, frame <kat:flaechen>
 
-#panel(surface: "plain")[D-05 · surface: plain][#kurz]
-#zweck("D-05", none)[Ungetönt — die Basis für Zebra und Gitterlinien.]
+#panel(surface: "plain")[#nr("D-05") · surface: plain][#kurz]
+#zweck[Weisser Grund für Abbildungen und Tabellen.]
 
-#panel(surface: "quiet")[D-06 · surface: quiet][#kurz]
-#zweck("D-06", none)[Die ruhige Fläche, unabhängig vom Gewicht.]
+#panel(surface: "quiet")[#nr("D-06") · surface: quiet][#kurz]
+#zweck[Dezenter Hintergrund bei beliebigem Titelgewicht.]
 
-#panel(surface: "emphasis")[D-07 · surface: emphasis][#kurz]
-#zweck("D-07", none)[Betont geflächt, wie die Formelbox.]
+#panel(surface: "emphasis")[#nr("D-07") · surface: emphasis][#kurz]
+#zweck[Betonter Hintergrund wie bei Formeln.]
 
-#panel(frame: "soft")[D-08 · frame: soft][#kurz]
-#zweck("D-08", none)[Vorbelegung: die leichte Kontur.]
+#panel(frame: "soft")[#nr("D-08") · frame: soft][#kurz]
+#zweck[Die leichte Kontur ist die Vorbelegung.]
 
-#panel(frame: "strong")[D-09 · frame: strong][#kurz]
-#zweck("D-09", none)[Kräftiger, für Zielketten.]
+#panel(frame: "strong")[#nr("D-09") · frame: strong][#kurz]
+#zweck[Eine deutlichere Kontur fasst eine Herleitung zusammen.]
 
-#panel(frame: "hard")[D-10 · frame: hard][#kurz]
-#zweck("D-10", none)[Harte Kante — schliesst ein Tabellengitter ab.]
+#panel(frame: "hard")[#nr("D-10") · frame: hard][#kurz]
+#zweck[Die harte Kante schliesst ein Tabellengitter ab.]
 
-#panel(frame: "none")[D-11 · frame: none][#kurz]
-#zweck("D-11", none)[Ohne Umrandung.]
+#panel(frame: "none")[#nr("D-11") · frame: none][#kurz]
+#zweck[Ohne Umrandung.]
 
-#panel(pad: "normal")[D-12 · pad: normal][#kurz]
-#zweck("D-12", none)[Vorbelegung.]
+#newcol()
+== Innenabstand <kat:pad>
 
-#panel(pad: "tight")[D-13 · pad: tight][#kurz]
-#zweck("D-13", none)[Knappste Höhe und Breite.]
+#panel(pad: "normal")[#nr("D-12") · pad: normal][#kurz]
+#zweck[Üblicher Innenabstand bei Text.]
 
-#panel(pad: "bar")[D-14 · pad: bar][#kurz]
-#zweck("D-14", none)[Hält links die Akzentkante frei.]
+#panel(pad: "tight")[#nr("D-13") · pad: tight][#kurz]
+#zweck[Engerer Innenabstand auf allen Seiten.]
 
-#panel(pad: "none", frame: "hard")[D-15 · pad: none][
+#panel(pad: "bar")[#nr("D-14") · pad: bar][#kurz]
+#zweck[Seitlicher Abstand für die Akzentkante.]
+
+#panel(pad: "none", frame: "hard")[#nr("D-15") · pad: none][
   #tabular(cols: (1, 1), [Grösse], [Einheit], [Kraft], [N])
 ]
-#zweck("D-15", none)[Der Inhalt polstert selbst — sonst endete das Zebra vor dem Rahmen.]
+#zweck[Randbündige Tabelle. Für Text in der Box siehe #sprung("E-10").]
 
 == align, font, tag, breakable <kat:rest>
 
-#panel(align: center)[D-16 · align: center][#kurz]
-#zweck("D-16", none)[Zentrierter Inhalt.]
+#panel(align: center)[#nr("D-16") · align: center][#kurz]
+#zweck[Zentrierter Inhalt.]
 
-#panel(align: right)[D-20 · align: right][#kurz]
-#zweck("D-20", none)[Rechtsbündig — an der Tabelle auch je Spalte: `align: (left, right)`.]
+#panel(align: right)[#nr("D-20") · align: right][#kurz]
+#zweck[Rechtsbündiger Inhalt. Spalten lassen sich einzeln ausrichten #sprung("E-11").]
 
-#panel(font: "dense")[D-17 · font: dense][#muster]
-#zweck("D-17", none)[Eine Stufe kleiner, für lange Register.]
+#panel(font: "dense")[#nr("D-17") · font: dense][#kurz]
+#zweck[Eine Stufe kleiner für knappe Tabelleneinträge.]
 
-#panel(tag: [Meta])[D-18 · tag][#kurz]
-#zweck("D-18", none)[Rechtsbündiges Meta-Tag im Titel.]
+#panel(tag: [Meta])[#nr("D-18") · tag][#kurz]
+#zweck[Kurze Zusatzangabe rechts im Titel.]
 
-#panel(breakable: true)[D-19 · breakable: true][#kurz]
-#zweck("D-19", none)[Darf über eine Spaltengrenze brechen; sonst sind Boxen atomar.]
+#panel(breakable: true)[#nr("D-19") · breakable: true][#kurz]
+#zweck[Eine lange Box darf über die Spaltengrenze fliessen.]
 
-== gap <kat:gap>
+== Abstände und Dichte <kat:gap>
 
-#panel[D-21 · vor dem Abstand][#kurz]
+#panel[#nr("D-21", "gap") · vor dem Abstand][#kurz]
 #gap("section")
-#panel[D-21 · gap("section")][#kurz]
-#zweck("D-21", none)[Semantischer Thementrenner zwischen Blöcken ohne neuen Balken.]
+#panel[`gap("section")`][#kurz]
+#zweck[Themenwechsel zwischen Blöcken. Innerhalb der Box genügt #sprung("C-13").]
+
+#density-scope(0.85, breakable: true)[
+  #panel[#nr("D-22", "density-scope") · density-scope(0.85)][#kurz]
+  #panel[Zweiter Block im selben Bereich][#kurz]
+]
+#zweck[Abstände eines ganzen Bereichs skalieren. Für einen langen Anhang lässt `breakable: true` die Boxen durchlaufen.]
+
+#panel(weight: "quiet")[#nr("D-23") · formula-style][
+  `formula-style: (weight: "quiet",)` in `zsf(...)` gibt `formula` dezente Titel. Auch `align` und `pad` sind wählbar.
+]
+#zweck[Einzelne Aufrufe haben Vorrang. Vorbelegungen #sprung("H-04").]

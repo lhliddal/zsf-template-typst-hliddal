@@ -44,14 +44,14 @@ Namen; ein wirkungsloser Regler ist damit ausgeschlossen.
   [`palette`], [18 Slots], [die Kapitelfarben],
   [`quantities`], [–], [Grössenfarben des Fachs],
   [`quantity-colors`], [true], [`false` für den S/W-Druck, ohne die Vergabe anzutasten],
+  [`check-overflow`], [true], [Meldet zu breite abgesetzte Formeln],
   [`index-pages`], [true], [Register zeigt zusätzlich die Druckseite],
 )
 
-#panel(tone: "neutral")[Warum es keine Register-Befehle mehr gibt][
-  Im Vorgänger stand neben jeder Stellschraube die Warnung, das darunter
-  liegende Mass nicht direkt zu setzen — mit einem Verifier, der das prüfte.
-  Hier gibt es die Masse gar nicht erst als öffentliche Namen: Sie werden aus
-  den Reglern gerechnet und sind von aussen nicht erreichbar.
+#panel(tone: "neutral")[Ein Formelstil für das ganze Fach][
+  Mit `formula-style: (weight: "quiet",)` in `zsf(...)` erhalten Formeln
+  im ganzen Fach eine Akzentkante. Auch `align` und `pad` lassen sich
+  vorbelegen. Die einzelne Formel kann jeden dieser Werte überschreiben.
 ]
 
 == Dichte im Vergleich <sec:dichte>

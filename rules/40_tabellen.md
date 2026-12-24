@@ -1,78 +1,56 @@
 ---
 name: 40_tabellen
 scope: chapters
-purpose: Tabellen
+purpose: Spalten, Zeilen, Tabellenrahmen und gemischte Inhalte
 ---
 
-Jede Tabelle hat einen aussagekräftigen Titel: einen eigenen oder einen
-unmittelbar zugehörigen Titel der umgebenden Box. Eine Spaltenkopfzeile allein
-ersetzt diese inhaltliche Einordnung nicht. Keine doppelten Titel für dieselbe
-Tabelle setzen.
+## Aufbau
 
-Tabelle und Tabellenbox sind **ein** Baustein:
+Eine Tabelle braucht genau einen zugehörigen Titel. Das kann ihr eigener
+Titel in `tabular` oder der Titel der umgebenden Box sein. Spaltenköpfe
+allein ordnen die Tabelle nicht inhaltlich ein.
 
 ```typ
 #tabular(
-  title: [Vergleich],          // weggelassen → Tabelle ohne Box
-  cols: (0.8, 1.4, 1),         // Gewichte; feste Längen sind erlaubt
-  [Fall], [Bedingung], [Wert], // die ersten Zellen sind die Kopfzeile
+  title: [Vergleich], cols: (0.8, 1.4, 1),
+  [Fall], [Bedingung], [Wert],
   [A], [$x > 0$], [$+1$],
 )
 ```
 
-Die Kopfzeile **sind** die ersten Zellen. Sie »halb« zu setzen ist strukturell
-nicht möglich; im Vorgänger führte genau das zu weisser Schrift auf weissem
-Grund, ohne Fehlermeldung. Ein Zellverbund in der Kopfzeile wird in Spalten
-gezählt, nicht in Argumenten.
-
-Die Spaltengewichte sind Anteile und müssen zu nichts aufgehen; ein Gewicht
-von null oder weniger bricht ab, weil zwei Zellen sonst übereinander drucken.
-
-**Die Zellzahl muss aufgehen.** Fehlt eine Zelle, verrutscht ab dort jede Zeile
-um eins — im Satz sieht das aus wie Absicht. Deshalb bricht der Build, wenn die
-Zellen kein volles Vielfaches der Spaltenzahl füllen oder die Kopfzeile nicht
-über alle Spalten reicht. Verbünde zählen mit ihrer `colspan`; bei `rowspan`
-oder ausdrücklich platzierten Zellen wird nicht gerechnet statt falsch gemeldet.
+`cols` enthält relative Gewichte oder feste Längen. Die ersten Zellen bilden
+die Kopfzeile. Bei `table.cell(colspan: 3, align: center)[…]` zählt die
+überspannte Breite. Bei `rowspan` oder expliziter Platzierung die Zuordnung
+der Zellen selbst prüfen. Ein Bild in einer Zelle übernimmt `image-height`.
 
 ## Regler
 
-| Regler | Werte (Vorbelegung zuerst) | Wirkung |
+| Regler | Werte, Standard zuerst | Wirkung |
 |---|---|---|
 | `header` | `true`, `false` | farbige Kopfzeile |
-| `zebra` | `true`, `false` | Zebra-Streifen |
-| `grid` | `"both"`, `"horizontal"`, `"none"` | Linien **zwischen** Zeilen und Spalten |
-| `rows` | `"normal"`, `"roomy"`, `"tight"` | Vertikaler Zellabstand |
-| `colsep` | `"normal"`, `"tight"` | Zellpolsterung |
+| `zebra` | `true`, `false` | abwechselnde Zeilenfarbe |
+| `grid` | `"both"`, `"horizontal"`, `"none"` | innere Linien |
+| `rows` | `"normal"`, `"roomy"`, `"tight"` | vertikaler Zellabstand |
+| `colsep` | `"normal"`, `"tight"` | horizontaler Zellabstand |
 | `font` | `"normal"`, `"dense"` | Schriftgrösse |
-| `align` | `left`, `center`, `right` | eine für alle — oder `(left, right)`, eine je Spalte |
+| `align` | `left`, `center`, `right` | gemeinsam oder je Spalte, etwa `(left, right)` |
+| `tone` | `auto` | Farbwelt nach den [Boxreglern](20_bausteine.md) |
+| `breakable` | `auto`, `false`, `true` | Umbruch über Spalten |
 
-Dazu gelten die Box-Regler (`tone`, `frame`, `breakable`, …), sobald `title`
-gesetzt ist.
+Mit eigenem Titel gelten zusätzlich `frame` und `weight` für die Box.
+`breakable: auto` folgt dort dem Bereich, standardmässig bleibt die Box
+zusammen. Ohne eigenen Titel darf die Tabelle fliessen. Mit `breakable: false`
+bleibt auch eine solche Tabelle zusammen.
 
-Brüche, Wurzeln und Indizes fliessen mit ihrer sichtbaren Höhe in die
-automatische Zeilenhöhe ein. Bei `rows: "tight"` zählt auch die sichtbare
-Unterkante von Text und Inline-Code. Beginne auch bei Formeltabellen mit
-`rows: "normal"`. Verwende `"roomy"` für bewusst grössere Abstände und
-`colsep: "tight"` für knappe Spaltenbreiten.
+Brüche, Wurzeln und Indizes zählen zur automatischen Zeilenhöhe. Mit
+`rows: "normal"` beginnen. `"roomy"` gibt vertikal mehr Platz, `colsep: "tight"`
+schafft Raum bei knapper Breite. Bei `rows: "tight"` zählt auch die sichtbare
+Unterkante von Text und Inline-Code.
 
-## Linien
+## Gemischte Inhalte und Linien
 
-Tabellen in gemischten Boxen reichen bis an den direkten Boxrand:
-`tablebox` verwenden, Text und Formeln davor/danach in `inset` setzen.
-Kein Innenabstand zwischen Tabelle und Boxrand.
-
-Jede Tabelle hat einen klaren Anfang und Abschluss. Eine Tabelle mit eigenem
-Titel erhält diese Abgrenzung durch ihren Titel-/Aussenrahmen. Ohne eigenen
-Titel setzt `tabular` automatisch eine dunkle obere und untere Abschlusslinie,
-auch wenn die umgebende Box noch weiteren Text enthält. Keine manuellen
-`table.hline` für diese Standardbegrenzung ergänzen.
-
-Das innere Gitter ist über `grid` wählbar. Die seitliche Aussenkante bleibt
-Aufgabe der Box (`frame`); nur sie folgt deren runden Ecken.
-
-## Zellverbund und Bilder
-
-`table.cell(colspan: 3, align: center)[…]` ist Typsts eigener Verbund — dafür
-gibt es keinen eigenen Namen. In einer Zelle steht das nackte
-`image("graphics/x.svg")`; die Tabelle setzt die Höhe, damit eine Bildspalte
-von selbst einheitlich hoch ist.
+Für Tabellen mit Text oder Formeln in derselben Box `tablebox` verwenden.
+Nur Text und Formeln in `inset` setzen. Das Tabellenraster reicht bis an den
+direkten Boxrand. Bei einer Tabelle mit eigenem Titel begrenzt die Box die
+Tabelle. Ohne eigenen Titel setzt `tabular` selbst obere und untere
+Abschlusslinien. Keine manuellen `table.hline` für diese Begrenzung ergänzen.

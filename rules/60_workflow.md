@@ -1,84 +1,79 @@
 ---
 name: 60_workflow
 scope: project
-purpose: Bauen, prüfen, forken, Dateien platzieren
+purpose: Bauen, prüfen, Regeln und lokale Ausgabe pflegen
 ---
 
-## Befehle
+## Bauen und prüfen
 
-```bash
-make build      # Referenz-Implementierung (im Fork: die ZSF)
-make watch      # live nachbauen, während geschrieben wird
-make catalog    # Baustein-Katalog — nach jeder Änderung an der API
-make check      # der ganze Harness — vor jedem Commit
-make fork NAME=zsf-fach-fs2026
-make sync-rules # rules/*.md → AGENTS.md
-make fmt        # Quelltext mit typstyle formatieren
-```
+Im jeweiligen Projekt nach einer abgeschlossenen Änderung `make build` ausführen.
+Im Fach gelten zusätzlich die Prüfungen aus dem lokalen Einstieg. Die Bibliothek
+und ihre Schriften kommen aus der dort festgelegten Quelle. Auf eine im System
+installierte Schrift darf ein Fach-Build nicht angewiesen sein.
 
-`make check` meldet einen gegenüber `src/` veralteten Katalog.
+| Befehl im Template | Ergebnis |
+|---|---|
+| `make build`, `make watch` | Referenz einmalig bzw. laufend setzen |
+| `make catalog` | Katalog nach Änderungen an API oder Katalog neu setzen |
+| `make check` | Vor Commit die vorhandenen Prüfungen ausführen, Hinweis auf veralteten Katalog beachten |
+| `make fork NAME=zsf-fach-fs2026` | Lokale Schreibvorlage mit installiertem Package anlegen |
+| `make fmt` | Quellen mit typstyle formatieren, falls installiert |
 
-**Erledigt ist eine Aufgabe erst nach erfolgreichem `make build`** — mit genau
-diesem Befehl. Innerhalb einer Aufgabe wird nach abgeschlossenen Einheiten
-gebaut, nicht nach jeder Zeile; ein Build dauert Bruchteile einer Sekunde, ein
-zerschossener Stand kostet mehr.
-
-`make check` ist eine Stufe, keine drei. Der Vorgänger brauchte die Staffelung,
-weil seine Tiefenprüfungen Minuten liefen; hier läuft alles in wenigen Sekunden.
+Die Beschreibung der einzelnen Prüfungen steht in der [README](../README.md#prüfen).
+Fachinhalt gehört nach `chapters/`, Bilder nach `graphics/`, Gestaltung nach `src/`,
+Vorführungen nach `showcase/`, Tests nach `tests/`. Neue Dateien am passenden Ort
+unterbringen und englische ASCII-Namen verwenden.
 
 ## Eine aktuelle Ausgabe
 
-Bei Überarbeitungen immer die kanonische PDF aus `make build` ersetzen und
-diese Datei verlinken. Keine zusätzlichen Rework-, datierten oder
-Vorher-/Nachher-PDFs und keine parallelen Quellkopien anlegen; die
-Quellhistorie liegt in Git. Nur auf ausdrücklichen Vergleichsauftrag
-temporäre Vergleichsdateien erstellen und nach dessen Abschluss entfernen.
-Vorher und Nachher als gesetzte Ausschnitte in Dokumentreihenfolge zeigen.
-Zu jeder Stelle kurz sagen, was sich geändert hat und warum.
-Das bestehende Release-System mit seinem stabilen Downloadpfad bleibt davon
-unberührt.
+Die kanonische PDF aus `make build` ersetzen und verlinken. Die Quellhistorie
+liegt in Git. Keine zusätzlichen datierten PDFs, Rework-Fassungen oder parallelen
+Quellkopien ablegen. Der stabile Downloadpfad des Release-Systems bleibt erhalten.
 
-## Was der Harness prüft — und was nicht
+Nur bei ausdrücklichem Vergleichsauftrag oder entsprechender Fachvorgabe
+temporäre Vergleiche anlegen und danach entfernen. Form und Werkzeug stehen
+im nächsten Abschnitt.
 
-| Prüfung | Frage |
-|---|---|
-| `test` | Stimmen die reinen Funktionen? (Sortierung, Farbrotation, Ton-Rollen, Massordnung) |
-| `errors` | Bricht jede falsche Eingabe verständlich ab statt still durchzulaufen? |
-| `lint` | Steht Gestaltung im Kapitel oder ein hartes Mass ausserhalb von `config.typ`? |
-| `knobs` | Hat **jede** Stellschraube eine messbare Wirkung? |
-| `coverage` | Wird jeder öffentliche Name vorgeführt **und** in `rules/` beschrieben? |
-| `identity` | Trägt das PDF Titel, Autor und die Kennungen? |
+## Vorher/Nachher präsentieren
 
-Nicht geprüft wird, was Typst selbst fängt: unbekannte Argumente, falsche
-Typen, fehlende Verweisziele, kollidierende Regler. Eine Prüfung dafür wäre
-eine zweite Wahrheit neben dem Compiler.
+Verlangt der Nutzer Änderungen oder Vorschläge als Vorher/Nachher, ist ein
+nummeriertes PDF gemeint. Eine Liste im Chat ersetzt es nicht.
 
-## Regeln ändern
+- **Eine Seite pro Nummer.** Das PDF beginnt direkt mit Nr. 1, ohne Titelseite
+  und ohne Übersicht. Mit der Nummer gibt der Nutzer Feedback, z. B. «7 weglassen».
+  Sie bleibt über alle Fassungen und im Chat dieselbe.
+- **Zuerst drei getrennte Texte, direkt darunter das Bildpaar:**
+  *a Situation* (wie es ist und was stört), *b Verbesserung und Grund* (was sich
+  ändert und warum), *c Kommentar* (ehrliche Einschätzung mit Aufwand, Nachteilen
+  und offenen Punkten).
+- **Echte Ausschnitte aus dem gesetzten PDF**, links Vorher, rechts Nachher, mit
+  Seite und Spalte. Der Wortlaut ist vollständig lesbar und nicht zusammengefasst.
+  Orange Balken markieren die geänderten Zeilen.
+- **Auch Vorschläge werden gesetzt gezeigt.** Dafür eine Probekopie des Fachs
+  ausserhalb des Repos bauen. Das Fach selbst bleibt bis zum Entscheid unverändert.
+- Ohne Rangfolge gilt die Dokumentreihenfolge. Bei Vorschlägen dürfen die
+  wichtigsten zuerst stehen, mit der Empfehlung als `tag`.
 
-Nie `AGENTS.md` oder seine Symlinks editieren — sie sind erzeugt. Stattdessen
-die passende `rules/*.md` ändern, dann `make sync-rules`. `make check` meldet
-Drift.
+`tools/compare/example.toml` als `build/compare-<thema>/pairs.toml` ins Fach
+kopieren, beide PDFs danebenlegen und Texte und Textanker eintragen. Dann im Template
+`python3 tools/compare/compare.py <Pfad zu pairs.toml>` ausführen. Vor der Übergabe
+jede Seite ansehen: Schnittkanten, Balken und Umbrüche im Nachher-Bild.
+Vorher prüfen, dass `build/` im Fach von Git ignoriert wird.
 
-**Was in `rules/` gehört:** Nur der kompakte Codex-Einstieg wird automatisch geladen; Fachregeln werden bei Bedarf gelesen. Der
-Massstab ist nicht »stimmt und ist interessant«, sondern: *Braucht eine KI das
-beim Arbeiten, ohne dass man sie hinschickt?* Historische Begründungen,
-Wiederholungen und Detailverbote gegen Dinge, die ohnehin niemand täte, gehören
-nicht hinein. Was ein Verifier mechanisch fängt, gehört in seine Fehlermeldung.
+## Regeln und lokale Ablage
 
-## Dateien platzieren
+Nur `rules/00_codex_entry.md` wird als `AGENTS.md` geladen. Die übrigen Regeln
+bleiben verbindlich und werden je nach Aufgabe gelesen. Nach Regeländerungen
+`make sync-rules` und `make check-rules` ausführen. Den generierten Einstieg und
+seinen Symlink nie direkt bearbeiten.
 
-Neue Dateien nie im Wurzelverzeichnis. Inhalt nach `chapters/`, Gestaltung nach
-`src/`, Vorführung nach `showcase/`, Prüfung nach `tests/`, Bilder nach
-`graphics/`.
+Persönliche Grenzen sind `business-fact`, Ergebnisprüfungen `verifier`.
+Temporäre Modell-Kompensationen brauchen eine Begründung und `reviewAfter`.
+Vorhandene Prüfungen erhalten. Bei reiner Pflege der Arbeitsumgebung keine
+zusätzlichen Prüffamilien oder fachlichen Änderungen auslösen.
 
-Dateinamen ohne Umlaute, in ASCII und deskriptivem Englisch — sie überstehen
-Shell, CI und fremde Systeme.
-
-## Commit-Attribution
-
-Commit-Autor ist ausschliesslich die menschliche Git-Identität. Niemals
-`Co-Authored-By`, Modellnamen oder Tool-Signaturen in Commit-Nachrichten.
-
-## Kompakter Codex-Einstieg (01.11.2026)
-
-`rules/00_codex_entry.md` ist die Quelle der kurzen AGENTS.md. Die übrigen Regeln bleiben verbindliche Fachquellen und werden auftragsbezogen gelesen; sie sind keine automatische Vollinjection mehr. Der persönliche Kern kommt aus dem globalen Codex-Profil. Vorhandene Sync-/Driftbefehle erhalten. Diese Migration verändert keine Inhalte, Gestaltung oder PDF-Builds; fachbezogene Gates gelten weiterhin im jeweiligen Auftrag.
+Im Sammelordner gilt `.workspace/OPERATING_RULES.md`. Nach Strukturänderungen
+von dort `node .workspace/finder-visibility.mjs hide` und anschliessend
+`node .workspace/finder-visibility.mjs check` ausführen. Ausgeblendete Dateien
+bleiben verbindlich. Für die Finder-Ansicht keine Dateien verschieben,
+umbenennen oder löschen. Speicher nie automatisch bereinigen.

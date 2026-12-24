@@ -13,8 +13,8 @@
 // ausdrückliche Angabe eine Set-Regel immer schlägt.
 
 #import "config.typ": conf
-#import "palette.typ": ink-muted
-#import "blocks.typ": panel, split
+#import "blocks.typ": picture, split
+#import "structure.typ": tone-stack
 
 /// Bindet die Bildhöhe an das Budget des Containers.
 #let image-budget(height, body) = {
@@ -28,7 +28,7 @@
   let c = conf()
   block(above: c.space.xs, below: 0pt, width: 100%, align(
     center,
-    text(size: c.font-size.note, fill: ink-muted, body),
+    text(size: c.font-size.note, fill: c.ink-muted, body),
   ))
 }
 
@@ -54,11 +54,13 @@
     })
     if cap != none { caption(cap) }
   }
-  panel(body, ..((surface: "plain", align: center) + args.named()))
+  // In einer umgebenden Box sind Rahmen und Polsterung bereits vorhanden.
+  let nested = if tone-stack.get().len() > 0 { (frame: "none", pad: "none") } else { (:) }
+  picture(body, ..(nested + args.named()))
 }
 
 /// Bild links, Text rechts. `frame: "none"` macht daraus die rahmenlose Fassung.
-#let fig-side(picture, body, ..args, ratio: 0.4, height: auto) = context {
+#let fig-side(image-body, body, ..args, ratio: 0.4, height: auto) = context {
   // Der Sink trägt die Box-Regler; ein drittes positionales Argument fiel
   // vorher stillschweigend heraus. `fig-side` nimmt genau zwei Teile — für
   // mehr ist `split` der Baustein.
@@ -69,13 +71,13 @@
     )
   }
   let c = conf()
-  panel(
+  picture(
     split(
-      image-budget(if height == auto { c.figure-height } else { height }, picture),
+      image-budget(if height == auto { c.figure-height } else { height }, image-body),
       body,
       ratio: ratio,
       align: horizon,
     ),
-    ..((surface: "plain") + args.named()),
+    ..((align: left) + args.named()),
   )
 }
