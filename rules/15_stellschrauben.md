@@ -67,6 +67,7 @@ prüfen. Das [Seitenbudget](00_meta.md) bleibt vom Auftrag abhängig.
 | `lang`, `region` | `"de"`, `"CH"` | Silbentrennung und Sprachregeln |
 | `justify` | `false` | Blocksatz statt Flattersatz |
 | `bind-units` | `true` | hält Zahl und Einheit in einer Zeile (`10 m/s`) |
+| `sense-breaks` | `true` | beginnt Sätze und Werte auf einer neuen Zeile, wenn der Text dadurch nicht höher wird |
 | `check-overflow` | `true` | prüft abgesetzte Formeln und `formula-line` auf Überbreite |
 
 ## Farbe und Bausteine

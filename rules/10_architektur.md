@@ -34,6 +34,7 @@ globale Konfiguration bleiben im Fach, Bibliotheksarbeit erfolgt im Template.
 | `palette.typ` | die 18 Kapitel-Slots, Ton-Ableitung, Kontrast, gedämpfte Tinte |
 | `knobs.typ` | Reglerwerte nachschlagen, unbekannte Regler abweisen |
 | `readability.typ` | Umbruchschutz für Zahlen und Einheiten |
+| `sense-breaks.typ` | Umbrüche an Satzgrenzen ohne zusätzliche Zeile |
 | `structure.typ` | Balken, Kapitelfarbe, `front`, `newcol`, Kopf und Fuss |
 | `blocks.typ` | die Box und ihre Vorbelegungen, Trenner, Listen, Ketten |
 | `tables.typ` | `tabular` |

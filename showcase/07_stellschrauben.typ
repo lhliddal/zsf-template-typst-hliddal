@@ -41,6 +41,7 @@ Namen; ein wirkungsloser Regler ist damit ausgeschlossen.
   [`math-font`], [NewCM Sans Math], [Formelschrift],
   [`justify`], [false], [Blocksatz statt Flattersatz],
   [`bind-units`], [true], [hält Zahl und Einheit in einer Zeile],
+  [`sense-breaks`], [true], [beginnt Sätze auf neuer Zeile, wenn es keine Zeile kostet],
   [`palette`], [18 Slots], [die Kapitelfarben],
   [`quantities`], [–], [Grössenfarben des Fachs],
   [`quantity-colors`], [true], [`false` für den S/W-Druck, ohne die Vergabe anzutasten],

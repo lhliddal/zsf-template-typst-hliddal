@@ -12,6 +12,7 @@
 #import "../src/index.typ": sort-key, symbol-prefix
 #import "../src/config.typ": defaults, derive
 #import "../src/readability.typ": unit-pattern
+#import "../src/sense-breaks.typ": boundary
 
 #assert(defaults.check-overflow)
 
@@ -292,5 +293,11 @@
 #assert(base.space.xs < base.space.s)
 #assert(base.space.s < base.space.m)
 #assert(base.space.m < base.space.l)
+
+// ── Sinngrenzen ─────────────────────────────────────────────
+#for s in ("fertig.", "warum?", "(siehe oben.)", ".") { assert.eq(boundary(s), "sentence", message: s) }
+#for s in ("z.B.", "(z.B.", "d.h.", "bzw.", "S.", "2.", "Wort") { assert.eq(boundary(s), none, message: s) }
+#assert.eq(boundary("Fazit:"), "colon")
+#assert.eq(boundary("erst,"), "comma")
 
 Alle Zusicherungen erfüllt.

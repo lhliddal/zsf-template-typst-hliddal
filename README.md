@@ -81,7 +81,7 @@ werden markiert und landen damit automatisch im Register.
 
 ## Was es gibt
 
-**Stellschrauben** — 33 benannte Argumente von `zsf(...)`. Die
+**Stellschrauben** — 34 benannte Argumente von `zsf(...)`. Die
 [Übersicht](rules/15_stellschrauben.md) beschreibt die Vorbelegungen.
 Bei `formula-style: (weight: "quiet",)` erhalten Formeln fachweit eine
 Akzentkante. `align` und `pad` lassen sich ebenso vorbelegen. Eine lokale
@@ -126,7 +126,7 @@ Fachgenerator und ZIP verwenden dieselbe Kopierfunktion in `tools/build_starter.
 
 ```
 lib.typ        die öffentliche API — das Einzige, was ein Kapitel importiert
-src/           das System: config, knobs, palette, readability, structure,
+src/           das System: config, knobs, palette, readability, sense-breaks, structure,
                blocks, tables, media, markup, maths, index
 template/      was ein Fork bekommt
 showcase/      die Referenz-Implementierung

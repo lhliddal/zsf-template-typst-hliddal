@@ -26,6 +26,7 @@
 #import "src/structure.typ" as _s
 #import "src/palette.typ" as _p
 #import "src/readability.typ" as _r
+#import "src/sense-breaks.typ" as _sb
 
 /// Richtet das Dokument ein. Als Show-Regel verwenden:
 /// `#show: zsf.with(title: "…", density: 0.9)`
@@ -76,6 +77,9 @@
 
   if type(c.highlighter) != bool {
     panic("Stellschraube »highlighter«: erwartet bool — nicht " + repr(c.highlighter))
+  }
+  if type(c.sense-breaks) != bool {
+    panic("Stellschraube »sense-breaks«: erwartet bool — nicht " + repr(c.sense-breaks))
   }
   if type(c.check-overflow) != bool {
     panic(
@@ -165,5 +169,6 @@
   // Der Dokumentkopf steht im Spaltenfluss: eine Spalte breit, kein Seitenkopf.
   let structured = _s.prepare-headings(body, c.formula-style.weight)
   _s.doc-header(c.title, c.author, followed-by-heading: structured.starts-with-heading)
-  if c.bind-units { _r.bind-units(structured.body) } else { structured.body }
+  let flow = if c.sense-breaks { _sb.sense-breaks(structured.body) } else { structured.body }
+  if c.bind-units { _r.bind-units(flow) } else { flow }
 }

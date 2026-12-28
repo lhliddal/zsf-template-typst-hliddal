@@ -47,6 +47,12 @@ und unsichtbare Metadaten unterbrechen die Folge nicht. Fliesstext, Boxen
 ohne Titelbalken und bewusste Umbrüche führen zu den normalen Abständen.
 Das Package übernimmt die Abstände zentral.
 
+`sense-breaks` beginnt einen neuen Satz auf einer neuen Zeile, sofern der Text
+dadurch nicht höher wird, schwächer auch nach Doppelpunkt und Komma. Das gilt in
+Absätzen, Notizen, Tabellenzellen und Listen. Verweispfeile bleiben beim Wort
+davor, Wörter werden nur getrennt, wenn es eine Zeile spart. Umbrüche von Hand
+mit `\` bleiben erhalten.
+
 Der Absatzumbruch ist auch bei Flattersatz optimiert. `bind-units` hält
 Zahlen und kurze Einheiten zusammen, etwa `10 m/s` und `20 °C`. Für einzelne
 Sinn-Einheiten bindet `~`, `\-` erlaubt eine Trennung mit Bindestrich und
