@@ -44,6 +44,7 @@
 #let title-ink = rgb("#0A0A1E") // Schrift auf einer hellen Titelfläche
 #let link-color = rgb("#215CAF")
 #let danger-color = rgb("#CC0000") // ETH-Rot
+#let key-color = rgb("#D99A00") // Gold: Schlüsselbox und Zielformel, in jedem Kapitel gleich
 
 // Gedämpfte Tinte — DREI Stufen, benannt nach ihrer Rolle. Vorher waren es
 // sieben Grauwerte, über fünf Dateien verstreut und alle direkt hingeschrieben:
@@ -292,6 +293,16 @@
 // er wird in `structure.typ` aufgelöst.
 #let neutral-tone = tone-of(rgb("#475569")) // Schiefer, für Meta-Hinweise
 #let warn-tone = tone-of(danger-color, emphatic: true)
+
+// Schlüsselton: Rahmen in vollem Gold, Titel und Fläche in warmem Sand. Die
+// Helligkeiten sind die der Kapiteltöne, nur bunter — sonst verschwände das Feld
+// um eine einzelne Formel auf der getönten Fläche ihrer Box. Weisse Schrift trägt
+// auf Gold nicht, darum ist der Tabellenkopf hier dunkel beschriftet.
+#let key-tone = tone-of(key-color) + (
+  title-back: shade(key-color, 88.5, 0.42),
+  emphasis: shade(key-color, 95.5, 0.25),
+  head-text: title-ink,
+)
 
 // Formel-Marker: positional innerhalb EINER Herleitung.
 #let math-marks = (

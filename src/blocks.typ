@@ -11,7 +11,7 @@
 
 #import "config.typ": conf
 #import "knobs.typ": pick, reject-unknown
-#import "palette.typ": tone-of, neutral-tone, warn-tone, highlighter-tone, highlighter-warn, highlighter-hub, highlighter-example, highlighter-key, highlighter-ink, marker-box
+#import "palette.typ": tone-of, neutral-tone, warn-tone, key-tone, highlighter-tone, highlighter-warn, highlighter-hub, highlighter-example, highlighter-key, highlighter-ink, marker-box
 #import "structure.typ": chapter-tone, active-tone, tone-stack, full-edges, title-box-above
 
 #let _align = align // vor der Verschattung durch den Parameter sichern
@@ -30,13 +30,16 @@
     if hl { highlighter-tone(white) } else { neutral-tone }
   } else if tone == "warn" {
     if hl { marked(highlighter-warn) } else { warn-tone }
+  } else if tone == "key" {
+    // Im Leuchtstift-Modus trägt der Farbstrich um die Box die Bedeutung (`_box`).
+    if hl { chapter-tone() } else { key-tone }
   } else if tone == "hub" {
     if hl { marked(highlighter-hub) } else { chapter-tone() }
   } else if tone == "example" {
     if hl { marked(highlighter-example) } else { chapter-tone() }
   } else if type(tone) == color { if hl { marked(tone) } else { tone-of(tone) } } else {
     panic(
-      "tone: erwartet auto, \"neutral\", \"warn\", \"hub\", \"example\" oder eine Farbe — nicht "
+      "tone: erwartet auto, \"neutral\", \"warn\", \"key\", \"hub\", \"example\" oder eine Farbe — nicht "
         + repr(tone),
     )
   }
@@ -130,13 +133,16 @@
   let ringed = key and c.highlighter
   // Prüft den Wert und liefert ihn zugleich aus.
   let quiet = _quiet(weight)
+  // Eine Schlüsselbox sieht in jedem Baustein gleich aus: Fläche und Rahmen
+  // folgen dem Ton, nicht der Vorbelegung von `steps` oder `formula`.
+  let golden = tone == "key" and not c.highlighter
   let body-size = pick("font", font, ("normal": c.font-size.body, "dense": c.font-size.dense))
   _check-align(align)
 
   // Fläche: der Baustein wählt die Rolle, der Ton die Farbe.
   // `auto` heisst: eine Box mit Titel trägt die (sehr blasse) laute Fläche,
   // eine ohne Titel bleibt weiss. Kräftig ist am Ende nur die Titelzeile.
-  let back = if surface == auto {
+  let back = if golden { t.emphasis } else if surface == auto {
     if quiet or title == none { t.quiet } else { t.loud }
   } else {
     pick("surface", surface, ("plain": white, "quiet": t.quiet, "emphasis": t.emphasis))
@@ -177,7 +183,7 @@
         // Der Titel hält die Akzentkante auch bei randlosen Tabellen frei.
         // Der Tabellenrumpf bleibt bündig; nur fehlenden Titelabstand ergänzen.
         inset: (left: calc.max(0pt, c.pad.bar-gap - px)),
-        full-edges(text(fill: if c.highlighter { black } else { t.accent }, label)),
+        full-edges(text(fill: if c.highlighter { black } else if golden { t.title-text } else { t.accent }, label)),
       )
     }
   }
@@ -213,7 +219,7 @@
     clip: true,
     radius: if quiet { 0pt } else { c.radius },
     // Leise Fassung: keine Umrandung, nur die Akzentkante links.
-    stroke: if quiet { (left: c.pad.bar + if c.highlighter { black } else { t.accent }) } else { _frame(t, c, frame) },
+    stroke: if quiet { (left: c.pad.bar + if c.highlighter { black } else { t.accent }) } else if golden { c.key-rule.box + t.accent } else { _frame(t, c, frame) },
     fill: if quiet { back } else { none },
     {
       if not quiet { head }
@@ -267,7 +273,9 @@
     let defaults = if is-formula { (surface: "emphasis", frame: "hard") + c.formula-style } else { (:) }
     // Lokal laut gesetzt heisst: Diese Formel ist die Schlüsselformel. Steht
     // laut schon in der fachweiten Vorbelegung, hebt es keine einzelne hervor.
-    let key = is-formula and opts.at("weight", default: none) == "loud" and c.formula-style.weight != "loud"
+    let key = opts.at("tone", default: auto) == "key" or (
+      is-formula and opts.at("weight", default: none) == "loud" and c.formula-style.weight != "loud"
+    )
     _render(c, title, body, key: key, ..(defaults + opts))
   }
 }
@@ -276,7 +284,7 @@
 /// Der allgemeine Inhaltsbaustein.
 ///
 /// - Aufruf: `#panel[Rumpf]` oder `#panel[Titel][Rumpf]`
-/// - `tone`: `auto` (Kapitel) · `"neutral"` · `"warn"` · `"hub"` (Wegweiser) · `"example"` · eine Farbe
+/// - `tone`: `auto` (Kapitel) · `"neutral"` · `"warn"` · `"key"` (Schlüsselbox) · `"hub"` (Wegweiser) · `"example"` · eine Farbe
 /// - `weight`: `"loud"` (Titelbalken) · `"quiet"` (Akzentkante) · `"caption"` (Titel über der Box)
 /// - `pad`: `"normal"` · `"tight"` · `"none"` · `"bar"` (hält die Akzentkante frei)
 /// - `frame`: `"soft"` · `"strong"` · `"hard"` · `"none"`

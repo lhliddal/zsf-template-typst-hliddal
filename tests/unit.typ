@@ -7,7 +7,7 @@
 // Vorgänger brauchte dafür einen 1064-zeiligen Verifier, weil LaTeX beides
 // stillschweigend annahm.
 
-#import "../src/palette.typ": seeds, tone-of, light-of, neutral-tone, warn-tone, ink-muted, ink-faint, ink-ghost
+#import "../src/palette.typ": seeds, tone-of, light-of, neutral-tone, key-tone, warn-tone, ink-muted, ink-faint, ink-ghost
 #import "../src/structure.typ": accent-for
 #import "../src/index.typ": sort-key, symbol-prefix
 #import "../src/config.typ": defaults, derive
@@ -133,6 +133,14 @@
     assert(L(t.frame-strong) >= L(t.frame-hard), message: "strong darf nicht dunkler sein als hard")
   }
 }
+
+// Der Schlüsselton ist handgesetzt und braucht dieselben Zusagen: jede Rolle
+// besetzt, Titel, Tabellenkopf und Fläche lesbar, Fläche satter als im Kapitelton.
+#for r in roles { assert(r in key-tone, message: "Rolle " + r + " fehlt im Schlüsselton") }
+#assert(contrast(key-tone.title-text, key-tone.title-back) > 40)
+#assert(contrast(key-tone.head-text, key-tone.head-back) > 42)
+#assert(L(key-tone.emphasis) > 87)
+#assert(oklch(key-tone.emphasis).components().at(1) > oklch(tone-of(key-tone.accent).emphasis).components().at(1))
 
 // Und alle Abschnittsbalken tragen denselben Kontrast, egal welcher Slot.
 #for accent in seeds {

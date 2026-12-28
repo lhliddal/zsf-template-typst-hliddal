@@ -67,9 +67,10 @@
 #zweck[Auf einem farbigen Titel übernehmen Markierungen dessen Schriftfarbe.]
 
 #eintrag("F-13", "target")[
-  Mustertext mit #target[$y = m x + q$] zum Formvergleich.
+  Mustertext zum Formvergleich.
+  #target[$ y = m x + q $]
 ]
-#zweck[Zielformel zum Einsetzen. Farbe nur im Leuchtstift-Modus.]
+#zweck[Zentrale Formel: Grundformel oder Zeile zum Einsetzen. Das Feld umschliesst eine abgesetzte Formel; im Fliesstext wirkt die Marke nur im Leuchtstift-Modus.]
 
 #eintrag("F-14", "cue")[
   Mustertext mit #cue[einem Merkmal] zum Formvergleich.

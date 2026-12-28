@@ -42,6 +42,11 @@ Regler #xref(<ch:regler>) statt einen Baustein zu suchen.
   #note[Der Standardgrenzwert; folgt aus der Regel von l'Hôpital.]
 ]
 
+#formula(tone: "key")[Schlüsselbox][
+  $ integral_a^b f(x) dif x = F(b) - F(a) $
+  #note[`tone: "key"` für die wenigen Boxen, deren ganzer Inhalt zählt.]
+]
+
 #facts[Faktenliste][
   - #item[Marke][Der Eintrag mit benanntem Kopf.]
   - Eine blosse Aussage ohne Marke — die Liste mischt beides.

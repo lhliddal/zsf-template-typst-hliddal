@@ -23,7 +23,7 @@ Die benannten Argumente lassen sich in beliebiger Reihenfolge kombinieren.
 
 | Regler | Werte, Standard für `panel` zuerst | Wirkung |
 |---|---|---|
-| `tone` | `auto`, `"neutral"`, `"warn"`, `"hub"`, `"example"`, eine Farbe | Farbwelt der ganzen Box; `"hub"` (Wegweiser) und `"example"` färben nur im Leuchtstift-Modus den Titel |
+| `tone` | `auto`, `"neutral"`, `"warn"`, `"key"`, `"hub"`, `"example"`, eine Farbe | Farbwelt der ganzen Box; `"key"` ist die goldene Schlüsselbox ([Auswahl](30_struktur.md#schlüsselformeln)); `"hub"` (Wegweiser) und `"example"` färben nur im Leuchtstift-Modus den Titel |
 | `weight` | `"loud"`, `"quiet"`, `"caption"` | Titelbalken, Akzentkante oder Titel über der Box |
 | `pad` | `"normal"`, `"tight"`, `"none"`, `"bar"` | Innenabstand |
 | `frame` | `"soft"`, `"strong"`, `"hard"`, `"none"` | Rahmenstärke |

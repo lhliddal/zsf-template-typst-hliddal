@@ -67,7 +67,7 @@ Wenn die Zielfarbe wichtig ist, den Verweis in den Inhalt setzen.
 | `kw(index: false)[…]` | Fachbegriff ohne zusätzlichen Eintrag |
 | `lbl[…]` | Neutrale Beschriftung, etwa «Eingabe» |
 | `danger[…]` | Falle, direkt an der Stelle, an der der Fehler passiert |
-| `target[…]` | Zielformel zum Einsetzen, streng ausgewählt; Farbe nur im Leuchtstift-Modus |
+| `target[$ … $]` | Zentrale Formel ([Auswahl](#schlüsselformeln)), streng ausgewählt; goldenes Feld um abgesetzte Formeln, im Fliesstext nur im Leuchtstift-Modus sichtbar |
 | `cue[…]` | Erkennungsmerkmal in Plot oder Formel, höchstens eines pro Tabelle; Farbe nur im Leuchtstift-Modus |
 | `concl[…]` | Folgerung mit ⇒ |
 | `hl[…]` | Entscheidende Aussage einer Box, sparsam |
@@ -78,6 +78,24 @@ Wenn die Zielfarbe wichtig ist, den Verweis in den Inhalt setzen.
 `hl`, `target`, `danger` und `cue` nehmen einen Satz, eine ganze Formel oder im
 Mathe-Modus einen Term. Sie gehören auf Satz, Zeile oder Term, nicht auf den
 ganzen Kasten, und verschieben im Leuchtstift-Modus nichts.
+
+## Schlüsselformeln
+
+Gold heisst in jedem Kapitel dasselbe: zentrale Formel. Dazu gehören zwei Arten:
+
+- **Grundformel:** Der Ansatz, die Definition oder die Reihe, worauf das Kapitel
+  aufbaut, auch wenn man nichts direkt einsetzt. Sie steht oft gleich am Kapitelanfang.
+- **Einsetzformel:** Die Zeile, die viele Aufgaben direkt brauchen.
+
+Zuerst pro Kapitel die Grundformel suchen, dann die Einsetzformeln. Zwei Stufen:
+
+- **Einzelne Formel:** `#target[$ … $]` um die Zeile, die zählt. Zusammengehörige
+  Formeln, etwa Reihe und Gewicht, stehen in einem gemeinsamen Aufruf.
+- **Ganze Box oder Tabelle:** `tone: "key"`, wenn der ganze Inhalt zählt, etwa Hin-
+  und Rücktransformation. Darin kein zusätzliches `target`.
+
+Richtwert: höchstens eine goldene Stelle pro Abschnitt, viele Abschnitte haben keine.
+Herleitungen, Beispiele, Sonderfälle und Wiederholungen bleiben ohne Gold.
 
 Ein präzises Ziel für eine Formel, Tabelle oder Grafik kann unmittelbar
 vor dem Baustein stehen. `#metadata(none) <ref:calculation>` setzt den Anker.

@@ -13,6 +13,7 @@ Dokumentsprache ab.
 | Grössenfarben | Eine wiederkehrende Grösse behält ihre Farbe im ganzen Dokument. Einmal global vergeben, nicht pro Formel neu. | `quantities` in `zsf(...)`, danach `quantity` |
 | Geschweifte Klammern mit Beschriftung | Einen zusammenhängenden Formelteil direkt benennen: Bedeutung, Ausgangsform, faktorisierte Form oder entfallender Term. Unter- oder Oberklammer nach Lesbarkeit wählen. | `underbrace`, `overbrace` |
 | Kernaussage hervorheben | Die entscheidende Aussage einer Box schnell wiederfinden; sparsam einsetzen. | `hl` |
+| Schlüsselformel | Die Grundformel des Kapitels und die Formeln, in die man einsetzt, beim Blättern sofort finden. Höchstens eine Stelle pro Abschnitt; die ganze Box nur, wenn ihr ganzer Inhalt zählt. | `target[$ … $]`, ganze Box `tone: "key"` |
 | Fachbegriffe und Beschriftungen | Fachbegriff als Suchanker; neutrale Rollen wie Eingabe/Ausgabe ohne Registereintrag. | `kw`, `lbl`; `kw(index: false)` ohne Index |
 | Warnung | Eine kurze Bedingung/Falle im Satz markieren; eine längere Erklärung als eigenen Warnblock setzen. | `danger`, `warn` |
 | Folgerung | Den Übergang zum Ergebnis sichtbar machen. | `concl` |

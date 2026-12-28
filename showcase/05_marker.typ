@@ -17,8 +17,9 @@ Zuordnung in Formeln.
     Registereintrag: #lbl[Eingabe], #lbl[Ausgabe].]
   - #item[danger][#danger[Nur für $x eq.not 0$] — die Falle,
     direkt an der Stelle, an der der Fehler passiert.]
-  - #item[target][#target[$y = m x + q$] — die Zielformel zum Einsetzen.
-    Farbe nur im Leuchtstift-Modus.]
+  - #item[target][Die zentrale Formel, als goldenes Feld um eine
+    abgesetzte Formel. #target[$ y = m x + q $] Zählt die ganze Box, bekommt
+    sie `tone: "key"`.]
   - #item[cue][#cue[Knick nach unten] — das Erkennungsmerkmal in Plot oder
     Formel. Farbe nur im Leuchtstift-Modus.]
   - #item[concl][#concl[Daraus folgt die Behauptung.]]

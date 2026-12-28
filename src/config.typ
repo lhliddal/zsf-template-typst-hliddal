@@ -170,6 +170,10 @@
     // Form.
     radius: 2.2pt * unit,
     rule: 0.5pt,
+    // Goldrahmen: um eine Schlüsselbox und, etwas feiner, um eine Zielformel.
+    key-rule: (box: 1.5pt * unit, field: 1.2pt * unit),
+    // Innenabstand des Felds um eine Zielformel.
+    key-pad: (x: 7pt * blocks, y: 1.8pt * blocks),
     // Leuchtstift-Modus: Breite EINES Farbstrichs (Filzstiftspitze). Ein
     // dicker Strich sind mehrere nebeneinander.
     tip: 1mm,

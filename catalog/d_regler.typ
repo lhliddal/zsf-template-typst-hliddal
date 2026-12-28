@@ -18,6 +18,9 @@
 #panel(tone: palette.at(14))[#nr("D-04") · tone: \<Farbe\>][#kurz]
 #zweck[Aus einer Akzentfarbe entstehen alle Farbabstufungen.]
 
+#panel(tone: "key")[#nr("D-24") · tone: key][#kurz]
+#zweck[Schlüsselbox: Der ganze Inhalt zählt. Gold ist in jedem Kapitel gleich. Für eine einzelne Formel siehe #sprung("F-13").]
+
 == surface, frame <kat:flaechen>
 
 #panel(surface: "plain")[#nr("D-05") · surface: plain][#kurz]

@@ -11,7 +11,7 @@
 // sobald es auf einer Fläche steht, die ihre eigene Textfarbe setzt.
 
 #import "config.typ": conf
-#import "palette.typ": ink, danger-color, math-marks, quantity-colors, tone-of, highlighter-marks, highlighter-core, highlighter-target, highlighter-warn, highlighter-cue, highlighter-ink, marker-box, marker-text, marker-line
+#import "palette.typ": ink, danger-color, key-tone, math-marks, quantity-colors, tone-of, highlighter-marks, highlighter-core, highlighter-target, highlighter-warn, highlighter-cue, highlighter-ink, marker-box, marker-text, marker-line
 #import "structure.typ": accent-for, ref-target
 #import "index.typ": idx
 
@@ -87,9 +87,37 @@
   text(fill: danger-color, weight: "bold", body),
 ), body)
 
-/// Zielformel: die Zeile, in die man einsetzt. Streng auswählen. Ausserhalb des
-/// Leuchtstift-Modus ohne Wirkung.
-#let target(body) = _solve(highlighter-target, body => body, body)
+// Enthält `body` eine abgesetzte Formel?
+#let _has-display(body) = {
+  if body.func() == math.equation { body.block }
+  else if body.has("children") and type(body.children) == array { body.children.any(_has-display) }
+  else { false }
+}
+
+// Goldenes Feld, nur so breit wie die Formel. Füllt sie die Spalte, gibt der
+// seitliche Innenabstand nach, bevor die Formel als überbreit gilt. Die Abstände
+// sitzen aussen, weil `layout` die des inneren Blocks verschluckt; oben mehr, weil
+// dort ab der Grundlinie gezählt wird und Unterlängen hineinragen.
+#let _key-field(body) = context {
+  let c = conf()
+  block(width: 100%, above: c.space.m, below: c.space.s, layout(size => {
+    let w = measure(body).width
+    let pad-x = calc.max(0pt, calc.min((size.width - w) / 2, c.key-pad.x))
+    align(center, block(
+      width: calc.min(size.width, w + 2 * pad-x),
+      inset: (x: pad-x, y: c.key-pad.y),
+      radius: c.radius,
+      fill: key-tone.emphasis,
+      stroke: c.key-rule.field + key-tone.accent,
+      body,
+    ))
+  }))
+}
+
+/// Zentrale Formel: Grundformel oder Zeile zum Einsetzen. Streng auswählen. Eine abgesetzte
+/// Formel bekommt ein goldenes Feld; mehrere in einem Aufruf teilen es sich. Im
+/// Fliesstext wirkt die Marke nur im Leuchtstift-Modus.
+#let target(body) = _solve(highlighter-target, body => if _has-display(body) { _key-field(body) } else { body }, body)
 
 /// Erkennungsmerkmal in Plot oder Formel. Höchstens eine Marke pro Tabelle.
 /// Ausserhalb des Leuchtstift-Modus ohne Wirkung.
